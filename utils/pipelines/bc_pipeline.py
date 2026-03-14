@@ -10,7 +10,7 @@ from stable_baselines3 import PPO
 from stable_baselines3.common.callbacks import CallbackList, CheckpointCallback
 from stable_baselines3.common.monitor import Monitor
 
-from utils.callbacks.training_callbacks import EpisodeDataCallback
+from utils.callbacks.training_callbacks import TrainingMetricsCallback
 
 WORKSPACE_ROOT = Path(__file__).resolve().parents[2]
 TRAINING_RUNS_DIR = WORKSPACE_ROOT / "training_runs"
@@ -155,7 +155,11 @@ def train_bc_from_dataset(
     return output_model_path
 
 
-def build_ppo_callbacks(run_dir: Path, checkpoint_freq: int = 5_000) -> CallbackList:
+def build_ppo_callbacks(
+    run_dir: Path,
+    checkpoint_freq: int = 5_000,
+    condition: str = "clean",
+) -> CallbackList:
     checkpoint_dir = run_dir / "checkpoints"
     checkpoint_dir.mkdir(parents=True, exist_ok=True)
 
@@ -166,8 +170,8 @@ def build_ppo_callbacks(run_dir: Path, checkpoint_freq: int = 5_000) -> Callback
         save_replay_buffer=False,
         save_vecnormalize=False,
     )
-    data_callback = EpisodeDataCallback(csv_path=run_dir / "episode_data.csv")
-    return CallbackList([checkpoint_callback, data_callback])
+    metrics_callback = TrainingMetricsCallback(run_dir=run_dir, condition=condition)
+    return CallbackList([checkpoint_callback, metrics_callback])
 
 
 def make_monitored_env(env, run_dir: Path):

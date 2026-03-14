@@ -10,7 +10,7 @@ if str(workspace_root) not in sys.path:
 from stable_baselines3 import PPO
 from utils.envs.go1_env import Go1Env
 
-RUN_FOLDER_NAME = "run_ppo_from_bc_20260312_061351"
+RUN_FOLDER_NAME = "run_ppo_from_bc_20260314_164956"
 TEST_STEPS = 5_000
 DETERMINISTIC = False
 PRINT_EVERY = 50
@@ -54,8 +54,10 @@ def main() -> None:
             action_magnitude = float(abs(action).mean())
             print(
                 f"step={step:05d} reward={reward:7.3f} "
-                f"forward_progress={info['forward_progress']:+.3f}m/s "
-                f"forward_velocity={info['forward_velocity']:+.3f}m/s "
+                f"body_forward_velocity={info['body_forward_velocity']:+.3f}m/s "
+                f"forward_v_init_heading={info['forward_velocity_initial_heading']:+.3f}m/s "
+                f"heading_error={info['heading_error']:.3f}rad "
+                f"world_vx={info['forward_velocity_world_x']:+.3f}m/s "
                 f"|a|={action_magnitude:.3f}"
             )
 
