@@ -1,0 +1,37 @@
+{
+  "name": "stage_a",
+  "description": "Mobility-first PPO continuation from BC with softer constraints.",
+  "run_prefix": "run_ppo_stage_a",
+  "seed": 42,
+  "total_timesteps": 500000,
+  "checkpoint_freq": 5000,
+  "print_training_config": true,
+  "init_model": {
+    "source": "bc",
+    "run_prefix": "run_bc",
+    "artifact_name": "go1_bc_policy.zip",
+    "run_folder_name": null
+  },
+  "go1_env": {
+    "HEADING_FLIP": false,
+    "DEBUG_DIAGNOSTICS": false,
+    "DEBUG_STEPS": 10,
+    "USE_TARGET_GUIDANCE": true,
+    "TARGET_DEF": "TRAINING_TARGET",
+    "TARGET_DISTANCE_M": 5.0,
+    "TARGET_SUCCESS_RADIUS_M": 0.35,
+    "TARGET_SUCCESS_BONUS": 12.0,
+    "NO_PROGRESS_PATIENCE_STEPS": 650,
+    "NO_PROGRESS_EPS_M": 0.06,
+    "NO_PROGRESS_PENALTY": 2.5,
+    "SPEED_TARGET_START": 0.35,
+    "SPEED_TARGET_END": 0.75,
+    "SPEED_CURRICULUM_EPISODES": 800,
+    "PENALTY_CURRICULUM_START": 0.1,
+    "PENALTY_CURRICULUM_END": 1.0,
+    "PENALTY_CURRICULUM_EPISODES": 800,
+    "RESIDUAL_MAX_RAD": 0.35,
+    "CONTACT_STALE_STEPS": 120,
+    "CONTACT_THRESHOLD": 1e-5
+  }
+}

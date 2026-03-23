@@ -2,15 +2,14 @@
 
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
-EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
-EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/Parquetry.proto"
 
 WorldInfo {
 }
 Viewpoint {
-  orientation 0.19779642701301536 0.3517216974561781 -0.914969081990987 1.10219879102395
-  position -1.4740629813434667 1.7853634819813684 1.1576131283002122
-  follow "go1"
+  orientation 0.0004772241294773046 0.9999937989312107 -0.003489177017008453 0.2658007820153889
+  position -1.820959782333584 0.10964176080684772 0.595701462972847
+  follow "rectangle arena"
+  followType "Mounted Shot"
 }
 TexturedBackground {
   texture "empty_office"
@@ -112,8 +111,8 @@ Robot {
             }
           ]
           endPoint Solid {
-            translation 0.18809987183501697 -0.046749852421790444 5.081476621379708e-05
-            rotation -0.9949171688833676 0.1006415761819398 -0.003331696972949008 3.3947186916756286e-06
+            translation 0.18809987183502386 -0.04674985242179138 5.0814766216252506e-05
+            rotation -1 0 0 3.397072593743987e-06
             children [
               Pose {
                 rotation 1 0 0 3.141593
@@ -191,6 +190,10 @@ Robot {
                                 geometry Sphere {
                                   radius 0.01
                                 }
+                              }
+                              TouchSensor {
+                                name "FR_foot_touch"
+                                type "bumper"
                               }
                             ]
                             name "FR_foot"
@@ -418,8 +421,8 @@ Robot {
             }
           ]
           endPoint Solid {
-            translation 0.18809983384549295 0.04674980500085742 5.2284093664700666e-05
-            rotation 0.9944786195897862 0.10485705781017152 0.004156032505631265 3.449224540659266e-06
+            translation 0.18809983384550047 0.046749805000856966 5.22840936679795e-05
+            rotation 1 0 0 3.4510265762178555e-06
             children [
               USE hip_visual
               HingeJoint {
@@ -484,6 +487,10 @@ Robot {
                                 geometry Sphere {
                                   radius 0.01
                                 }
+                              }
+                              TouchSensor {
+                                name "FL_foot_touch"
+                                type "bumper"
                               }
                             ]
                             name "FL_foot"
@@ -707,8 +714,8 @@ Robot {
             }
           ]
           endPoint Solid {
-            translation -0.18810003960537136 -0.04674994056149163 3.500235664724571e-05
-            rotation -0.9704586397984547 0.24124975576641217 -0.0029298094101158213 2.617689154194486e-06
+            translation -0.188100039605372 -0.046749940561490386 3.50023566505136e-05
+            rotation -0.9817992842609146 0.18990746809385575 -0.002306292899210066 2.6023759240767676e-06
             children [
               Pose {
                 rotation 0 0 -1 3.141593
@@ -774,6 +781,10 @@ Robot {
                                 geometry Sphere {
                                   radius 0.01
                                 }
+                              }
+                              TouchSensor {
+                                name "RR_foot_touch"
+                                type "bumper"
                               }
                             ]
                             name "RR_foot"
@@ -997,8 +1008,8 @@ Robot {
             }
           ]
           endPoint Solid {
-            translation -0.18810005503608035 0.04674993435695135 3.647180136745477e-05
-            rotation 0.9725780422909865 0.23255224476711328 0.0033771448308741706 2.6702614765887e-06
+            translation -0.18810005503608201 0.04674993435695126 3.647180137170329e-05
+            rotation 0.984229561334447 0.17687728148528944 0.0025686357810563542 2.654415077466621e-06
             children [
               Pose {
                 rotation 0 1 0 3.141593
@@ -1064,6 +1075,10 @@ Robot {
                                 geometry Sphere {
                                   radius 0.01
                                 }
+                              }
+                              TouchSensor {
+                                name "RL_foot_touch"
+                                type "bumper"
                               }
                             ]
                             name "RL_foot"
@@ -1413,14 +1428,75 @@ Robot {
   physics Physics {
     mass 12
   }
-  controller "go1_train_ppo_from_bc"
+  controller "go1_test_policy"
   supervisor TRUE
 }
-RectangleArena {
+Solid {
   translation 8.18 0 0
-  floorSize 25 5
-  floorAppearance Parquetry {
-  }
+  children [
+    Solid {
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColorMap ImageTexture {
+              url [
+                "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/textures/parquetry/mosaic_parquetry_base_color.jpg"
+              ]
+            }
+            roughness 1
+            roughnessMap ImageTexture {
+              url [
+                "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/textures/parquetry/mosaic_parquetry_roughness.jpg"
+              ]
+            }
+            metalness 0
+            normalMap ImageTexture {
+              url [
+                "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/textures/parquetry/mosaic_parquetry_normal.jpg"
+              ]
+            }
+            occlusionMap ImageTexture {
+              url [
+                "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/textures/parquetry/mosaic_parquetry_occlusion.jpg"
+              ]
+            }
+          }
+          geometry IndexedFaceSet {
+            coord Coordinate {
+              point [
+                -12.5 -2.5 0
+                12.5 -2.5 0
+                -12.5 2.5 0
+                12.5 2.5 0
+              ]
+            }
+            texCoord TextureCoordinate {
+              point [
+                0 0
+                50 0
+                0 10
+                50 10
+              ]
+            }
+            coordIndex [
+              2, 0, 1, 3, -1
+            ]
+            texCoordIndex [
+              2, 0, 1, 3, -1
+            ]
+          }
+        }
+      ]
+      name "floor"
+      model "floor"
+      boundingObject Plane {
+        size 25 5
+      }
+      locked TRUE
+    }
+  ]
+  name "rectangle arena"
+  model "rectangle arena"
 }
 DEF TRAINING_TARGET Solid {
 }

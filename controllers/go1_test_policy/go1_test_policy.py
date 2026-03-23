@@ -1,4 +1,5 @@
 import sys
+import os
 from pathlib import Path
 
 sys.path.append(r"C:\Program Files\Webots\lib\controller\python")
@@ -14,6 +15,7 @@ RUN_FOLDER_NAME = "run_ppo_from_bc_20260314_164956"
 TEST_STEPS = 5_000
 DETERMINISTIC = False
 PRINT_EVERY = 50
+DEBUG_CONTACTS = True
 
 
 def find_model_path(run_folder_name: str | None = None) -> Path:
@@ -60,6 +62,16 @@ def main() -> None:
                 f"world_vx={info['forward_velocity_world_x']:+.3f}m/s "
                 f"|a|={action_magnitude:.3f}"
             )
+            if DEBUG_CONTACTS:
+                print(
+                    "contact_debug "
+                    f"has_foot_contact_sensors={int(info.get('has_foot_contact_sensors', 0))} "
+                    f"contact_sensor_reliable={int(info.get('contact_sensor_reliable', 0))} "
+                    f"contact_zero_steps={int(info.get('contact_zero_steps', 0))} "
+                    f"foot_contact_vector={info.get('foot_contact_vector')} "
+                    f"foot_contact_strengths={info.get('foot_contact_strengths')} "
+                    f"using_contact_sensors={int(float(info.get('using_contact_sensors', 0.0)) > 0.5)}"
+                )
 
         if terminated or truncated:
             print("Episode ended. Resetting...")

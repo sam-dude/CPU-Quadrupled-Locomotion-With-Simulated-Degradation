@@ -15,8 +15,113 @@ workspace_root = Path(__file__).resolve().parent
 # Leave empty to auto-discover all CSVs under `training_runs`.
 runs_to_plot = {
     # "Example Run": "run_ppo_base_20260228_055618",
-    "PPO_From_BC": "run_ppo_from_bc_20260314_164956"
+    "PPO_From_BC": "run_ppo_from_bc_20260322_133720"
 }
+
+
+def _latest_file(run_dir: Path, pattern: str) -> Path | None:
+    candidates = sorted(run_dir.glob(pattern), key=lambda p: p.stat().st_mtime, reverse=True)
+    return candidates[0] if candidates else None
+
+
+def _plot_evaluation_for_run(run_dir: Path) -> None:
+    eval_path = _latest_file(run_dir, "evaluation_clean_*.csv")
+    if eval_path is None:
+        return
+
+    df_eval = _safe_read_csv(eval_path)
+    if df_eval is None or df_eval.empty:
+        print(f"Skipping invalid/empty evaluation CSV: {eval_path}")
+        return
+
+    required = {
+        "episode_number",
+        "success",
+        "forward_distance_m",
+        "mean_body_forward_velocity",
+        "mean_hind_motion_ratio",
+        "mean_gait_sync_score",
+        "termination_reason",
+    }
+    if not required.issubset(df_eval.columns):
+        print(f"Skipping evaluation CSV missing expected columns: {eval_path}")
+        return
+
+    summary_path = _latest_file(run_dir, "evaluation_summary_clean_*.csv")
+    df_summary = _safe_read_csv(summary_path) if summary_path is not None else None
+
+    fig, axes = plt.subplots(2, 2, figsize=(12, 8))
+    fig.suptitle(f"Go1 Evaluation: {run_dir.name}", fontsize=14)
+
+    x = df_eval["episode_number"]
+
+    axes[0, 0].plot(x, df_eval["forward_distance_m"], label="distance (m)", color="tab:blue")
+    success_mask = df_eval["success"].astype(int) == 1
+    if success_mask.any():
+        axes[0, 0].scatter(
+            df_eval.loc[success_mask, "episode_number"],
+            df_eval.loc[success_mask, "forward_distance_m"],
+            color="tab:green",
+            marker="o",
+            label="success episodes",
+        )
+    axes[0, 0].set_title("Forward Distance")
+    axes[0, 0].set_xlabel("Episode")
+    axes[0, 0].set_ylabel("m")
+
+    axes[0, 1].plot(
+        x,
+        df_eval["mean_body_forward_velocity"],
+        label="mean body v",
+        color="tab:orange",
+    )
+    axes[0, 1].set_title("Mean Body Forward Velocity")
+    axes[0, 1].set_xlabel("Episode")
+    axes[0, 1].set_ylabel("m/s")
+
+    axes[1, 0].plot(
+        x,
+        df_eval["mean_hind_motion_ratio"],
+        label="hind ratio",
+        color="tab:purple",
+    )
+    axes[1, 0].plot(
+        x,
+        df_eval["mean_gait_sync_score"],
+        label="gait sync",
+        color="tab:cyan",
+        alpha=0.8,
+    )
+    axes[1, 0].set_title("Gait Metrics")
+    axes[1, 0].set_xlabel("Episode")
+    axes[1, 0].set_ylabel("score")
+
+    reason_counts = df_eval["termination_reason"].value_counts()
+    axes[1, 1].bar(reason_counts.index.astype(str), reason_counts.values, color="tab:red", alpha=0.8)
+    axes[1, 1].set_title("Termination Reason Counts")
+    axes[1, 1].set_xlabel("Reason")
+    axes[1, 1].set_ylabel("Count")
+
+    if df_summary is not None and not df_summary.empty:
+        summary = df_summary.iloc[-1]
+        summary_text = (
+            f"success_rate={float(summary.get('success_rate', float('nan'))):.1%} | "
+            f"fall_rate={float(summary.get('fall_rate', float('nan'))):.1%} | "
+            f"mean_distance={float(summary.get('mean_forward_distance_m', float('nan'))):.3f}m | "
+            f"mean_hind_ratio={float(summary.get('mean_hind_motion_ratio', float('nan'))):.3f} | "
+            f"mean_gait_sync={float(summary.get('mean_gait_sync_score', float('nan'))):.3f}"
+        )
+        fig.text(0.5, 0.01, summary_text, ha="center", va="bottom", fontsize=10)
+
+    for ax in axes.flat:
+        if ax.lines or len(ax.containers) > 0:
+            ax.legend(fontsize=8)
+        ax.grid(True, alpha=0.3)
+
+    plt.tight_layout(rect=(0, 0.03, 1, 0.97))
+    output_path = run_dir / "evaluation_progress.png"
+    plt.savefig(str(output_path), dpi=150)
+    print(f"Evaluation plot saved: {output_path}")
 
 def _safe_read_csv(path: Path) -> pd.DataFrame | None:
     if not path.exists() or path.stat().st_size == 0:
@@ -205,3 +310,8 @@ else:
 plt.savefig(str(output_path), dpi=150)
 plt.show()
 print(f"Plot saved: {output_path}")
+
+for run_dir in run_dirs_for_save:
+    _plot_evaluation_for_run(run_dir)
+
+plt.show()

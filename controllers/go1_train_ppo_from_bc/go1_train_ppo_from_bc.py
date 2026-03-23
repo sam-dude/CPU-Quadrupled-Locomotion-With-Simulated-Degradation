@@ -1,6 +1,10 @@
 import sys
 import os
+import json
+import random
 from pathlib import Path
+from datetime import datetime, timezone
+from typing import Any
 
 sys.path.append(r"C:\Program Files\Webots\lib\controller\python")
 
@@ -18,57 +22,191 @@ from utils.pipelines.bc_pipeline import (
 )
 from utils.envs.go1_env import Go1Env
 
-BC_RUN_FOLDER_NAME = None
-TOTAL_TIMESTEPS = 500_000
-CHECKPOINT_FREQ = 5_000
-HEADING_FLIP = False
-DEBUG_DIAGNOSTICS = False
-DEBUG_STEPS = 10
-USE_TARGET_GUIDANCE = True
-TARGET_DISTANCE_M = 5.0
-TARGET_DEF = "TRAINING_TARGET"
-PRINT_TRAINING_CONFIG = False
+STAGE_NAME = os.getenv("GO1_TRAIN_STAGE", "stage_b")
+STAGE_CONFIG_DIR = workspace_root / "configs" / "training"
+ACTIVE_STAGE_CONFIG_PATH = STAGE_CONFIG_DIR / "active_stage.json"
+
+
+def _utc_now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _as_env_value(value: Any) -> str:
+    if isinstance(value, bool):
+        return "1" if value else "0"
+    return str(value)
+
+
+def _load_stage_config(stage_name: str) -> tuple[Path, dict[str, Any]]:
+    config_path = STAGE_CONFIG_DIR / f"{stage_name}.json"
+    if not config_path.exists():
+        raise FileNotFoundError(f"Stage config not found: {config_path}")
+
+    with config_path.open("r", encoding="utf-8") as f:
+        config = json.load(f)
+
+    if not isinstance(config, dict):
+        raise ValueError(f"Invalid stage config format: {config_path}")
+    return config_path, config
+
+
+def _resolve_stage_name() -> tuple[str, str]:
+    env_stage = os.getenv("GO1_TRAIN_STAGE")
+    if env_stage:
+        return str(env_stage), "environment"
+
+    if ACTIVE_STAGE_CONFIG_PATH.exists():
+        with ACTIVE_STAGE_CONFIG_PATH.open("r", encoding="utf-8") as f:
+            active_config = json.load(f)
+
+        if not isinstance(active_config, dict):
+            raise ValueError(f"Invalid active stage config format: {ACTIVE_STAGE_CONFIG_PATH}")
+
+        stage = active_config.get("stage")
+        if isinstance(stage, str) and stage.strip():
+            return stage.strip(), "active_stage_file"
+
+        raise ValueError(
+            f"Missing 'stage' string in active stage config: {ACTIVE_STAGE_CONFIG_PATH}"
+        )
+
+    return STAGE_NAME, "default"
+
+
+def _set_go1_environment(env_config: dict[str, Any]) -> dict[str, str]:
+    applied: dict[str, str] = {}
+    for key, value in env_config.items():
+        env_key = key if key.startswith("GO1_") else f"GO1_{key}"
+        env_value = _as_env_value(value)
+        os.environ[env_key] = env_value
+        applied[env_key] = env_value
+    return applied
+
+
+def _resolve_init_model_path(init_config: dict[str, Any]) -> Path:
+    source = str(init_config.get("source", "bc")).lower()
+    run_folder_name = init_config.get("run_folder_name")
+
+    if source == "bc":
+        return find_artifact(
+            run_folder_name=run_folder_name,
+            artifact_name=str(init_config.get("artifact_name", "go1_bc_policy.zip")),
+            run_prefix=str(init_config.get("run_prefix", "run_bc")),
+        )
+    if source == "ppo":
+        return find_artifact(
+            run_folder_name=run_folder_name,
+            artifact_name=str(init_config.get("artifact_name", "go1_ppo_final.zip")),
+            run_prefix=str(init_config.get("run_prefix", "run_ppo_stage_a")),
+        )
+
+    raise ValueError(f"Unsupported init source '{source}'. Expected one of: bc, ppo.")
+
+
+def _write_reproducibility_metadata(
+    run_dir: Path,
+    *,
+    stage_name: str,
+    stage_config_path: Path,
+    stage_config: dict[str, Any],
+    init_model_path: Path,
+    applied_go1_env: dict[str, str],
+    total_timesteps: int,
+    checkpoint_freq: int,
+    seed: int,
+    stage_source: str,
+) -> None:
+    metadata = {
+        "created_utc": _utc_now_iso(),
+        "stage": stage_name,
+        "stage_config_path": str(stage_config_path),
+        "run_dir": str(run_dir),
+        "init_model_path": str(init_model_path),
+        "total_timesteps": int(total_timesteps),
+        "checkpoint_freq": int(checkpoint_freq),
+        "seed": int(seed),
+        "stage_source": stage_source,
+        "reward_formula": Go1Env.reward_formula(),
+        "applied_go1_environment": applied_go1_env,
+        "stage_config": stage_config,
+        "controller": str(Path(__file__).resolve()),
+    }
+
+    metadata_path = run_dir / "run_config.json"
+    with metadata_path.open("w", encoding="utf-8") as f:
+        json.dump(metadata, f, indent=2)
+    print(f"Saved reproducibility metadata: {metadata_path}")
 
 
 def main() -> None:
-    os.environ["GO1_HEADING_FLIP"] = "1" if HEADING_FLIP else "0"
-    os.environ["GO1_DEBUG_DIAGNOSTICS"] = "1" if DEBUG_DIAGNOSTICS else "0"
-    os.environ["GO1_DEBUG_STEPS"] = str(DEBUG_STEPS)
-    os.environ["GO1_USE_TARGET_GUIDANCE"] = "1" if USE_TARGET_GUIDANCE else "0"
-    os.environ["GO1_TARGET_DISTANCE_M"] = str(TARGET_DISTANCE_M)
-    os.environ["GO1_TARGET_DEF"] = TARGET_DEF
+    stage_name, stage_source = _resolve_stage_name()
+    stage_config_path, stage_config = _load_stage_config(stage_name)
 
-    bc_model_path = find_artifact(
-        run_folder_name=BC_RUN_FOLDER_NAME,
-        artifact_name="go1_bc_policy.zip",
-        run_prefix="run_bc",
-    )
+    env_config = stage_config.get("go1_env", {})
+    if not isinstance(env_config, dict):
+        raise ValueError(f"Invalid 'go1_env' section in {stage_config_path}")
+    applied_go1_env = _set_go1_environment(env_config)
 
-    run_dir = create_run_dir("run_ppo_from_bc")
+    init_model = stage_config.get("init_model", {})
+    if not isinstance(init_model, dict):
+        raise ValueError(f"Invalid 'init_model' section in {stage_config_path}")
+    init_model_path = _resolve_init_model_path(init_model)
+
+    total_timesteps = int(stage_config.get("total_timesteps", 500_000))
+    checkpoint_freq = int(stage_config.get("checkpoint_freq", 5_000))
+    seed = int(stage_config.get("seed", 42))
+    print_training_config = bool(stage_config.get("print_training_config", True))
+    run_prefix = str(stage_config.get("run_prefix", f"run_ppo_{stage_name}"))
+
+    random.seed(seed)
+    try:
+        import numpy as np
+
+        np.random.seed(seed)
+    except Exception:
+        pass
+
+    run_dir = create_run_dir(run_prefix)
     tensorboard_dir = run_dir / "tensorboard"
     tensorboard_dir.mkdir(parents=True, exist_ok=True)
 
     base_env = Go1Env()
     env = make_monitored_env(base_env, run_dir)
-    callbacks = build_ppo_callbacks(run_dir, checkpoint_freq=CHECKPOINT_FREQ, condition="clean")
+    callbacks = build_ppo_callbacks(run_dir, checkpoint_freq=checkpoint_freq, condition="clean")
 
-    model = PPO.load(str(bc_model_path), env=env, device="cpu")
+    model = PPO.load(str(init_model_path), env=env, device="cpu")
     model.tensorboard_log = str(tensorboard_dir)
-    if PRINT_TRAINING_CONFIG:
+    _write_reproducibility_metadata(
+        run_dir,
+        stage_name=stage_name,
+        stage_source=stage_source,
+        stage_config_path=stage_config_path,
+        stage_config=stage_config,
+        init_model_path=init_model_path,
+        applied_go1_env=applied_go1_env,
+        total_timesteps=total_timesteps,
+        checkpoint_freq=checkpoint_freq,
+        seed=seed,
+    )
+
+    if print_training_config:
         print(
             "Training config | "
-            f"GO1_HEADING_FLIP={os.environ['GO1_HEADING_FLIP']} "
-            f"GO1_DEBUG_DIAGNOSTICS={os.environ['GO1_DEBUG_DIAGNOSTICS']} "
-            f"GO1_DEBUG_STEPS={os.environ['GO1_DEBUG_STEPS']} "
-            f"GO1_USE_TARGET_GUIDANCE={os.environ['GO1_USE_TARGET_GUIDANCE']} "
-            f"GO1_TARGET_DISTANCE_M={os.environ['GO1_TARGET_DISTANCE_M']} "
-            f"GO1_TARGET_DEF={os.environ['GO1_TARGET_DEF']}"
+            f"stage={stage_name} "
+            f"stage_source={stage_source} "
+            f"init={init_model_path} "
+            f"timesteps={total_timesteps} "
+            f"checkpoint_freq={checkpoint_freq} "
+            f"seed={seed}"
         )
-    model.learn(total_timesteps=TOTAL_TIMESTEPS, callback=callbacks, tb_log_name=run_dir.name)
+        for key in sorted(applied_go1_env):
+            print(f"{key}={applied_go1_env[key]}")
+        print(f"Reward formula | {Go1Env.reward_formula()}")
+    model.learn(total_timesteps=total_timesteps, callback=callbacks, tb_log_name=run_dir.name)
     model.save(str(run_dir / "go1_ppo_final"))
 
     env.close()
-    print(f"PPO fine-tuning from BC complete: {run_dir}")
+    print(f"PPO training complete ({stage_name}): {run_dir}")
 
 
 if __name__ == "__main__":

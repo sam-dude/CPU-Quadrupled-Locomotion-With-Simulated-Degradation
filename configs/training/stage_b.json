@@ -1,0 +1,37 @@
+{
+  "name": "stage_b",
+  "description": "Constraint-tightening PPO stage resumed from Stage A final model.",
+  "run_prefix": "run_ppo_stage_b",
+  "seed": 42,
+  "total_timesteps": 400000,
+  "checkpoint_freq": 5000,
+  "print_training_config": true,
+  "init_model": {
+    "source": "ppo",
+    "run_prefix": "run_ppo_stage_a",
+    "artifact_name": "go1_ppo_final.zip",
+    "run_folder_name": null
+  },
+  "go1_env": {
+    "HEADING_FLIP": false,
+    "DEBUG_DIAGNOSTICS": false,
+    "DEBUG_STEPS": 10,
+    "USE_TARGET_GUIDANCE": true,
+    "TARGET_DEF": "TRAINING_TARGET",
+    "TARGET_DISTANCE_M": 5.0,
+    "TARGET_SUCCESS_RADIUS_M": 0.3,
+    "TARGET_SUCCESS_BONUS": 10.0,
+    "NO_PROGRESS_PATIENCE_STEPS": 500,
+    "NO_PROGRESS_EPS_M": 0.08,
+    "NO_PROGRESS_PENALTY": 3.0,
+    "SPEED_TARGET_START": 0.7,
+    "SPEED_TARGET_END": 1.0,
+    "SPEED_CURRICULUM_EPISODES": 600,
+    "PENALTY_CURRICULUM_START": 0.4,
+    "PENALTY_CURRICULUM_END": 1.0,
+    "PENALTY_CURRICULUM_EPISODES": 500,
+    "RESIDUAL_MAX_RAD": 0.25,
+    "CONTACT_STALE_STEPS": 120,
+    "CONTACT_THRESHOLD": 1e-5
+  }
+}
