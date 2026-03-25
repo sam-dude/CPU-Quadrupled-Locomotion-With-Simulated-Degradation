@@ -38,9 +38,23 @@ def _as_env_value(value: Any) -> str:
 
 
 def _load_stage_config(stage_name: str) -> tuple[Path, dict[str, Any]]:
-    config_path = STAGE_CONFIG_DIR / f"{stage_name}.json"
-    if not config_path.exists():
-        raise FileNotFoundError(f"Stage config not found: {config_path}")
+    normalized_stage = stage_name.replace("\\", "/").strip("/")
+    candidates = [
+        STAGE_CONFIG_DIR / f"{normalized_stage}.json",
+        STAGE_CONFIG_DIR / normalized_stage / "index.json",
+    ]
+
+    config_path = None
+    for candidate in candidates:
+        if candidate.exists():
+            config_path = candidate
+            break
+
+    if config_path is None:
+        raise FileNotFoundError(
+            "Stage config not found. Tried: "
+            + ", ".join(str(candidate) for candidate in candidates)
+        )
 
     with config_path.open("r", encoding="utf-8") as f:
         config = json.load(f)

@@ -1,7 +1,7 @@
 {
-  "name": "stage_a",
-  "description": "Mobility-first PPO continuation from BC with softer constraints.",
-  "run_prefix": "run_ppo_stage_a",
+  "name": "clean_stage_a",
+  "description": "Clean environment Stage A: mobility-first PPO continuation from BC with softer constraints.",
+  "run_prefix": "run_clean_stage_a",
   "seed": 42,
   "total_timesteps": 500000,
   "checkpoint_freq": 5000,

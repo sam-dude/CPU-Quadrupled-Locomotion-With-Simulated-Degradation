@@ -19,10 +19,11 @@ from utils.logging.paper_metrics import (
     utc_now_iso,
 )
 
-RUN_FOLDER_NAME = "run_ppo_from_bc_20260322_214910"
+RUN_FOLDER_NAME = "run_clean_policy_20260324_231730"
 EPISODES = 50
 DETERMINISTIC = True
 CONDITION = "clean"
+FAILURE_REASONS = {"fall", "base_contact", "tilt_limit_exceeded"}
 
 def find_model_path(run_folder_name: str | None = None) -> Path:
     if run_folder_name:
@@ -65,6 +66,7 @@ def main() -> None:
     success_count = 0
     fall_count = 0
     truncation_count = 0
+    no_progress_count = 0
     success_steps_total = 0.0
     total_forward_distance = 0.0
     total_mean_body_forward_velocity = 0.0
@@ -113,12 +115,14 @@ def main() -> None:
 
                 if terminated or truncated:
                     termination_reason = info.get("termination_reason", "unknown")
-                    success = int(bool(info.get("success", False)) or termination_reason == "success")
+                    success = int(termination_reason not in FAILURE_REASONS)
                     if success:
                         success_count += 1
                         success_steps_total += step_count
-                    elif termination_reason == "fall":
+                    elif termination_reason in FAILURE_REASONS:
                         fall_count += 1
+                    elif termination_reason == "no_progress":
+                        no_progress_count += 1
                     else:
                         truncation_count += 1
 
@@ -189,6 +193,7 @@ def main() -> None:
                 success_count / max(1, EPISODES),
                 fall_count / max(1, EPISODES),
                 truncation_count / max(1, EPISODES),
+                no_progress_count / max(1, EPISODES),
                 total_forward_distance / max(1, EPISODES),
                 total_mean_body_forward_velocity / max(1, EPISODES),
                 total_mean_velocity_tracking_error / max(1, EPISODES),
@@ -206,6 +211,8 @@ def main() -> None:
         "Evaluation summary | "
         f"success_rate={success_count / max(1, EPISODES):.2%} "
         f"fall_rate={fall_count / max(1, EPISODES):.2%} "
+        f"no_progress_rate={no_progress_count / max(1, EPISODES):.2%} "
+        f"truncation_rate={truncation_count / max(1, EPISODES):.2%} "
         f"mean_distance={total_forward_distance / max(1, EPISODES):.3f}m "
         f"mean_hind_ratio={total_mean_hind_ratio / max(1, EPISODES):.3f} "
         f"mean_gait_sync={total_mean_gait_sync / max(1, EPISODES):.3f}"

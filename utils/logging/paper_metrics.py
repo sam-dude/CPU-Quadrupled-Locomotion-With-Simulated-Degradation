@@ -85,6 +85,7 @@ EVALUATION_SUMMARY_COLUMNS = [
     "success_rate",
     "fall_rate",
     "truncation_rate",
+    "no_progress_rate",
     "mean_forward_distance_m",
     "mean_body_forward_velocity",
     "mean_velocity_tracking_error",

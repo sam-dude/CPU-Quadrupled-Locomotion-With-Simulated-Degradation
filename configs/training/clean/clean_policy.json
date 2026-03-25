@@ -1,0 +1,39 @@
+{
+  "name": "clean_policy",
+  "description": "Paper baseline under clean (non-degraded) dynamics using simple, survival-centric reward.",
+  "run_prefix": "run_clean_policy",
+  "seed": 42,
+  "total_timesteps": 500000,
+  "checkpoint_freq": 5000,
+  "print_training_config": true,
+  "init_model": {
+    "source": "ppo",
+    "run_prefix": "baseline_pi_C",
+    "artifact_name": "go1_ppo_final.zip",
+    "run_folder_name": "baseline_pi_C_20260324"
+  },
+  "go1_env": {
+    "REWARD_MODE": "simple",
+    "DIRECTION_COMMAND_MODE": true,
+    "CMD_VX": 0.8,
+    "CMD_VY": 0.0,
+    "CMD_WZ": 0.0,
+    "LATERAL_PENALTY_WEIGHT": 0.8,
+    "YAW_PENALTY_WEIGHT": 0.08,
+    "ENERGY_PENALTY_WEIGHT": 0.012,
+    "SLIP_PENALTY_WEIGHT": 0.25,
+    "SMOOTHNESS_PENALTY_WEIGHT": 0.03,
+    "HEADING_FLIP": false,
+    "DEBUG_DIAGNOSTICS": false,
+    "DEBUG_STEPS": 10,
+    "NO_PROGRESS_PATIENCE_STEPS": 650,
+    "NO_PROGRESS_EPS_M": 0.08,
+    "NO_PROGRESS_PENALTY": 3.0,
+    "PENALTY_CURRICULUM_START": 0.25,
+    "PENALTY_CURRICULUM_END": 1.0,
+    "PENALTY_CURRICULUM_EPISODES": 500,
+    "RESIDUAL_MAX_RAD": 0.3,
+    "CONTACT_STALE_STEPS": 120,
+    "CONTACT_THRESHOLD": 1e-5
+  }
+}

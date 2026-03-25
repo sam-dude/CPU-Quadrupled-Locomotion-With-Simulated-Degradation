@@ -1,9 +1,16 @@
-# Stage A/B Training Reproducibility
+# Training Stages Reproducibility
 
 This project now uses explicit stage presets in `configs/training`.
 
+Recommended structure is grouped by environment regime:
+
+- `configs/training/clean/` for non-degraded training (`stage_a`, `stage_b`, `clean_policy`)
+- `configs/training/degraded/` for degraded-environment training (`degraded_policy`)
+
 - `stage_a.json`: starts PPO from BC model (`run_bc_*/go1_bc_policy.zip`), mobility-first constraints.
 - `stage_b.json`: resumes PPO from Stage A (`run_ppo_stage_a_*/go1_ppo_final.zip`), tighter hardware-reality constraints.
+- `clean/clean_policy.json`: clean-dynamics paper baseline using simple survival-centric reward.
+- `degraded/degraded_policy.json`: follow-up degraded-policy stage initialized from clean-policy outputs.
 
 ## File layout
 
@@ -16,6 +23,8 @@ This project now uses explicit stage presets in `configs/training`.
 - `configs/training/active_stage.json`
 - `configs/training/stage_a.json`
 - `configs/training/stage_b.json`
+- `configs/training/clean/clean_policy.json`
+- `configs/training/degraded/degraded_policy.json`
 
 Every new run writes:
 
@@ -32,7 +41,7 @@ Set your active stage once (recommended for Webots workflow):
 ```powershell
 # Edit configs/training/active_stage.json
 {
-  "stage": "stage_a"
+  "stage": "clean/stage_a"
 }
 ```
 
@@ -49,7 +58,7 @@ Then evaluate Stage A model and verify it satisfies your gate metrics.
 python controllers/go1_eval_policy/go1_eval_policy.py
 ```
 
-Then launch Stage B (will auto-pick latest `run_ppo_stage_a_*` unless `run_folder_name` is set in `stage_b.json`).
+Then launch Stage B (will auto-pick latest `run_clean_stage_a_*` unless `run_folder_name` is set in `clean/stage_b.json`).
 
 ```powershell
 python controllers/go1_train_ppo_from_bc/go1_train_ppo_from_bc.py
@@ -67,8 +76,8 @@ Remove-Item Env:GO1_TRAIN_STAGE
 
 For strict reproducibility across machines/people, set explicit source run names:
 
-- In `stage_a.json` set `init_model.run_folder_name` to a specific BC run.
-- In `stage_b.json` set `init_model.run_folder_name` to a specific Stage A run.
+- In `clean/stage_a.json` set `init_model.run_folder_name` to a specific BC run.
+- In `clean/stage_b.json` set `init_model.run_folder_name` to a specific Stage A run.
 
 This prevents "latest run" drift.
 
@@ -76,3 +85,8 @@ This prevents "latest run" drift.
 
 - Stage resolution order: `GO1_TRAIN_STAGE` env override -> `active_stage.json` -> default `stage_b`.
 - Reward formula is printed at start and copied into `run_config.json`.
+
+## Research naming
+
+- Use `clean/clean_policy` as the documented non-degraded baseline stage.
+- Keep `degraded/degraded_policy` as the later robustness/degradation stage for subsequent experiments.

@@ -78,11 +78,19 @@ class Go1RewardComputer:
             "+ k_c*(0.5*feet_gait_sync) "
             "+ 8.0*target_progress + 0.8*speed_tracking + 0.35*stride_amplitude + 0.4*hind_engagement "
             "+ k_c*(0.45*foot_clearance) "
-            "- 0.3*heading_error - 0.05*abs(yaw_rate) "
+            "- 0.3*heading_error_to_target - 0.05*abs(yaw_rate) "
             "- k_c*(0.03*||action||^2 + 0.03*||action-prev_action||^2 + 0.015*||action-2*prev+prev_prev||^2) "
             "- k_c*(2.5e-4*||joint_vel-prev_joint_vel||^2 + 2.0*vz^2) "
             "- k_c*(0.05*joint_mirror_error + 2.5*feet_air_time_variance_proxy + 0.25*foot_slip "
             "+ 0.012*torque_effort + 0.06*mechanical_power)"
+        )
+
+    @staticmethod
+    def simple_formula_text() -> str:
+        return (
+            "reward = 0.25 + 1.2*upright + 0.8*height + 0.6*pose + forward_reward "
+            "- w_vy*(v_y_cmd_axis-v_cmd_y)^2 - w_wz*(w_z-w_cmd_z)^2 "
+            "- k_c*(w_smooth*||action-prev_action||^2 + w_tau*tau_effort + w_slip*foot_slip)"
         )
 
     def reset_state(self, initial_target_distance: float | None = None) -> None:
@@ -193,6 +201,7 @@ class Go1RewardComputer:
         pitch: float,
         yaw: float,
         initial_yaw: float,
+        heading_reference_yaw: float | None = None,
         yaw_rate: float,
         height: float,
         current_pose: np.ndarray,
@@ -210,7 +219,8 @@ class Go1RewardComputer:
         penalty_curriculum_factor: float = 1.0,
     ) -> dict[str, float]:
         curriculum_factor = float(np.clip(penalty_curriculum_factor, 0.0, 1.0))
-        heading_error = self._wrapped_abs_angle_diff(yaw, initial_yaw)
+        heading_reference = float(initial_yaw) if heading_reference_yaw is None else float(heading_reference_yaw)
+        heading_error = self._wrapped_abs_angle_diff(yaw, heading_reference)
 
         upright_term = float(np.exp(-self.weights.upright_exp_scale * (roll * roll + pitch * pitch)))
         height_term = float(np.exp(-self.weights.height_exp_scale * abs(height - self.target_height)))
@@ -339,6 +349,7 @@ class Go1RewardComputer:
         return {
             "reward": float(reward),
             "heading_error": float(heading_error),
+            "heading_reference_yaw": float(heading_reference),
             "upright_term": float(upright_term),
             "height_term": float(height_term),
             "pose_term": float(pose_term),

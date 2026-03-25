@@ -13,6 +13,9 @@ from utils.rewards.go1_reward import Go1RewardComputer
 class Go1Env(gym.Env):
     @staticmethod
     def reward_formula() -> str:
+        reward_mode = os.getenv("GO1_REWARD_MODE", "advanced").strip().lower()
+        if reward_mode == "simple":
+            return Go1RewardComputer.simple_formula_text()
         return Go1RewardComputer.formula_text()
 
     def __init__(self, settle_steps: int = 20):
@@ -68,6 +71,16 @@ class Go1Env(gym.Env):
         self.initial_yaw = 0.0
         self.initial_heading = np.array([1.0, 0.0], dtype=np.float64)
         self.heading_flip = os.getenv("GO1_HEADING_FLIP", "0") == "1"
+        self.reward_mode = os.getenv("GO1_REWARD_MODE", "advanced").strip().lower()
+        self.direction_command_mode = os.getenv("GO1_DIRECTION_COMMAND_MODE", "0") == "1"
+        self.command_vx = float(os.getenv("GO1_CMD_VX", "0.8"))
+        self.command_vy = float(os.getenv("GO1_CMD_VY", "0.0"))
+        self.command_wz = float(os.getenv("GO1_CMD_WZ", "0.0"))
+        self.command_lateral_penalty_weight = float(os.getenv("GO1_LATERAL_PENALTY_WEIGHT", "0.8"))
+        self.command_yaw_penalty_weight = float(os.getenv("GO1_YAW_PENALTY_WEIGHT", "0.08"))
+        self.command_energy_penalty_weight = float(os.getenv("GO1_ENERGY_PENALTY_WEIGHT", "0.012"))
+        self.command_slip_penalty_weight = float(os.getenv("GO1_SLIP_PENALTY_WEIGHT", "0.25"))
+        self.command_smoothness_penalty_weight = float(os.getenv("GO1_SMOOTHNESS_PENALTY_WEIGHT", "0.03"))
         self.use_target_guidance = os.getenv("GO1_USE_TARGET_GUIDANCE", "1") == "1"
         self.target_distance_m = float(os.getenv("GO1_TARGET_DISTANCE_M", "5.0"))
         self.target_success_radius_m = float(os.getenv("GO1_TARGET_SUCCESS_RADIUS_M", "0.35"))
@@ -159,6 +172,7 @@ class Go1Env(gym.Env):
         self.steps_alive = 0
         self.episode_count = 0
         self.best_target_distance = np.inf
+        self.best_forward_distance = 0.0
         self.steps_since_progress = 0
 
     @staticmethod
@@ -278,6 +292,10 @@ class Go1Env(gym.Env):
         body_forward_velocity = vx * float(np.cos(yaw)) + vy * float(np.sin(yaw))
 
         velocity_xy = np.array([vx, vy], dtype=np.float64)
+        command_heading = self.initial_heading
+        lateral_heading = np.array([-command_heading[1], command_heading[0]], dtype=np.float64)
+        forward_velocity_command_axis = float(np.dot(velocity_xy, command_heading))
+        lateral_velocity_command_axis = float(np.dot(velocity_xy, lateral_heading))
         to_target_xy = self.target_xy - np.array([x_position, y_position], dtype=np.float64)
         target_distance_remaining = float(np.linalg.norm(to_target_xy))
         if target_distance_remaining > 1e-6:
@@ -285,13 +303,20 @@ class Go1Env(gym.Env):
         else:
             target_direction = self.initial_heading
 
-        if self.use_target_guidance:
+        if self.direction_command_mode:
+            forward_velocity = forward_velocity_command_axis
+        elif self.use_target_guidance:
             forward_velocity = float(np.dot(velocity_xy, target_direction))
         else:
             forward_velocity = (
                 vx * float(self.initial_heading[0])
                 + vy * float(self.initial_heading[1])
             )
+        heading_target_yaw = (
+            float(self.initial_yaw)
+            if self.direction_command_mode
+            else float(np.arctan2(target_direction[1], target_direction[0]))
+        )
         forward_reward = 1.5 * float(np.clip(forward_velocity, 0.0, 1.5))
 
         joint_velocities = obs[12:24]
@@ -307,27 +332,127 @@ class Go1Env(gym.Env):
         penalty_curriculum_factor = self._current_penalty_curriculum_factor()
         joint_torques = self._read_joint_torques()
 
-        reward_terms = self.reward_computer.compute(
-            roll=float(roll),
-            pitch=float(pitch),
-            yaw=float(yaw),
-            initial_yaw=float(self.initial_yaw),
-            yaw_rate=float(angular_rate[2]),
-            height=height,
-            current_pose=current_pose,
-            action=bounded_action,
-            prev_action=self.prev_action,
-            prev_prev_action=self.prev_prev_action,
-            joint_velocities=joint_velocities,
-            prev_joint_velocities=self.prev_joint_velocities,
-            vz=vz,
-            forward_velocity=forward_velocity,
-            target_distance_remaining=target_distance_remaining,
-            foot_contacts=foot_contacts,
-            speed_target_override=speed_target,
-            measured_torques=joint_torques,
-            penalty_curriculum_factor=penalty_curriculum_factor,
-        )
+        if self.reward_mode == "simple":
+            upright_term = float(np.exp(-4.0 * (roll * roll + pitch * pitch)))
+            height_term = float(np.exp(-35.0 * abs(height - self.target_height)))
+            pose_error = float(np.mean(np.abs(current_pose - self.default_pose_array)))
+            pose_term = float(np.exp(-2.5 * pose_error))
+            action_magnitude_penalty = 0.0
+            action_smoothness_penalty = (
+                penalty_curriculum_factor
+                * self.command_smoothness_penalty_weight
+                * float(np.sum(np.square(bounded_action - self.prev_action)))
+            )
+            lateral_error = lateral_velocity_command_axis - self.command_vy
+            lateral_drift_penalty = self.command_lateral_penalty_weight * float(lateral_error * lateral_error)
+            yaw_error = float(angular_rate[2]) - self.command_wz
+            yaw_rate_penalty = self.command_yaw_penalty_weight * float(yaw_error * yaw_error)
+            mean_torque_effort = float(np.mean(np.square(joint_torques)))
+            torque_effort_penalty = (
+                penalty_curriculum_factor
+                * self.command_energy_penalty_weight
+                * (mean_torque_effort / 12.0)
+            )
+            calf_velocity_indices = [2, 5, 8, 11]
+            calf_vel_abs = np.abs(joint_velocities[calf_velocity_indices])
+            if foot_contacts is not None and foot_contacts.size == 4:
+                stance_mask = foot_contacts > 0.5
+            else:
+                stance_mask = np.ones(4, dtype=bool)
+            if np.any(stance_mask):
+                foot_slip_ratio = float(np.mean(calf_vel_abs[stance_mask]) / 4.5)
+            else:
+                foot_slip_ratio = 0.0
+            foot_slip_penalty = (
+                penalty_curriculum_factor
+                * self.command_slip_penalty_weight
+                * foot_slip_ratio
+            )
+            heading_error = 0.0
+            reward = (
+                0.25
+                + 1.2 * upright_term
+                + 0.8 * height_term
+                + 0.6 * pose_term
+                + forward_reward
+                - lateral_drift_penalty
+                - action_magnitude_penalty
+                - action_smoothness_penalty
+                - yaw_rate_penalty
+                - torque_effort_penalty
+                - foot_slip_penalty
+            )
+
+            front_joint_velocity_magnitude = float(np.mean(np.abs(joint_velocities[0:6])))
+            rear_joint_velocity_magnitude = float(np.mean(np.abs(joint_velocities[6:12])))
+            hind_ratio = rear_joint_velocity_magnitude / max(
+                front_joint_velocity_magnitude + rear_joint_velocity_magnitude,
+                1e-9,
+            )
+            reward_terms = {
+                "reward": float(reward),
+                "heading_error": float(heading_error),
+                "heading_reference_yaw": float(heading_target_yaw if self.use_target_guidance else self.initial_yaw),
+                "heading_penalty": 0.0,
+                "yaw_rate_penalty": float(yaw_rate_penalty),
+                "action_magnitude_penalty": float(action_magnitude_penalty),
+                "action_smoothness_penalty": float(action_smoothness_penalty),
+                "action_jerk_penalty": 0.0,
+                "joint_velocity_delta_penalty": 0.0,
+                "vertical_velocity_penalty": 0.0,
+                "feet_gait_reward": 0.0,
+                "gait_sync_score": 0.0,
+                "joint_mirror_penalty": 0.0,
+                "joint_mirror_error": 0.0,
+                "feet_air_time_variance_penalty": 0.0,
+                "feet_air_time_variance": 0.0,
+                "target_progress_delta": 0.0,
+                "target_progress_reward": 0.0,
+                "speed_tracking_term": 0.0,
+                "speed_tracking_reward": 0.0,
+                "speed_target": float(self.command_vx),
+                "stride_amplitude_score": 0.0,
+                "stride_amplitude_reward": 0.0,
+                "hind_engagement_term": 0.0,
+                "hind_engagement_reward": 0.0,
+                "foot_clearance_term": 0.0,
+                "foot_clearance_reward": 0.0,
+                "foot_slip_term": float(foot_slip_ratio),
+                "foot_slip_penalty": float(foot_slip_penalty),
+                "foot_slip_ratio": float(np.clip(foot_slip_ratio, 0.0, 1.0)),
+                "mean_torque_effort": float(mean_torque_effort),
+                "mean_mechanical_work": 0.0,
+                "torque_effort_penalty": float(torque_effort_penalty),
+                "mechanical_power_penalty": 0.0,
+                "penalty_curriculum_factor": float(penalty_curriculum_factor),
+                "front_joint_velocity_magnitude": float(front_joint_velocity_magnitude),
+                "rear_joint_velocity_magnitude": float(rear_joint_velocity_magnitude),
+                "hind_motion_ratio": float(hind_ratio),
+                "using_contact_sensors": float(1.0 if (foot_contacts is not None) else 0.0),
+            }
+        else:
+            reward_terms = self.reward_computer.compute(
+                roll=float(roll),
+                pitch=float(pitch),
+                yaw=float(yaw),
+                initial_yaw=float(self.initial_yaw),
+                heading_reference_yaw=heading_target_yaw if self.use_target_guidance else float(self.initial_yaw),
+                yaw_rate=float(angular_rate[2]),
+                height=height,
+                current_pose=current_pose,
+                action=bounded_action,
+                prev_action=self.prev_action,
+                prev_prev_action=self.prev_prev_action,
+                joint_velocities=joint_velocities,
+                prev_joint_velocities=self.prev_joint_velocities,
+                vz=vz,
+                forward_velocity=forward_velocity,
+                target_distance_remaining=target_distance_remaining,
+                foot_contacts=foot_contacts,
+                speed_target_override=speed_target,
+                measured_torques=joint_torques,
+                penalty_curriculum_factor=penalty_curriculum_factor,
+            )
 
         heading_error = reward_terms["heading_error"]
         heading_penalty = reward_terms["heading_penalty"]
@@ -348,14 +473,28 @@ class Go1Env(gym.Env):
         self.prev_prev_action = self.prev_action.copy()
         self.prev_action = bounded_action
 
+        delta_xy = np.array(
+            [x_position, y_position],
+            dtype=np.float64,
+        ) - self.episode_start_xy
+        forward_distance = float(np.dot(delta_xy, self.initial_heading))
+
         tipped = abs(roll) > 1.0 or abs(pitch) > 1.0
         too_low = height < (self.target_height - 0.12)
-        success = target_distance_remaining <= self.target_success_radius_m
-        if target_distance_remaining + self.no_progress_epsilon_m < self.best_target_distance:
-            self.best_target_distance = target_distance_remaining
-            self.steps_since_progress = 0
+        if self.direction_command_mode:
+            success = False
+            if forward_distance > self.best_forward_distance + self.no_progress_epsilon_m:
+                self.best_forward_distance = forward_distance
+                self.steps_since_progress = 0
+            else:
+                self.steps_since_progress += 1
         else:
-            self.steps_since_progress += 1
+            success = target_distance_remaining <= self.target_success_radius_m
+            if target_distance_remaining + self.no_progress_epsilon_m < self.best_target_distance:
+                self.best_target_distance = target_distance_remaining
+                self.steps_since_progress = 0
+            else:
+                self.steps_since_progress += 1
 
         no_progress = (
             (self.steps_since_progress >= self.no_progress_patience_steps)
@@ -381,21 +520,18 @@ class Go1Env(gym.Env):
         if truncated and not terminated:
             termination_reason = "truncation"
 
-        delta_xy = np.array(
-            [x_position, y_position],
-            dtype=np.float64,
-        ) - self.episode_start_xy
-        forward_distance = float(np.dot(delta_xy, self.initial_heading))
-
         info = {
             "roll": float(roll),
             "pitch": float(pitch),
             "yaw": float(yaw),
             "initial_yaw": float(self.initial_yaw),
+            "heading_target_yaw": float(reward_terms["heading_reference_yaw"]),
             "heading_error": float(heading_error),
             "height": height,
             "forward_velocity_world_x": vx,
             "lateral_velocity_world_y": vy,
+            "forward_velocity_command_axis": forward_velocity_command_axis,
+            "lateral_velocity_command_axis": lateral_velocity_command_axis,
             "body_forward_velocity": float(body_forward_velocity),
             "forward_velocity_initial_heading": float(forward_velocity),
             "forward_velocity_to_target": float(np.dot(velocity_xy, target_direction)),
@@ -419,6 +555,10 @@ class Go1Env(gym.Env):
             "action_clip_ratio": float(np.mean(np.abs(action - bounded_action))),
             "residual_action_max": self.residual_action_max,
             "residual_max_rad": self.residual_max_rad,
+            "direction_command_mode": int(self.direction_command_mode),
+            "command_vx": float(self.command_vx),
+            "command_vy": float(self.command_vy),
+            "command_wz": float(self.command_wz),
             "action_magnitude_penalty": action_magnitude_penalty,
             "action_smoothness_penalty": action_smoothness_penalty,
             "action_jerk_penalty": action_jerk_penalty,
@@ -486,6 +626,7 @@ class Go1Env(gym.Env):
         self.contact_zero_steps = 0
         self.contact_sensor_reliable = self.has_foot_contact_sensors
         self.steps_since_progress = 0
+        self.best_forward_distance = 0.0
 
         self.robot_node.resetPhysics()
         translation_field = self.robot_node.getField("translation")
