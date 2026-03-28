@@ -1,6 +1,8 @@
 import sys
 import os
+import json
 from pathlib import Path
+from datetime import datetime, timezone
 
 sys.path.append(r"C:\Program Files\Webots\lib\controller\python")
 
@@ -28,6 +30,10 @@ TARGET_DEF = "TRAINING_TARGET"
 PRINT_TRAINING_CONFIG = False
 
 
+def _utc_now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
 def main() -> None:
     os.environ["GO1_HEADING_FLIP"] = "1" if HEADING_FLIP else "0"
     os.environ["GO1_DEBUG_DIAGNOSTICS"] = "1" if DEBUG_DIAGNOSTICS else "0"
@@ -39,6 +45,26 @@ def main() -> None:
     run_dir = create_run_dir("run_ppo_base")
     tensorboard_dir = run_dir / "tensorboard"
     tensorboard_dir.mkdir(parents=True, exist_ok=True)
+    model_name = "PPO(MlpPolicy)"
+    started_utc = _utc_now_iso()
+
+    print(
+        "PPO base training start | "
+        f"date_utc={started_utc} "
+        f"run_folder={run_dir} "
+        f"model={model_name}"
+    )
+
+    metadata = {
+        "created_utc": started_utc,
+        "run_dir": str(run_dir),
+        "model": model_name,
+        "controller": str(Path(__file__).resolve()),
+    }
+    metadata_path = run_dir / "run_config.json"
+    with metadata_path.open("w", encoding="utf-8") as f:
+        json.dump(metadata, f, indent=2)
+    print(f"Saved reproducibility metadata: {metadata_path}")
 
     base_env = Go1Env()
     env = make_monitored_env(base_env, run_dir)

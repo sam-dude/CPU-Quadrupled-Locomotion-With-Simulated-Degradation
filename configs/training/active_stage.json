@@ -1,3 +1,6 @@
 {
-  "stage": "clean/clean_policy"
+  "active_config": "configs/training/clean/clean_policy_from_bc.json",
+  "stage": "clean_policy_from_bc",
+  "experiment_id": "EXP-005B",
+  "note": "pi_C training run from BC with 34D contact-augmented observations. Run this stage before degraded policy training."
 }

@@ -39,10 +39,21 @@ def _as_env_value(value: Any) -> str:
 
 def _load_stage_config(stage_name: str) -> tuple[Path, dict[str, Any]]:
     normalized_stage = stage_name.replace("\\", "/").strip("/")
-    candidates = [
-        STAGE_CONFIG_DIR / f"{normalized_stage}.json",
-        STAGE_CONFIG_DIR / normalized_stage / "index.json",
-    ]
+    candidates: list[Path] = []
+
+    if normalized_stage.lower().endswith(".json"):
+        stage_path = Path(normalized_stage)
+        if stage_path.is_absolute():
+            candidates.append(stage_path)
+        else:
+            candidates.append(workspace_root / stage_path)
+
+    candidates.extend(
+        [
+            STAGE_CONFIG_DIR / f"{normalized_stage}.json",
+            STAGE_CONFIG_DIR / normalized_stage / "index.json",
+        ]
+    )
 
     config_path = None
     for candidate in candidates:
@@ -76,12 +87,16 @@ def _resolve_stage_name() -> tuple[str, str]:
         if not isinstance(active_config, dict):
             raise ValueError(f"Invalid active stage config format: {ACTIVE_STAGE_CONFIG_PATH}")
 
+        active_config_path = active_config.get("active_config")
+        if isinstance(active_config_path, str) and active_config_path.strip():
+            return active_config_path.strip(), "active_stage_file:active_config"
+
         stage = active_config.get("stage")
         if isinstance(stage, str) and stage.strip():
             return stage.strip(), "active_stage_file"
 
         raise ValueError(
-            f"Missing 'stage' string in active stage config: {ACTIVE_STAGE_CONFIG_PATH}"
+            f"Missing 'active_config' or 'stage' string in active stage config: {ACTIVE_STAGE_CONFIG_PATH}"
         )
 
     return STAGE_NAME, "default"
@@ -129,12 +144,14 @@ def _write_reproducibility_metadata(
     checkpoint_freq: int,
     seed: int,
     stage_source: str,
+    model: str,
 ) -> None:
     metadata = {
         "created_utc": _utc_now_iso(),
         "stage": stage_name,
         "stage_config_path": str(stage_config_path),
         "run_dir": str(run_dir),
+        "model": model,
         "init_model_path": str(init_model_path),
         "total_timesteps": int(total_timesteps),
         "checkpoint_freq": int(checkpoint_freq),
@@ -183,6 +200,14 @@ def main() -> None:
     run_dir = create_run_dir(run_prefix)
     tensorboard_dir = run_dir / "tensorboard"
     tensorboard_dir.mkdir(parents=True, exist_ok=True)
+    model_name = "PPO(MlpPolicy)"
+
+    print(
+        "PPO training start | "
+        f"date_utc={_utc_now_iso()} "
+        f"run_folder={run_dir} "
+        f"model={model_name}"
+    )
 
     base_env = Go1Env()
     env = make_monitored_env(base_env, run_dir)
@@ -201,6 +226,7 @@ def main() -> None:
         total_timesteps=total_timesteps,
         checkpoint_freq=checkpoint_freq,
         seed=seed,
+        model=model_name,
     )
 
     if print_training_config:

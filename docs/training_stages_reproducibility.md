@@ -4,13 +4,15 @@ This project now uses explicit stage presets in `configs/training`.
 
 Recommended structure is grouped by environment regime:
 
-- `configs/training/clean/` for non-degraded training (`stage_a`, `stage_b`, `clean_policy`)
-- `configs/training/degraded/` for degraded-environment training (`degraded_policy`)
+- `configs/training/clean/` for non-degraded training (`stage_a`, `stage_b`, `clean_policy`, `clean_policy_from_bc`)
+- `configs/training/degraded/` for degraded-environment training (`degraded_policy`, `degraded_policy_from_bc`)
 
 - `stage_a.json`: starts PPO from BC model (`run_bc_*/go1_bc_policy.zip`), mobility-first constraints.
 - `stage_b.json`: resumes PPO from Stage A (`run_ppo_stage_a_*/go1_ppo_final.zip`), tighter hardware-reality constraints.
 - `clean/clean_policy.json`: clean-dynamics paper baseline using simple survival-centric reward.
+- `clean/clean_policy_from_bc.json`: retrain clean policy from BC with simple direction-command reward.
 - `degraded/degraded_policy.json`: follow-up degraded-policy stage initialized from clean-policy outputs.
+- `degraded/degraded_policy_from_bc.json`: retrain degraded policy directly from BC with simple direction-command reward.
 
 ## File layout
 
@@ -24,7 +26,9 @@ Recommended structure is grouped by environment regime:
 - `configs/training/stage_a.json`
 - `configs/training/stage_b.json`
 - `configs/training/clean/clean_policy.json`
+- `configs/training/clean/clean_policy_from_bc.json`
 - `configs/training/degraded/degraded_policy.json`
+- `configs/training/degraded/degraded_policy_from_bc.json`
 
 Every new run writes:
 
@@ -90,3 +94,8 @@ This prevents "latest run" drift.
 
 - Use `clean/clean_policy` as the documented non-degraded baseline stage.
 - Keep `degraded/degraded_policy` as the later robustness/degradation stage for subsequent experiments.
+
+## BC re-initialized variants
+
+- Use `clean/clean_policy_from_bc` to retrain $\pi_C$ from $\pi_{BC}$ with simple direction-command reward.
+- Use `degraded/degraded_policy_from_bc` to retrain $\pi_D$ from $\pi_{BC}$ with the same reward, while enabling degradation in runtime environment setup.

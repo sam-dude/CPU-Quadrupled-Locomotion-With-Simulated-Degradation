@@ -26,7 +26,7 @@ def main() -> None:
         "mean_joint_mirror_penalty",
         "mean_target_progress_reward",
         "mean_speed_tracking_reward",
-        "mean_stride_amplitude_reward",
+        "mean_stride_amplitude_reward", 
     ]
     missing = [c for c in required if c not in df.columns]
     if missing:

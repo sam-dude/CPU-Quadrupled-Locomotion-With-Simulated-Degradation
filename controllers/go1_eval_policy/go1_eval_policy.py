@@ -19,7 +19,7 @@ from utils.logging.paper_metrics import (
     utc_now_iso,
 )
 
-RUN_FOLDER_NAME = "run_clean_policy_20260324_231730"
+RUN_FOLDER_NAME = "run_degraded_policy_from_bc_20260326_174359"
 EPISODES = 50
 DETERMINISTIC = True
 CONDITION = "clean"

@@ -4,10 +4,19 @@ EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/project
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
 
 WorldInfo {
+  contactProperties [
+    ContactProperties {
+      material1 "go1_foot"
+      material2 "floor_mat"
+      coulombFriction [
+        1
+      ]
+    }
+  ]
 }
 Viewpoint {
-  orientation 0.0004772241294773046 0.9999937989312107 -0.003489177017008453 0.2658007820153889
-  position -1.820959782333584 0.10964176080684772 0.595701462972847
+  orientation 0.08518975753855218 -0.7190283287971359 -0.6897397825250624 5.942925492059417
+  position -2.399995887276685 -0.4693209074510205 0.5936349499410126
   follow "rectangle arena"
   followType "Mounted Shot"
 }
@@ -111,7 +120,7 @@ Robot {
             }
           ]
           endPoint Solid {
-            translation 0.18809987183502386 -0.04674985242179138 5.0814766216252506e-05
+            translation 0.18809987183502386 -0.04674985242179138 5.081476621626742e-05
             rotation -1 0 0 3.397072593743987e-06
             children [
               Pose {
@@ -194,9 +203,13 @@ Robot {
                               TouchSensor {
                                 name "FR_foot_touch"
                                 type "bumper"
+                                boundingObject Sphere {
+                                  radius 0.02
+                                }
                               }
                             ]
                             name "FR_foot"
+                            contactMaterial "go1_foot"
                             boundingObject Sphere {
                               radius 0.02
                             }
@@ -421,7 +434,7 @@ Robot {
             }
           ]
           endPoint Solid {
-            translation 0.18809983384550047 0.046749805000856966 5.22840936679795e-05
+            translation 0.18809983384550047 0.046749805000856966 5.228409366796367e-05
             rotation 1 0 0 3.4510265762178555e-06
             children [
               USE hip_visual
@@ -491,9 +504,13 @@ Robot {
                               TouchSensor {
                                 name "FL_foot_touch"
                                 type "bumper"
+                                boundingObject Sphere {
+                                  radius 0.02
+                                }
                               }
                             ]
                             name "FL_foot"
+                            contactMaterial "go1_foot"
                             boundingObject Sphere {
                               radius 0.02
                             }
@@ -714,8 +731,8 @@ Robot {
             }
           ]
           endPoint Solid {
-            translation -0.188100039605372 -0.046749940561490386 3.50023566505136e-05
-            rotation -0.9817992842609146 0.18990746809385575 -0.002306292899210066 2.6023759240767676e-06
+            translation -0.18810003960537242 -0.04674994056149052 3.500235665382376e-05
+            rotation -0.9904218052076974 0.13806460971229667 -0.001676697383883936 2.594171907578369e-06
             children [
               Pose {
                 rotation 0 0 -1 3.141593
@@ -785,9 +802,13 @@ Robot {
                               TouchSensor {
                                 name "RR_foot_touch"
                                 type "bumper"
+                                boundingObject Sphere {
+                                  radius 0.02
+                                }
                               }
                             ]
                             name "RR_foot"
+                            contactMaterial "go1_foot"
                             boundingObject Sphere {
                               radius 0.02
                             }
@@ -1008,8 +1029,8 @@ Robot {
             }
           ]
           endPoint Solid {
-            translation -0.18810005503608201 0.04674993435695126 3.647180137170329e-05
-            rotation 0.984229561334447 0.17687728148528944 0.0025686357810563542 2.654415077466621e-06
+            translation -0.18810005503608349 0.04674993435695173 3.647180137383857e-05
+            rotation 0.9920754998816785 0.12562990892861414 0.0018244224033161199 2.6477145364812484e-06
             children [
               Pose {
                 rotation 0 1 0 3.141593
@@ -1079,9 +1100,13 @@ Robot {
                               TouchSensor {
                                 name "RL_foot_touch"
                                 type "bumper"
+                                boundingObject Sphere {
+                                  radius 0.02
+                                }
                               }
                             ]
                             name "RL_foot"
+                            contactMaterial "go1_foot"
                             boundingObject Sphere {
                               radius 0.02
                             }
@@ -1428,7 +1453,7 @@ Robot {
   physics Physics {
     mass 12
   }
-  controller "go1_test_policy"
+  controller "go1_eval_paper_metrics"
   supervisor TRUE
 }
 Solid {
@@ -1488,6 +1513,7 @@ Solid {
         }
       ]
       name "floor"
+      contactMaterial "floor_mat"
       model "floor"
       boundingObject Plane {
         size 25 5

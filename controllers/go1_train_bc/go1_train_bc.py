@@ -1,5 +1,7 @@
 import sys
+import json
 from pathlib import Path
+from datetime import datetime, timezone
 
 sys.path.append(r"C:\Program Files\Webots\lib\controller\python")
 
@@ -20,6 +22,10 @@ BC_BATCH_SIZE = 64
 BC_LEARNING_RATE = 1e-3
 
 
+def _utc_now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
 def main() -> None:
     trajectory_path = find_artifact(
         run_folder_name=TRAJECTORY_RUN_FOLDER_NAME,
@@ -29,6 +35,30 @@ def main() -> None:
 
     run_dir = create_run_dir("run_bc")
     output_model_path = run_dir / "go1_bc_policy"
+    model_name = "PPO(MlpPolicy)"
+    started_utc = _utc_now_iso()
+
+    print(
+        "BC training start | "
+        f"date_utc={started_utc} "
+        f"run_folder={run_dir} "
+        f"model={model_name}"
+    )
+    print(f"BC expert data folder: {trajectory_path.parent}")
+    print(f"BC expert data file: {trajectory_path}")
+
+    metadata = {
+        "created_utc": started_utc,
+        "run_dir": str(run_dir),
+        "model": model_name,
+        "dataset_file": str(trajectory_path),
+        "dataset_folder": str(trajectory_path.parent),
+        "controller": str(Path(__file__).resolve()),
+    }
+    metadata_path = run_dir / "run_config.json"
+    with metadata_path.open("w", encoding="utf-8") as f:
+        json.dump(metadata, f, indent=2)
+    print(f"Saved reproducibility metadata: {metadata_path}")
 
     env = Go1Env()
     train_bc_from_dataset(

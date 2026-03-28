@@ -186,6 +186,9 @@ PROTO go1 [
                                 TouchSensor {
                                   name "FR_foot_touch"
                                   type "bumper"
+                                  boundingObject Sphere {
+                                    radius 0.02
+                                  }
                                 }
                               ]
                               name "FR_foot"
@@ -463,6 +466,9 @@ PROTO go1 [
                                 TouchSensor {
                                   name "FL_foot_touch"
                                   type "bumper"
+                                  boundingObject Sphere {
+                                    radius 0.02
+                                  }
                                 }
                               ]
                               name "FL_foot"
@@ -739,6 +745,9 @@ PROTO go1 [
                                 TouchSensor {
                                   name "RR_foot_touch"
                                   type "bumper"
+                                  boundingObject Sphere {
+                                    radius 0.02
+                                  }
                                 }
                               ]
                               name "RR_foot"
@@ -1015,6 +1024,9 @@ PROTO go1 [
                                 TouchSensor {
                                   name "RL_foot_touch"
                                   type "bumper"
+                                  boundingObject Sphere {
+                                    radius 0.02
+                                  }
                                 }
                               ]
                               name "RL_foot"
