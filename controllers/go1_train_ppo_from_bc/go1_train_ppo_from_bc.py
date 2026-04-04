@@ -168,6 +168,11 @@ def _write_reproducibility_metadata(
         json.dump(metadata, f, indent=2)
     print(f"Saved reproducibility metadata: {metadata_path}")
 
+    applied_env_path = run_dir / "applied_go1_environment.json"
+    with applied_env_path.open("w", encoding="utf-8") as f:
+        json.dump(applied_go1_env, f, indent=2, sort_keys=True)
+    print(f"Saved applied GO1 environment config: {applied_env_path}")
+
 
 def main() -> None:
     stage_name, stage_source = _resolve_stage_name()

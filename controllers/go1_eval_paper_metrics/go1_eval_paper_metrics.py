@@ -24,10 +24,11 @@ from utils.logging.paper_metrics import utc_now_iso
 FAILURE_REASONS = {"fall", "base_contact", "tilt_limit_exceeded"}
 
 RUN_FOLDER_NAME = "run_clean_policy_from_bc_20260328_162902"
+# RUN_FOLDER_NAME = "run_degraded_policy_from_bc_20260402_221943"
 CHECKPOINT_PATH = None
 EPISODES = 50
 DETERMINISTIC = True
-CONDITION = "auto"
+CONDITION = "degraded"
 MAX_STEPS = 1000
 REQUIRE_VALID_SLIP_SAMPLES = True
 LOG_TOUCH_PER_STEP = True
@@ -37,7 +38,23 @@ CONTACT_SOURCE = "auto"
 FAIL_LOUD_ZERO_PHYSICS_CONTACT_STEPS = 120
 WARN_TOUCH_SATURATION_RATIO = 0.98
 FORCE_CLEAN_ENV = False
+FORCE_DEGRADED_ENV = True
 SKIP_CONFIG_CONDITION_GATE = False
+
+DEGRADED_STAGE_CONFIG_PATH = (
+    workspace_root / "configs" / "training" / "degraded" / "degraded_policy_from_bc.json"
+)
+DEGRADATION_GO1_KEYS = [
+    "DEGRADATION_MODEL_ACTIVE",
+    "MOTOR_STRENGTH_MIN",
+    "MOTOR_STRENGTH_MAX",
+    "LATENCY_MS_MIN",
+    "LATENCY_MS_MAX",
+    "IMU_NOISE_STD",
+    "IMU_BIAS_RANGE",
+    "FRICTION_MIN",
+    "FRICTION_MAX",
+]
 
 
 def _find_model_path(run_folder_name: str | None) -> Path:
@@ -183,6 +200,43 @@ def _apply_clean_environment_override() -> dict[str, str]:
     return overrides
 
 
+def _as_env_value(value: object) -> str:
+    if isinstance(value, bool):
+        return "1" if value else "0"
+    return str(value)
+
+
+def _apply_degraded_environment_override() -> dict[str, str]:
+    defaults = {
+        "GO1_DEGRADATION_MODEL_ACTIVE": "1",
+        "GO1_MOTOR_STRENGTH_MIN": "0.6",
+        "GO1_MOTOR_STRENGTH_MAX": "0.8",
+        "GO1_LATENCY_MS_MIN": "15",
+        "GO1_LATENCY_MS_MAX": "40",
+        "GO1_IMU_NOISE_STD": "0.05",
+        "GO1_IMU_BIAS_RANGE": "0.05",
+        "GO1_FRICTION_MIN": "0.2",
+        "GO1_FRICTION_MAX": "1.0",
+    }
+
+    overrides = dict(defaults)
+    if DEGRADED_STAGE_CONFIG_PATH.exists():
+        try:
+            with DEGRADED_STAGE_CONFIG_PATH.open("r", encoding="utf-8") as f:
+                stage_config = json.load(f)
+            go1_env = stage_config.get("go1_env", {}) if isinstance(stage_config, dict) else {}
+            if isinstance(go1_env, dict):
+                for key in DEGRADATION_GO1_KEYS:
+                    if key in go1_env:
+                        overrides[f"GO1_{key}"] = _as_env_value(go1_env[key])
+        except Exception:
+            pass
+
+    for key, value in overrides.items():
+        os.environ[key] = value
+    return overrides
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Paper-grade Go1 policy evaluation with TensorBoard logging")
     parser.add_argument("--run-folder", type=str, default=RUN_FOLDER_NAME, help="Training run folder name under training_runs")
@@ -208,6 +262,15 @@ def main() -> None:
         help="Override runtime GO1 env variables so evaluation runs under clean dynamics.",
     )
     parser.add_argument(
+        "--force-degraded-env",
+        action=argparse.BooleanOptionalAction,
+        default=FORCE_DEGRADED_ENV,
+        help=(
+            "Override runtime GO1 env variables so evaluation runs under degraded dynamics. "
+            "Ignored when --force-clean-env is set."
+        ),
+    )
+    parser.add_argument(
         "--skip-config-gate",
         action="store_true",
         default=SKIP_CONFIG_CONDITION_GATE,
@@ -220,8 +283,11 @@ def main() -> None:
     run_config = _load_run_config(run_dir)
     _apply_go1_env_from_run_config(run_config)
     clean_env_overrides: dict[str, str] = {}
+    degraded_env_overrides: dict[str, str] = {}
     if bool(args.force_clean_env):
         clean_env_overrides = _apply_clean_environment_override()
+    elif bool(args.force_degraded_env):
+        degraded_env_overrides = _apply_degraded_environment_override()
     os.environ["GO1_CONTACT_SOURCE"] = str(CONTACT_SOURCE)
 
     requested_condition = str(args.condition).strip().lower()
@@ -230,23 +296,29 @@ def main() -> None:
             f"Unsupported --condition '{args.condition}'. Expected one of: clean, degraded, auto."
         )
 
+    force_clean_env = bool(args.force_clean_env)
+    force_degraded_env = bool(args.force_degraded_env) and (not force_clean_env)
+
     eval_condition = requested_condition
+    if force_degraded_env and requested_condition == "auto":
+        eval_condition = "degraded"
     config_degradation_active = None
     if run_config is not None:
         config_degradation_active = _read_degradation_active_from_run_config(run_config)
-        if requested_condition == "auto":
+        if requested_condition == "auto" and (not force_degraded_env):
             eval_condition = "degraded" if config_degradation_active else "clean"
-        if bool(args.force_clean_env):
+        if force_clean_env:
             eval_condition = "clean"
         intended_degraded = eval_condition.startswith("degrad")
-        if not bool(args.skip_config_gate):
+        gate_bypassed_for_degraded_override = force_degraded_env
+        if not (bool(args.skip_config_gate) or gate_bypassed_for_degraded_override):
             assert config_degradation_active == intended_degraded, (
                 "Condition/config mismatch: "
                 f"condition='{eval_condition}' implies degraded={intended_degraded}, "
                 f"but run config DEGRADATION_MODEL_ACTIVE={config_degradation_active}."
             )
     else:
-        if requested_condition == "auto":
+        if requested_condition == "auto" and (not force_degraded_env):
             eval_condition = "clean"
         intended_degraded = eval_condition.startswith("degrad")
         warnings.warn(
@@ -302,10 +374,17 @@ def main() -> None:
         )
     if bool(args.skip_config_gate):
         print("Config gate bypassed | skip_config_gate=1")
+    elif bool(args.force_degraded_env) and (not bool(args.force_clean_env)):
+        print("Config gate bypassed | reason=force_degraded_env")
     if clean_env_overrides:
         print(
             "Clean env override | "
             f"enabled=1 keys={','.join(sorted(clean_env_overrides.keys()))}"
+        )
+    if degraded_env_overrides:
+        print(
+            "Degraded env override | "
+            f"enabled=1 keys={','.join(sorted(degraded_env_overrides.keys()))}"
         )
     print(
         "Environment gate | "

@@ -1,6 +1,6 @@
 {
-  "active_config": "configs/training/clean/clean_policy_from_bc.json",
-  "stage": "clean_policy_from_bc",
-  "experiment_id": "EXP-005B",
-  "note": "pi_C training run from BC with 34D contact-augmented observations. Run this stage before degraded policy training."
+  "active_config": "configs/training/degraded/degraded_policy_from_bc.json",
+  "stage": "degraded_policy_from_bc",
+  "experiment_id": "EXP-006B",
+  "note": "pi_D training run from BC with degradation model M_D enabled (motor strength, latency, IMU noise/bias, and friction variance)."
 }

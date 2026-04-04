@@ -448,7 +448,7 @@ class Go1Env(gym.Env):
         return self.obs_history[0].copy()
 
     def _apply_motor_strength_to_actuators(self) -> None:
-        scale = float(np.clip(self.episode_motor_strength * self.episode_friction, 0.0, 1.0))
+        scale = float(np.clip(self.episode_motor_strength, 0.0, 1.0))
         if not self.degradation_model_active:
             scale = 1.0
 
@@ -612,7 +612,7 @@ class Go1Env(gym.Env):
             except Exception:
                 pass
         elif self.debug_diagnostics and not self._friction_field_warned:
-            print("[GO1 DEBUG] Floor node has no coulombFriction field; using sampled friction only in actuator scaling.")
+            print("[GO1 DEBUG] Floor node has no coulombFriction field; sampled friction is not applied elsewhere.")
             self._friction_field_warned = True
 
     def _read_imu_with_degradation(self, apply_degradation: bool) -> tuple[np.ndarray, np.ndarray]:
@@ -666,7 +666,7 @@ class Go1Env(gym.Env):
         action = np.clip(action, self.action_space.low, self.action_space.high)
         bounded_action = np.clip(action, -self.residual_action_max, self.residual_action_max)
         actuation_scale = (
-            float(np.clip(self.episode_motor_strength * self.episode_friction, 0.0, 1.0))
+            float(np.clip(self.episode_motor_strength, 0.0, 1.0))
             if self.degradation_model_active
             else 1.0
         )
