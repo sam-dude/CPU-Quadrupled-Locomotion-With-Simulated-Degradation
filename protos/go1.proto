@@ -2,7 +2,7 @@
 # license: Apache License 2.0
 # license url: http://www.apache.org/licenses/LICENSE-2.0
 # This is a proto file for Webots for the go1
-# Extracted from: C:\Users\USER\Robotics\unitree_ros\robots\go1_description\urdf\go1.urdf
+# Extracted from: https://github.com/unitreerobotics/unitree_ros (go1_description)
 
 PROTO go1 [
   field  SFVec3f     translation     0 0 0
@@ -53,7 +53,7 @@ PROTO go1 [
       Solid {
         children [
           DEF trunk_visual CadShape {
-            url "C:/Users/USER/Robotics/unitree_ros/robots/go1_description/meshes/trunk.dae"
+            url "meshes/trunk.dae"
           }
           Solid {
             translation -0.015920 -0.066590 -0.006170
@@ -118,7 +118,7 @@ PROTO go1 [
                   rotation 1.000000 0.000000 0.000000 3.141593
                   children [
                     DEF hip_visual CadShape {
-                      url "C:/Users/USER/Robotics/unitree_ros/robots/go1_description/meshes/hip.dae"
+                      url "meshes/hip.dae"
                     }
                   ]
                 }
@@ -143,7 +143,7 @@ PROTO go1 [
                     translation 0.000000 -0.080000 0.000000
                     children [
                       DEF thigh_mirror_visual CadShape {
-                        url "C:/Users/USER/Robotics/unitree_ros/robots/go1_description/meshes/thigh_mirror.dae"
+                        url "meshes/thigh_mirror.dae"
                       }
                       HingeJoint {
                         jointParameters HingeJointParameters {
@@ -168,7 +168,7 @@ PROTO go1 [
                           rotation 0.000000 -1.000000 0.000000 1.853000
                           children [
                             DEF calf_visual CadShape {
-                              url "C:/Users/USER/Robotics/unitree_ros/robots/go1_description/meshes/calf.dae"
+                              url "meshes/calf.dae"
                             }
                             Solid {
                               translation 0.000000 0.000000 -0.213000
@@ -425,7 +425,7 @@ PROTO go1 [
                     translation 0.000000 0.080000 0.000000
                     children [
                       DEF thigh_visual CadShape {
-                        url "C:/Users/USER/Robotics/unitree_ros/robots/go1_description/meshes/thigh.dae"
+                        url "meshes/thigh.dae"
                       }
                       HingeJoint {
                         jointParameters HingeJointParameters {
@@ -1223,7 +1223,7 @@ PROTO go1 [
             rotation 1.000000 0.000000 0.000000 3.141593
             children [
               DEF depthCamera_visual CadShape {
-                url "C:/Users/USER/Robotics/unitree_ros/robots/go1_description/meshes/depthCamera.dae"
+                url "meshes/depthCamera.dae"
               }
               Pose {
                 translation 0 0 0
@@ -1395,7 +1395,7 @@ PROTO go1 [
             rotation -0.129429 0.129429 0.983106 1.587834
             children [
               DEF ultraSound_visual CadShape {
-                url "C:/Users/USER/Robotics/unitree_ros/robots/go1_description/meshes/ultraSound.dae"
+                url "meshes/ultraSound.dae"
               }
             ]
             name "ultraSound_left"

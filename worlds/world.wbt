@@ -8,15 +8,12 @@ WorldInfo {
     ContactProperties {
       material1 "go1_foot"
       material2 "floor_mat"
-      coulombFriction [
-        1
-      ]
     }
   ]
 }
 Viewpoint {
-  orientation 0.08518975753855218 -0.7190283287971359 -0.6897397825250624 5.942925492059417
-  position -2.399995887276685 -0.4693209074510205 0.5936349499410126
+  orientation 0.129263319332314 -0.5287973714767763 -0.8388470266946437 5.716049824735048
+  position -1.7544783405361701 -0.9079573914424977 0.7623621248843673
   follow "rectangle arena"
   followType "Mounted Shot"
 }
@@ -202,7 +199,6 @@ Robot {
                               }
                               TouchSensor {
                                 name "FR_foot_touch"
-                                type "bumper"
                                 boundingObject Sphere {
                                   radius 0.02
                                 }
@@ -503,7 +499,6 @@ Robot {
                               }
                               TouchSensor {
                                 name "FL_foot_touch"
-                                type "bumper"
                                 boundingObject Sphere {
                                   radius 0.02
                                 }
@@ -801,7 +796,6 @@ Robot {
                               }
                               TouchSensor {
                                 name "RR_foot_touch"
-                                type "bumper"
                                 boundingObject Sphere {
                                   radius 0.02
                                 }
@@ -1099,7 +1093,6 @@ Robot {
                               }
                               TouchSensor {
                                 name "RL_foot_touch"
-                                type "bumper"
                                 boundingObject Sphere {
                                   radius 0.02
                                 }
@@ -1513,8 +1506,8 @@ Solid {
         }
       ]
       name "floor"
-      contactMaterial "floor_mat"
       model "floor"
+      contactMaterial "floor_mat"
       boundingObject Plane {
         size 25 5
       }
