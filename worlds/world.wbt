@@ -12,8 +12,8 @@ WorldInfo {
   ]
 }
 Viewpoint {
-  orientation 0.129263319332314 -0.5287973714767763 -0.8388470266946437 5.716049824735048
-  position -1.7544783405361701 -0.9079573914424977 0.7623621248843673
+  orientation 0.04288037676415025 0.017572384600313958 -0.9989256651963765 2.364428492782221
+  position 1.3971377909021756 1.0423220572723422 0.3495740051035718
   follow "rectangle arena"
   followType "Mounted Shot"
 }
@@ -54,7 +54,7 @@ Robot {
       children [
         DEF trunk_visual CadShape {
           url [
-            "C:/Users/USER/Robotics/unitree_ros/robots/go1_description/meshes/trunk.dae"
+            "../protos/meshes/trunk.dae"
           ]
         }
         Solid {
@@ -125,7 +125,7 @@ Robot {
                 children [
                   DEF hip_visual CadShape {
                     url [
-                      "C:/Users/USER/Robotics/unitree_ros/robots/go1_description/meshes/hip.dae"
+                      "../protos/meshes/hip.dae"
                     ]
                   }
                 ]
@@ -154,7 +154,7 @@ Robot {
                   children [
                     DEF thigh_mirror_visual CadShape {
                       url [
-                        "C:/Users/USER/Robotics/unitree_ros/robots/go1_description/meshes/thigh_mirror.dae"
+                        "../protos/meshes/thigh_mirror.dae"
                       ]
                     }
                     HingeJoint {
@@ -181,7 +181,7 @@ Robot {
                         children [
                           DEF calf_visual CadShape {
                             url [
-                              "C:/Users/USER/Robotics/unitree_ros/robots/go1_description/meshes/calf.dae"
+                              "../protos/meshes/calf.dae"
                             ]
                           }
                           Solid {
@@ -458,7 +458,7 @@ Robot {
                   children [
                     DEF thigh_visual CadShape {
                       url [
-                        "C:/Users/USER/Robotics/unitree_ros/robots/go1_description/meshes/thigh.dae"
+                        "../protos/meshes/thigh.dae"
                       ]
                     }
                     HingeJoint {
@@ -1308,7 +1308,7 @@ Robot {
           children [
             DEF depthCamera_visual CadShape {
               url [
-                "C:/Users/USER/Robotics/unitree_ros/robots/go1_description/meshes/depthCamera.dae"
+                "../protos/meshes/depthCamera.dae"
               ]
             }
             Pose {
@@ -1408,7 +1408,7 @@ Robot {
           children [
             DEF ultraSound_visual CadShape {
               url [
-                "C:/Users/USER/Robotics/unitree_ros/robots/go1_description/meshes/ultraSound.dae"
+                "../protos/meshes/ultraSound.dae"
               ]
             }
           ]
