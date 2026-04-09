@@ -1528,10 +1528,11 @@ Solid {
   translation 1.0 0.775 0.015
   children [
     Shape {
-      appearance PBRAppearance {
-        baseColor 0.25 0.25 0.25
-        roughness 1.0
-        metalness 0
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.25 0.25 0.25
+          specularColor 0.0 0.0 0.0
+        }
       }
       geometry Box {
         size 0.55 0.05 0.03
@@ -1543,15 +1544,17 @@ Solid {
   boundingObject Box {
     size 0.55 0.05 0.03
   }
+  locked TRUE
 }
 Solid {
   translation 1.0 0.22499999999999998 0.015
   children [
     Shape {
-      appearance PBRAppearance {
-        baseColor 0.25 0.25 0.25
-        roughness 1.0
-        metalness 0
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.25 0.25 0.25
+          specularColor 0.0 0.0 0.0
+        }
       }
       geometry Box {
         size 0.55 0.05 0.03
@@ -1563,15 +1566,17 @@ Solid {
   boundingObject Box {
     size 0.55 0.05 0.03
   }
+  locked TRUE
 }
 Solid {
   translation 1.275 0.5 0.015
   children [
     Shape {
-      appearance PBRAppearance {
-        baseColor 0.25 0.25 0.25
-        roughness 1.0
-        metalness 0
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.25 0.25 0.25
+          specularColor 0.0 0.0 0.0
+        }
       }
       geometry Box {
         size 0.05 0.55 0.03
@@ -1583,15 +1588,17 @@ Solid {
   boundingObject Box {
     size 0.05 0.55 0.03
   }
+  locked TRUE
 }
 Solid {
   translation 0.725 0.5 0.015
   children [
     Shape {
-      appearance PBRAppearance {
-        baseColor 0.25 0.25 0.25
-        roughness 1.0
-        metalness 0
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.25 0.25 0.25
+          specularColor 0.0 0.0 0.0
+        }
       }
       geometry Box {
         size 0.05 0.55 0.03
@@ -1603,16 +1610,18 @@ Solid {
   boundingObject Box {
     size 0.05 0.55 0.03
   }
+  locked TRUE
 }
 # --- Pothole 2 (center x=2.3, y=-0.6) ---
 Solid {
   translation 2.3 -0.32499999999999996 0.015
   children [
     Shape {
-      appearance PBRAppearance {
-        baseColor 0.25 0.25 0.25
-        roughness 1.0
-        metalness 0
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.25 0.25 0.25
+          specularColor 0.0 0.0 0.0
+        }
       }
       geometry Box {
         size 0.55 0.05 0.03
@@ -1624,15 +1633,17 @@ Solid {
   boundingObject Box {
     size 0.55 0.05 0.03
   }
+  locked TRUE
 }
 Solid {
   translation 2.3 -0.875 0.015
   children [
     Shape {
-      appearance PBRAppearance {
-        baseColor 0.25 0.25 0.25
-        roughness 1.0
-        metalness 0
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.25 0.25 0.25
+          specularColor 0.0 0.0 0.0
+        }
       }
       geometry Box {
         size 0.55 0.05 0.03
@@ -1644,15 +1655,17 @@ Solid {
   boundingObject Box {
     size 0.55 0.05 0.03
   }
+  locked TRUE
 }
 Solid {
   translation 2.5749999999999997 -0.6 0.015
   children [
     Shape {
-      appearance PBRAppearance {
-        baseColor 0.25 0.25 0.25
-        roughness 1.0
-        metalness 0
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.25 0.25 0.25
+          specularColor 0.0 0.0 0.0
+        }
       }
       geometry Box {
         size 0.05 0.55 0.03
@@ -1664,15 +1677,17 @@ Solid {
   boundingObject Box {
     size 0.05 0.55 0.03
   }
+  locked TRUE
 }
 Solid {
   translation 2.025 -0.6 0.015
   children [
     Shape {
-      appearance PBRAppearance {
-        baseColor 0.25 0.25 0.25
-        roughness 1.0
-        metalness 0
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.25 0.25 0.25
+          specularColor 0.0 0.0 0.0
+        }
       }
       geometry Box {
         size 0.05 0.55 0.03
@@ -1684,16 +1699,18 @@ Solid {
   boundingObject Box {
     size 0.05 0.55 0.03
   }
+  locked TRUE
 }
 # --- Pothole 3 (center x=3.6, y=0.3) ---
 Solid {
   translation 3.6 0.575 0.015
   children [
     Shape {
-      appearance PBRAppearance {
-        baseColor 0.25 0.25 0.25
-        roughness 1.0
-        metalness 0
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.25 0.25 0.25
+          specularColor 0.0 0.0 0.0
+        }
       }
       geometry Box {
         size 0.55 0.05 0.03
@@ -1705,15 +1722,17 @@ Solid {
   boundingObject Box {
     size 0.55 0.05 0.03
   }
+  locked TRUE
 }
 Solid {
   translation 3.6 0.024999999999999967 0.015
   children [
     Shape {
-      appearance PBRAppearance {
-        baseColor 0.25 0.25 0.25
-        roughness 1.0
-        metalness 0
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.25 0.25 0.25
+          specularColor 0.0 0.0 0.0
+        }
       }
       geometry Box {
         size 0.55 0.05 0.03
@@ -1725,15 +1744,17 @@ Solid {
   boundingObject Box {
     size 0.55 0.05 0.03
   }
+  locked TRUE
 }
 Solid {
   translation 3.875 0.3 0.015
   children [
     Shape {
-      appearance PBRAppearance {
-        baseColor 0.25 0.25 0.25
-        roughness 1.0
-        metalness 0
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.25 0.25 0.25
+          specularColor 0.0 0.0 0.0
+        }
       }
       geometry Box {
         size 0.05 0.55 0.03
@@ -1745,15 +1766,17 @@ Solid {
   boundingObject Box {
     size 0.05 0.55 0.03
   }
+  locked TRUE
 }
 Solid {
   translation 3.325 0.3 0.015
   children [
     Shape {
-      appearance PBRAppearance {
-        baseColor 0.25 0.25 0.25
-        roughness 1.0
-        metalness 0
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.25 0.25 0.25
+          specularColor 0.0 0.0 0.0
+        }
       }
       geometry Box {
         size 0.05 0.55 0.03
@@ -1765,16 +1788,18 @@ Solid {
   boundingObject Box {
     size 0.05 0.55 0.03
   }
+  locked TRUE
 }
-# --- Scattered debris (debris_05 shifted to x=2.85 for curb clearance) ---
+# --- Scattered debris (debris_05 at x=2.85, past the curb) ---
 Solid {
   translation 0.7 -0.4 0.04
   children [
     Shape {
-      appearance PBRAppearance {
-        baseColor 0.45 0.38 0.3
-        roughness 1.0
-        metalness 0
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.45 0.38 0.3
+          specularColor 0.0 0.0 0.0
+        }
       }
       geometry Box {
         size 0.15 0.15 0.08
@@ -1786,16 +1811,18 @@ Solid {
   boundingObject Box {
     size 0.15 0.15 0.08
   }
+  locked TRUE
 }
 Solid {
   translation 1.1 0.8 0.04
   rotation 0 0 1 0.3
   children [
     Shape {
-      appearance PBRAppearance {
-        baseColor 0.45 0.38 0.3
-        roughness 1.0
-        metalness 0
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.45 0.38 0.3
+          specularColor 0.0 0.0 0.0
+        }
       }
       geometry Box {
         size 0.15 0.15 0.08
@@ -1807,15 +1834,17 @@ Solid {
   boundingObject Box {
     size 0.15 0.15 0.08
   }
+  locked TRUE
 }
 Solid {
   translation 1.8 -0.9 0.03
   children [
     Shape {
-      appearance PBRAppearance {
-        baseColor 0.45 0.38 0.3
-        roughness 1.0
-        metalness 0
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.45 0.38 0.3
+          specularColor 0.0 0.0 0.0
+        }
       }
       geometry Box {
         size 0.1 0.1 0.06
@@ -1827,16 +1856,18 @@ Solid {
   boundingObject Box {
     size 0.1 0.1 0.06
   }
+  locked TRUE
 }
 Solid {
   translation 2.2 0.2 0.04
   rotation 0 0 1 0.5
   children [
     Shape {
-      appearance PBRAppearance {
-        baseColor 0.45 0.38 0.3
-        roughness 1.0
-        metalness 0
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.45 0.38 0.3
+          specularColor 0.0 0.0 0.0
+        }
       }
       geometry Box {
         size 0.15 0.15 0.08
@@ -1848,16 +1879,18 @@ Solid {
   boundingObject Box {
     size 0.15 0.15 0.08
   }
+  locked TRUE
 }
 Solid {
   translation 2.85 -0.5 0.03
   rotation 0 0 1 0.8
   children [
     Shape {
-      appearance PBRAppearance {
-        baseColor 0.45 0.38 0.3
-        roughness 1.0
-        metalness 0
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.45 0.38 0.3
+          specularColor 0.0 0.0 0.0
+        }
       }
       geometry Box {
         size 0.1 0.1 0.06
@@ -1869,15 +1902,17 @@ Solid {
   boundingObject Box {
     size 0.1 0.1 0.06
   }
+  locked TRUE
 }
 Solid {
   translation 3.1 1.0 0.04
   children [
     Shape {
-      appearance PBRAppearance {
-        baseColor 0.45 0.38 0.3
-        roughness 1.0
-        metalness 0
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.45 0.38 0.3
+          specularColor 0.0 0.0 0.0
+        }
       }
       geometry Box {
         size 0.15 0.15 0.08
@@ -1889,16 +1924,18 @@ Solid {
   boundingObject Box {
     size 0.15 0.15 0.08
   }
+  locked TRUE
 }
 Solid {
   translation 3.8 -0.2 0.03
   rotation 0 0 1 0.2
   children [
     Shape {
-      appearance PBRAppearance {
-        baseColor 0.45 0.38 0.3
-        roughness 1.0
-        metalness 0
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.45 0.38 0.3
+          specularColor 0.0 0.0 0.0
+        }
       }
       geometry Box {
         size 0.12 0.12 0.06
@@ -1910,16 +1947,18 @@ Solid {
   boundingObject Box {
     size 0.12 0.12 0.06
   }
+  locked TRUE
 }
 Solid {
   translation 4.3 0.7 0.04
   rotation 0 0 1 0.6
   children [
     Shape {
-      appearance PBRAppearance {
-        baseColor 0.45 0.38 0.3
-        roughness 1.0
-        metalness 0
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.45 0.38 0.3
+          specularColor 0.0 0.0 0.0
+        }
       }
       geometry Box {
         size 0.15 0.15 0.08
@@ -1931,16 +1970,18 @@ Solid {
   boundingObject Box {
     size 0.15 0.15 0.08
   }
+  locked TRUE
 }
 # --- Curb step (15 cm, full arena width) ---
 Solid {
   translation 2.5 0 0.075
   children [
     Shape {
-      appearance PBRAppearance {
-        baseColor 0.7 0.7 0.7
-        roughness 1.0
-        metalness 0
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.7 0.7 0.7
+          specularColor 0.0 0.0 0.0
+        }
       }
       geometry Box {
         size 0.1 5.0 0.15
@@ -1952,6 +1993,7 @@ Solid {
   boundingObject Box {
     size 0.1 5.0 0.15
   }
+  locked TRUE
 }
 DEF TRAINING_TARGET Solid {
 }

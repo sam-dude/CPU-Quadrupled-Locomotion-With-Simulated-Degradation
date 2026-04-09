@@ -1528,10 +1528,11 @@ Solid {
   translation 2.5 0 0.075
   children [
     Shape {
-      appearance PBRAppearance {
-        baseColor 0.7 0.7 0.7
-        roughness 1.0
-        metalness 0
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.7 0.7 0.7
+          specularColor 0.0 0.0 0.0
+        }
       }
       geometry Box {
         size 0.1 5.0 0.15
@@ -1543,6 +1544,7 @@ Solid {
   boundingObject Box {
     size 0.1 5.0 0.15
   }
+  locked TRUE
 }
 DEF TRAINING_TARGET Solid {
 }
