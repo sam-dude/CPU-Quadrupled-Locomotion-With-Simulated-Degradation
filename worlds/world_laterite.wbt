@@ -8,14 +8,16 @@ WorldInfo {
     ContactProperties {
       material1 "go1_foot"
       material2 "floor_mat"
-      coulombFriction 0.3
+      coulombFriction [
+        0.3
+      ]
       rollingFriction 0.05 0.05 0.05
     }
   ]
 }
 Viewpoint {
-  orientation 0.129263319332314 -0.5287973714767763 -0.8388470266946437 5.716049824735048
-  position -1.7544783405361701 -0.9079573914424977 0.7623621248843673
+  orientation 0.04817907454270888 -0.41152700981278295 -0.9101232317498317 6.027261277388806
+  position -3.356135481409062 0.1472246378532347 0.898021690035604
   follow "rectangle arena"
   followType "Mounted Shot"
 }
@@ -1460,7 +1462,7 @@ Solid {
           appearance PBRAppearance {
             baseColorMap ImageTexture {
               url [
-                "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/textures/parquetry/mosaic_parquetry_base_color.jpg"
+                "../images/12324473-laterite-soil-texture.jpg"
               ]
             }
             roughness 1
@@ -1507,7 +1509,6 @@ Solid {
           }
         }
       ]
-      # Laterite terrain - loose dry red soil, Nigerian residential paths, mu=0.3 per Uddin (2026).
       name "floor"
       model "floor"
       contactMaterial "floor_mat"

@@ -23,8 +23,8 @@ from utils.logging.paper_metrics import utc_now_iso
 
 FAILURE_REASONS = {"fall", "base_contact", "tilt_limit_exceeded"}
 
-# RUN_FOLDER_NAME = "run_clean_policy_from_bc_20260328_162902"
-RUN_FOLDER_NAME = "run_degraded_policy_from_bc_20260402_221943"
+RUN_FOLDER_NAME = "run_clean_policy_from_bc_20260328_162902"
+# RUN_FOLDER_NAME = "run_degraded_policy_from_bc_20260402_221943"
 CHECKPOINT_PATH = None
 EPISODES = 50
 DETERMINISTIC = True
