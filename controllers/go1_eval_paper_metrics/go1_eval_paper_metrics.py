@@ -5,6 +5,7 @@ import os
 import sys
 import time
 import warnings
+from math import prod
 from datetime import datetime
 from pathlib import Path
 
@@ -23,23 +24,65 @@ from utils.logging.paper_metrics import utc_now_iso
 
 FAILURE_REASONS = {"fall", "base_contact", "tilt_limit_exceeded"}
 
-RUN_FOLDER_NAME = "run_clean_policy_from_bc_20260328_162902"
-# RUN_FOLDER_NAME = "run_degraded_policy_from_bc_20260402_221943"
-CHECKPOINT_PATH = None
-EPISODES = 50
-DETERMINISTIC = True
-CONDITION = "degraded"
-MAX_STEPS = 1000
-REQUIRE_VALID_SLIP_SAMPLES = True
-LOG_TOUCH_PER_STEP = True
-PRINT_TOUCH_STEP_TO_CONSOLE = False
-TOUCH_CONSOLE_EVERY_N_STEPS = 1
-CONTACT_SOURCE = "auto"
-FAIL_LOUD_ZERO_PHYSICS_CONTACT_STEPS = 120
-WARN_TOUCH_SATURATION_RATIO = 0.98
-FORCE_CLEAN_ENV = False
-FORCE_DEGRADED_ENV = True
-SKIP_CONFIG_CONDITION_GATE = False
+def _env_bool(name: str, default: bool) -> bool:
+    raw = os.getenv(name)
+    if raw is None:
+        return default
+    return str(raw).strip().lower() in {"1", "true", "yes", "on"}
+
+
+def _env_int(name: str, default: int) -> int:
+    raw = os.getenv(name)
+    if raw is None:
+        return default
+    return int(raw)
+
+
+def _env_float(name: str, default: float) -> float:
+    raw = os.getenv(name)
+    if raw is None:
+        return default
+    return float(raw)
+
+
+def _env_str_or_none(name: str, default: str | None) -> str | None:
+    raw = os.getenv(name)
+    if raw is None:
+        return default
+    value = str(raw).strip()
+    if not value:
+        return None
+    return value
+
+
+
+def _space_dim(space_shape: tuple[int, ...] | None) -> int:
+    if not space_shape:
+        return 0
+    return int(prod(space_shape))
+
+# Example run folders: run_deg_robust_r1_YYYYMMDD_HHMMSS, run_degraded_policy_from_bc_20260402_221943
+# Example run folders: run_deg_robust_r1_YYYYMMDD_HHMMSS, run_deg_robust_r1_20260409_175127
+
+RUN_FOLDER_NAME = _env_str_or_none("GO1_EVAL_RUN_FOLDER", "run_deg_robust_r1_resume_20260410_020019")
+CHECKPOINT_PATH = _env_str_or_none("GO1_EVAL_CHECKPOINT", None)
+EPISODES = _env_int("GO1_EVAL_EPISODES", 25)
+DETERMINISTIC = _env_bool("GO1_EVAL_DETERMINISTIC", True)
+CONDITION = os.getenv("GO1_EVAL_CONDITION", "degraded")
+MAX_STEPS = _env_int("GO1_EVAL_MAX_STEPS", 1000)
+REQUIRE_VALID_SLIP_SAMPLES = _env_bool("GO1_EVAL_REQUIRE_VALID_SLIP_SAMPLES", True)
+LOG_TOUCH_PER_STEP = _env_bool("GO1_EVAL_LOG_TOUCH_PER_STEP", True)
+PRINT_TOUCH_STEP_TO_CONSOLE = _env_bool("GO1_EVAL_PRINT_TOUCH_STEP_TO_CONSOLE", False)
+TOUCH_CONSOLE_EVERY_N_STEPS = _env_int("GO1_EVAL_TOUCH_CONSOLE_EVERY_N_STEPS", 1)
+CONTACT_SOURCE = os.getenv("GO1_EVAL_CONTACT_SOURCE", "auto")
+FAIL_LOUD_ZERO_PHYSICS_CONTACT_STEPS = _env_int("GO1_EVAL_FAIL_LOUD_ZERO_PHYSICS_CONTACT_STEPS", 120)
+WARN_TOUCH_SATURATION_RATIO = _env_float("GO1_EVAL_WARN_TOUCH_SATURATION_RATIO", 0.98)
+FORCE_CLEAN_ENV = _env_bool("GO1_EVAL_FORCE_CLEAN_ENV", False)
+FORCE_DEGRADED_ENV = _env_bool("GO1_EVAL_FORCE_DEGRADED_ENV", True)
+SKIP_CONFIG_CONDITION_GATE = _env_bool("GO1_EVAL_SKIP_CONFIG_CONDITION_GATE", False)
+EVAL_OBS_HISTORY_FRAMES = _env_str_or_none("GO1_EVAL_OBS_HISTORY_FRAMES", None)
+EVAL_MECHANICAL_POWER_PENALTY_WEIGHT = _env_str_or_none("GO1_EVAL_MECHANICAL_POWER_PENALTY_WEIGHT", None)
+EVAL_MECHANICAL_POWER_SCALE = _env_str_or_none("GO1_EVAL_MECHANICAL_POWER_SCALE", None)
 
 DEGRADED_STAGE_CONFIG_PATH = (
     workspace_root / "configs" / "training" / "degraded" / "degraded_policy_from_bc.json"
@@ -288,6 +331,14 @@ def main() -> None:
         clean_env_overrides = _apply_clean_environment_override()
     elif bool(args.force_degraded_env):
         degraded_env_overrides = _apply_degraded_environment_override()
+
+    if EVAL_OBS_HISTORY_FRAMES is not None:
+        os.environ["GO1_OBS_HISTORY_FRAMES"] = str(int(EVAL_OBS_HISTORY_FRAMES))
+    if EVAL_MECHANICAL_POWER_PENALTY_WEIGHT is not None:
+        os.environ["GO1_MECHANICAL_POWER_PENALTY_WEIGHT"] = str(float(EVAL_MECHANICAL_POWER_PENALTY_WEIGHT))
+    if EVAL_MECHANICAL_POWER_SCALE is not None:
+        os.environ["GO1_MECHANICAL_POWER_SCALE"] = str(float(EVAL_MECHANICAL_POWER_SCALE))
+
     os.environ["GO1_CONTACT_SOURCE"] = str(CONTACT_SOURCE)
 
     requested_condition = str(args.condition).strip().lower()
@@ -334,6 +385,15 @@ def main() -> None:
 
     model = PPO.load(str(model_path), device="cpu")
     env = Go1Env()
+    loaded_obs_dim = _space_dim(getattr(model.observation_space, "shape", None))
+    env_obs_dim = _space_dim(getattr(env.observation_space, "shape", None))
+    if loaded_obs_dim != env_obs_dim:
+        raise RuntimeError(
+            "Policy/environment observation mismatch: "
+            f"loaded_model_obs_dim={loaded_obs_dim}, env_obs_dim={env_obs_dim}. "
+            "Use matching GO1_OBS_HISTORY_FRAMES between training and evaluation, "
+            "or point --run-folder/--checkpoint to a checkpoint trained with the active observation history."
+        )
     writer = SummaryWriter(log_dir=str(tb_dir))
 
     if REQUIRE_VALID_SLIP_SAMPLES:
@@ -389,6 +449,12 @@ def main() -> None:
     print(
         "Environment gate | "
         f"env_DEGRADATION_MODEL_ACTIVE={int(getattr(env, 'degradation_model_active', False))}"
+    )
+    print(
+        "Environment shaping | "
+        f"obs_history_frames={int(getattr(env, 'observation_history_frames', 1))} "
+        f"mechanical_power_penalty_weight={float(getattr(env, 'mechanical_power_penalty_weight', 1.0)):.3f} "
+        f"mechanical_power_scale={float(getattr(env, 'mechanical_power_scale', 20.0)):.3f}"
     )
     world_path = "unknown"
     try:

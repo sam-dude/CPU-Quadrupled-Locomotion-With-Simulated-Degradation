@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import os
 
 import numpy as np
 
@@ -35,6 +36,7 @@ class Go1RewardWeights:
     foot_slip: float = 0.25
     torque_effort: float = 0.012
     mechanical_power: float = 0.06
+    mechanical_power_penalty_weight: float = 1.0
 
     speed_target: float = 0.85
     speed_tracking_sigma: float = 0.35
@@ -70,19 +72,26 @@ class Go1RewardComputer:
         self._air_time_accum = np.zeros(4, dtype=np.float64)
         self._last_air_times = np.zeros(4, dtype=np.float64)
         self._prev_target_distance: float | None = None
+        self._reward_step_counter = 0
+        self.trot_freq = float(os.getenv("GO1_TROT_FREQ", "2.5"))
+        self.clock_phase_offset_rad = float(os.getenv("GO1_CLOCK_PHASE_OFFSET_RAD", "0.0"))
+        self.torque_norm_nm = float(os.getenv("GO1_TORQUE_NORM_NM", "20.0"))
+        self.flight_clearance_weight = float(os.getenv("GO1_FLIGHT_CLEARANCE_WEIGHT", "0.08"))
+        self.phase_clearance_target_m = float(os.getenv("GO1_PHASE_CLEARANCE_TARGET_M", "0.08"))
+        self.phase_clearance_penalty_scale = float(os.getenv("GO1_PHASE_CLEARANCE_PENALTY_SCALE", "1.5"))
+        self.cot_weight = float(os.getenv("GO1_COT_WEIGHT", "0.16"))
+        self.cot_velocity_offset = float(os.getenv("GO1_COT_VELOCITY_OFFSET", "0.5"))
 
     @staticmethod
     def formula_text() -> str:
         return (
-            "reward = 0.25 - 0.01 + M_prog*(1.2*upright + 0.6*height + 0.6*pose) + forward_reward "
-            "+ k_c*(0.5*feet_gait_sync) "
-            "+ 8.0*target_progress + 0.8*speed_tracking + 0.35*stride_amplitude + 0.4*hind_engagement "
-            "+ k_c*(0.45*foot_clearance) "
-            "- 0.3*heading_error_to_target - 0.05*abs(yaw_rate) "
-            "- k_c*(0.03*||action||^2 + 0.03*||action-prev_action||^2 + 0.015*||action-2*prev+prev_prev||^2) "
-            "- k_c*(2.5e-4*||joint_vel-prev_joint_vel||^2 + 2.0*vz^2) "
-            "- k_c*(0.05*joint_mirror_error + 2.5*feet_air_time_variance_proxy + 0.25*foot_slip "
-            "+ 0.012*torque_effort + 0.06*mechanical_power)"
+            "reward = 0.25 - 0.01 + M_prog*(1.2*upright + 0.6*height + 0.6*pose) "
+            "+ 1.5*clip(v_fwd,0,1.5) + 8.0*clip(target_progress,-0.15,0.15) + 0.8*exp(-((v_fwd-v_target)/0.35)^2) "
+            "+ k_c*clock_trot_match "
+            "- k_c*(cot_weight*CoT + 0.035*sum((torque/tau_norm)^2) + 0.03*||action-prev_action||^2 "
+            "+ 0.015*||action-2*prev+prev_prev||^2 + 2.5e-4*||joint_vel-prev_joint_vel||^2) "
+            "- k_c*(phase_clearance_scale*sum(target_swing*(z_target-z_foot)^2)) "
+            "- 0.3*heading_error_to_target - 0.05*abs(yaw_rate)"
         )
 
     @staticmethod
@@ -97,6 +106,7 @@ class Go1RewardComputer:
         self._prev_airborne[:] = False
         self._air_time_accum[:] = 0.0
         self._last_air_times[:] = 0.0
+        self._reward_step_counter = 0
         if initial_target_distance is None:
             self._prev_target_distance = None
         else:
@@ -214,6 +224,7 @@ class Go1RewardComputer:
         forward_velocity: float,
         target_distance_remaining: float,
         foot_contacts: np.ndarray | None = None,
+        foot_heights: np.ndarray | list[float] | None = None,
         speed_target_override: float | None = None,
         measured_torques: np.ndarray | None = None,
         penalty_curriculum_factor: float = 1.0,
@@ -227,50 +238,15 @@ class Go1RewardComputer:
         pose_error = float(np.mean(np.abs(current_pose - self.default_pose_array)))
         pose_term = float(np.exp(-self.weights.pose_exp_scale * pose_error))
 
+        speed_target = (
+            float(speed_target_override)
+            if speed_target_override is not None
+            else float(self.weights.speed_target)
+        )
+        progress_multiplier = float(np.clip(forward_velocity / max(speed_target, 1e-5), 0.0, 1.0))
+
         forward_reward = self.weights.forward_scale * float(
             np.clip(forward_velocity, 0.0, self.weights.forward_clip_max)
-        )
-
-        heading_penalty = self.weights.heading * heading_error
-        yaw_rate_penalty = self.weights.yaw_rate * abs(float(yaw_rate))
-        action_magnitude_penalty = curriculum_factor * self.weights.action_magnitude * float(np.sum(np.square(action)))
-        action_smoothness_penalty = curriculum_factor * self.weights.action_smoothness * float(
-            np.sum(np.square(action - prev_action))
-        )
-        action_jerk_penalty = curriculum_factor * self.weights.action_jerk * float(
-            np.sum(np.square(action - 2.0 * prev_action + prev_prev_action))
-        )
-        joint_velocity_delta_penalty = curriculum_factor * self.weights.joint_velocity_delta * float(
-            np.sum(np.square(joint_velocities - prev_joint_velocities))
-        )
-        vertical_velocity_penalty = curriculum_factor * self.weights.vertical_velocity * float(vz * vz)
-
-        if measured_torques is None:
-            torque_values = np.zeros_like(joint_velocities)
-        else:
-            torque_values = np.asarray(measured_torques, dtype=np.float64)
-
-        mean_torque_effort = float(np.mean(np.square(torque_values)))
-        mean_mechanical_work = float(np.mean(np.abs(torque_values * joint_velocities)))
-        torque_effort_penalty = curriculum_factor * self.weights.torque_effort * (
-            mean_torque_effort / max(self.weights.torque_scale, 1e-6)
-        )
-        mechanical_power_penalty = curriculum_factor * self.weights.mechanical_power * (
-            mean_mechanical_work / max(self.weights.mechanical_power_scale, 1e-6)
-        )
-
-        (
-            gait_sync_score,
-            joint_mirror_error,
-            air_time_variance,
-            stride_amplitude_score,
-            using_contact_sensors,
-            foot_clearance_term,
-            foot_slip_term,
-        ) = self._gait_terms(
-            current_pose=current_pose,
-            joint_velocities=joint_velocities,
-            foot_contacts=foot_contacts,
         )
 
         target_progress_delta = 0.0
@@ -287,40 +263,85 @@ class Go1RewardComputer:
         )
         target_progress_reward = self.weights.target_progress * target_progress_term
 
-        speed_target = (
-            float(speed_target_override)
-            if speed_target_override is not None
-            else float(self.weights.speed_target)
-        )
-        progress_multiplier = float(np.clip(forward_velocity / max(speed_target, 1e-6), 0.0, 1.0))
         speed_error = (forward_velocity - speed_target) / max(self.weights.speed_tracking_sigma, 1e-6)
         speed_tracking_term = float(np.exp(-(speed_error * speed_error)))
         speed_tracking_reward = self.weights.speed_tracking * speed_tracking_term
 
-        stride_amplitude_reward = self.weights.stride_amplitude * stride_amplitude_score
+        if foot_contacts is not None and foot_contacts.size == 4:
+            contacts_binary = (np.asarray(foot_contacts, dtype=np.float64) > 0.5).astype(np.float64)
+            using_contact_sensors = 1.0
+        else:
+            contacts_binary = np.zeros(4, dtype=np.float64)
+            using_contact_sensors = 0.0
 
-        front_joint_velocity_magnitude = float(np.mean(np.abs(joint_velocities[0:6])))
-        rear_joint_velocity_magnitude = float(np.mean(np.abs(joint_velocities[6:12])))
-        hind_ratio = rear_joint_velocity_magnitude / max(
-            front_joint_velocity_magnitude + rear_joint_velocity_magnitude,
-            1e-9,
-        )
-        hind_balance_error = (
-            (hind_ratio - self.weights.hind_engagement_target_ratio)
-            / max(self.weights.hind_engagement_sigma, 1e-6)
-        )
-        hind_engagement_term = float(np.exp(-(hind_balance_error * hind_balance_error)))
-        hind_engagement_reward = self.weights.hind_engagement * hind_engagement_term
-        foot_clearance_reward = curriculum_factor * self.weights.foot_clearance * foot_clearance_term
+        phase = (
+            float(self._reward_step_counter)
+            * self.dt
+            * 2.0
+            * np.pi
+            * max(self.trot_freq, 1e-6)
+            + self.clock_phase_offset_rad
+        ) % (2.0 * np.pi)
+        target_contact = np.zeros(4, dtype=np.float64)
+        if np.sin(phase) > 0.0:
+            target_contact[0] = 1.0
+            target_contact[3] = 1.0
+        else:
+            target_contact[1] = 1.0
+            target_contact[2] = 1.0
+        gait_sync_score = float(np.mean(contacts_binary == target_contact))
+        clock_reward_raw = 3.0 * gait_sync_score
+        feet_gait_reward = curriculum_factor * clock_reward_raw
 
-        feet_gait_reward = curriculum_factor * self.weights.feet_gait * gait_sync_score
-        joint_mirror_penalty = curriculum_factor * self.weights.joint_mirror * joint_mirror_error
-        feet_air_time_variance_penalty = curriculum_factor * self.weights.feet_air_time_variance * air_time_variance
-        foot_slip_penalty = curriculum_factor * self.weights.foot_slip * foot_slip_term
-        foot_slip_ratio = float(np.clip(foot_slip_term, 0.0, 1.0))
+        if measured_torques is None:
+            torque_values = np.zeros_like(joint_velocities)
+        else:
+            torque_values = np.asarray(measured_torques, dtype=np.float64)
+
+        mechanical_power_sum = float(np.sum(np.abs(torque_values * joint_velocities)))
+        cot = mechanical_power_sum / (abs(float(forward_velocity)) + max(self.cot_velocity_offset, 1e-6))
+        r_cot = -curriculum_factor * self.cot_weight * cot
+
+        torque_norm = max(abs(self.torque_norm_nm), 1e-6)
+        torque_sq_sum_norm = float(np.sum(np.square(torque_values / torque_norm)))
+        torque_effort_penalty = curriculum_factor * 0.035 * torque_sq_sum_norm
+
+        swing_mask = target_contact < 0.5
+        if foot_heights is not None:
+            foot_height_values = np.asarray(foot_heights, dtype=np.float64).reshape(-1)
+            if foot_height_values.size != 4:
+                foot_height_values = np.zeros(4, dtype=np.float64)
+        else:
+            foot_height_values = np.zeros(4, dtype=np.float64)
+
+        if np.any(swing_mask):
+            clearance_errors = np.square(self.phase_clearance_target_m - foot_height_values)
+            swing_error = float(np.sum(clearance_errors[swing_mask]))
+            foot_clearance_term = float(np.exp(-swing_error / max(self.phase_clearance_target_m, 1e-6)))
+            foot_clearance_reward = -curriculum_factor * self.phase_clearance_penalty_scale * swing_error
+        else:
+            swing_error = 0.0
+            foot_clearance_term = 0.0
+            foot_clearance_reward = 0.0
+
+        action_magnitude_penalty = 0.0
+        action_smoothness_penalty = curriculum_factor * 0.03 * float(
+            np.sum(np.square(action - prev_action))
+        )
+        action_jerk_penalty = curriculum_factor * 0.015 * float(
+            np.sum(np.square(action - 2.0 * prev_action + prev_prev_action))
+        )
+        joint_velocity_delta_penalty = curriculum_factor * 2.5e-4 * float(
+            np.sum(np.square(joint_velocities - prev_joint_velocities))
+        )
+        vertical_velocity_penalty = 0.0
+
+        heading_penalty = self.weights.heading * heading_error
+        yaw_rate_penalty = self.weights.yaw_rate * abs(float(yaw_rate))
 
         reward = (
             self.weights.base
+            - self.weights.alive_penalty
             + progress_multiplier * self.weights.upright * upright_term
             + progress_multiplier * self.weights.height * height_term
             + progress_multiplier * self.weights.pose * pose_term
@@ -328,23 +349,40 @@ class Go1RewardComputer:
             + target_progress_reward
             + speed_tracking_reward
             + feet_gait_reward
-            + stride_amplitude_reward
-            + hind_engagement_reward
             + foot_clearance_reward
-            - self.weights.alive_penalty
-            - heading_penalty
-            - yaw_rate_penalty
-            - action_magnitude_penalty
+            + r_cot
+            - torque_effort_penalty
             - action_smoothness_penalty
             - action_jerk_penalty
             - joint_velocity_delta_penalty
-            - vertical_velocity_penalty
-            - joint_mirror_penalty
-            - feet_air_time_variance_penalty
-            - foot_slip_penalty
-            - torque_effort_penalty
-            - mechanical_power_penalty
+            - heading_penalty
+            - yaw_rate_penalty
         )
+
+        self._reward_step_counter += 1
+
+        front_joint_velocity_magnitude = float(np.mean(np.abs(joint_velocities[0:6])))
+        rear_joint_velocity_magnitude = float(np.mean(np.abs(joint_velocities[6:12])))
+        hind_ratio = rear_joint_velocity_magnitude / max(
+            front_joint_velocity_magnitude + rear_joint_velocity_magnitude,
+            1e-9,
+        )
+
+        stride_amplitude_score = 0.0
+        stride_amplitude_reward = 0.0
+        hind_engagement_term = 0.0
+        hind_engagement_reward = 0.0
+        foot_slip_term = 0.0
+        foot_slip_penalty = 0.0
+        foot_slip_ratio = 0.0
+        joint_mirror_error = 0.0
+        joint_mirror_penalty = 0.0
+        air_time_variance = 0.0
+        feet_air_time_variance_penalty = 0.0
+
+        mean_torque_effort = float(np.mean(np.square(torque_values)))
+        mean_mechanical_work = float(np.mean(np.abs(torque_values * joint_velocities)))
+        mechanical_power_penalty = float(-r_cot)
 
         return {
             "reward": float(reward),
@@ -378,6 +416,9 @@ class Go1RewardComputer:
             "mean_mechanical_work": float(mean_mechanical_work),
             "torque_effort_penalty": float(torque_effort_penalty),
             "mechanical_power_penalty": float(mechanical_power_penalty),
+            "cot_value": float(cot),
+            "cot_clipped": float(cot),
+            "phase_clearance_swing_error": float(swing_error),
             "penalty_curriculum_factor": float(curriculum_factor),
             "heading_penalty": float(heading_penalty),
             "yaw_rate_penalty": float(yaw_rate_penalty),

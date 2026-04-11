@@ -2,6 +2,7 @@ import sys
 import os
 import json
 import random
+from math import prod
 from pathlib import Path
 from datetime import datetime, timezone
 from typing import Any
@@ -25,6 +26,12 @@ from utils.envs.go1_env import Go1Env
 STAGE_NAME = os.getenv("GO1_TRAIN_STAGE", "stage_b")
 STAGE_CONFIG_DIR = workspace_root / "configs" / "training"
 ACTIVE_STAGE_CONFIG_PATH = STAGE_CONFIG_DIR / "active_stage.json"
+
+
+def _space_dim(space_shape: tuple[int, ...] | None) -> int:
+    if not space_shape:
+        return 0
+    return int(prod(space_shape))
 
 
 def _utc_now_iso() -> str:
@@ -216,9 +223,20 @@ def main() -> None:
 
     base_env = Go1Env()
     env = make_monitored_env(base_env, run_dir)
-    callbacks = build_ppo_callbacks(run_dir, checkpoint_freq=checkpoint_freq, condition="clean")
+    condition = "degraded" if os.getenv("GO1_DEGRADATION_MODEL_ACTIVE", "0") == "1" else "clean"
+    callbacks = build_ppo_callbacks(run_dir, checkpoint_freq=checkpoint_freq, condition=condition)
 
-    model = PPO.load(str(init_model_path), env=env, device="cpu")
+    model = PPO.load(str(init_model_path), device="cpu")
+    loaded_obs_dim = _space_dim(getattr(model.observation_space, "shape", None))
+    env_obs_dim = _space_dim(getattr(env.observation_space, "shape", None))
+    if loaded_obs_dim != env_obs_dim:
+        raise RuntimeError(
+            "Policy/environment observation mismatch: "
+            f"loaded_model_obs_dim={loaded_obs_dim}, env_obs_dim={env_obs_dim}. "
+            "Check GO1_OBS_HISTORY_FRAMES in stage config and use a checkpoint trained with matching observation history."
+        )
+
+    model.set_env(env)
     model.tensorboard_log = str(tensorboard_dir)
     _write_reproducibility_metadata(
         run_dir,

@@ -8,10 +8,12 @@ import numpy as np
 from controller import Supervisor  # pyright: ignore[reportMissingImports]
 from gymnasium.spaces import Box
 
-from utils.rewards.go1_reward import Go1RewardComputer
+from utils.rewards.go1_reward import Go1RewardComputer, Go1RewardWeights
 
 
 class Go1Env(gym.Env):
+    BASE_OBSERVATION_DIM = 34
+
     @staticmethod
     def reward_formula() -> str:
         reward_mode = os.getenv("GO1_REWARD_MODE", "advanced").strip().lower()
@@ -25,8 +27,13 @@ class Go1Env(gym.Env):
         self.timestep = int(self.supervisor.getBasicTimeStep())
         self.settle_steps = max(0, int(settle_steps))
 
+        self.observation_history_frames = max(1, int(os.getenv("GO1_OBS_HISTORY_FRAMES", "1")))
+
         self.observation_space = Box(
-            low=-np.inf, high=np.inf, shape=(34,), dtype=np.float64
+            low=-np.inf,
+            high=np.inf,
+            shape=(self.BASE_OBSERVATION_DIM * self.observation_history_frames,),
+            dtype=np.float64,
         )
         self.action_space = Box(
             low=-1.0, high=1.0, shape=(12,), dtype=np.float64
@@ -82,6 +89,9 @@ class Go1Env(gym.Env):
         self.command_energy_penalty_weight = float(os.getenv("GO1_ENERGY_PENALTY_WEIGHT", "0.012"))
         self.command_slip_penalty_weight = float(os.getenv("GO1_SLIP_PENALTY_WEIGHT", "0.25"))
         self.command_smoothness_penalty_weight = float(os.getenv("GO1_SMOOTHNESS_PENALTY_WEIGHT", "0.03"))
+        self.reward_target_progress_coef = float(os.getenv("GO1_REWARD_TARGET_PROGRESS", "8.0"))
+        self.reward_torque_effort_coef = float(os.getenv("GO1_REWARD_TORQUE_EFFORT", "0.012"))
+        self.reward_mechanical_power_coef = float(os.getenv("GO1_REWARD_MECHANICAL_POWER", "0.06"))
         self.max_episode_steps = int(os.getenv("GO1_MAX_EPISODE_STEPS", "1000"))
         self.use_target_guidance = os.getenv("GO1_USE_TARGET_GUIDANCE", "1") == "1"
         self.target_distance_m = float(os.getenv("GO1_TARGET_DISTANCE_M", "5.0"))
@@ -109,6 +119,8 @@ class Go1Env(gym.Env):
         self.imu_bias_range = float(os.getenv("GO1_IMU_BIAS_RANGE", "0.0"))
         self.friction_min = float(os.getenv("GO1_FRICTION_MIN", "1.0"))
         self.friction_max = float(os.getenv("GO1_FRICTION_MAX", "1.0"))
+        self.mechanical_power_penalty_weight = float(os.getenv("GO1_MECHANICAL_POWER_PENALTY_WEIGHT", "1.0"))
+        self.mechanical_power_scale = float(os.getenv("GO1_MECHANICAL_POWER_SCALE", "20.0"))
         self.episode_motor_strength = 1.0
         self.episode_latency_ms = 0.0
         self.episode_latency_steps = 0
@@ -116,6 +128,7 @@ class Go1Env(gym.Env):
         self.episode_imu_bias_rpy = np.zeros(3, dtype=np.float64)
         self.episode_imu_bias_gyro = np.zeros(3, dtype=np.float64)
         self.obs_history: deque[np.ndarray] = deque(maxlen=1)
+        self.obs_stack_history: deque[np.ndarray] = deque(maxlen=self.observation_history_frames)
         self.target_xy = np.zeros(2, dtype=np.float64)
         self.target_node = None
         self.target_translation_field = None
@@ -216,6 +229,13 @@ class Go1Env(gym.Env):
             dt=self.dt,
             default_pose_array=self.default_pose_array,
             target_height=self.target_height,
+            weights=Go1RewardWeights(
+                target_progress=self.reward_target_progress_coef,
+                torque_effort=self.reward_torque_effort_coef,
+                mechanical_power=self.reward_mechanical_power_coef,
+                mechanical_power_penalty_weight=self.mechanical_power_penalty_weight,
+                mechanical_power_scale=self.mechanical_power_scale,
+            ),
         )
         self.target_node = self.supervisor.getFromDef(self.target_def_name)
         if self.target_node is not None:
@@ -438,14 +458,27 @@ class Go1Env(gym.Env):
     def _configure_observation_delay_buffer(self) -> None:
         delay_steps = int(max(0, self.episode_latency_steps))
         self.obs_history = deque(maxlen=delay_steps + 1)
+        self.obs_stack_history = deque(maxlen=self.observation_history_frames)
 
     def _push_observation(self, obs: np.ndarray) -> None:
         self.obs_history.append(np.asarray(obs, dtype=np.float64).copy())
 
+    def _stack_observation(self, obs: np.ndarray) -> np.ndarray:
+        obs_arr = np.asarray(obs, dtype=np.float64).copy()
+        if self.observation_history_frames <= 1:
+            return obs_arr
+
+        self.obs_stack_history.append(obs_arr)
+        while len(self.obs_stack_history) < self.observation_history_frames:
+            self.obs_stack_history.appendleft(obs_arr.copy())
+
+        return np.concatenate(list(self.obs_stack_history), axis=0)
+
     def _get_delayed_observation(self) -> np.ndarray:
         if not self.obs_history:
             return np.zeros(self.observation_space.shape, dtype=np.float64)
-        return self.obs_history[0].copy()
+        delayed_obs = self.obs_history[0].copy()
+        return self._stack_observation(delayed_obs)
 
     def _apply_motor_strength_to_actuators(self) -> None:
         scale = float(np.clip(self.episode_motor_strength, 0.0, 1.0))
@@ -892,6 +925,7 @@ class Go1Env(gym.Env):
                 forward_velocity=forward_velocity,
                 target_distance_remaining=target_distance_remaining,
                 foot_contacts=foot_contacts,
+                foot_heights=np.asarray(foot_world_z, dtype=np.float64) if foot_world_z is not None else None,
                 speed_target_override=speed_target,
                 measured_torques=joint_torques,
                 penalty_curriculum_factor=penalty_curriculum_factor,
@@ -1027,6 +1061,7 @@ class Go1Env(gym.Env):
             "degradation_imu_noise_std": float(self.imu_noise_std),
             "degradation_friction": float(self.episode_friction),
             "direction_command_mode": int(self.direction_command_mode),
+            "observation_history_frames": int(self.observation_history_frames),
             "command_vx": float(self.command_vx),
             "command_vy": float(self.command_vy),
             "command_wz": float(self.command_wz),

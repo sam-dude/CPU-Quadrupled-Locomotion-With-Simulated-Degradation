@@ -516,12 +516,27 @@ def train_bc_from_dataset(
     n_epochs: int = 50,
     batch_size: int = 64,
     learning_rate: float = 1e-3,
+    policy_net_arch: list[int] | tuple[int, ...] = (64, 64),
 ) -> Path:
     dataset = np.load(dataset_path)
     obs_data = dataset["observations"]
     action_data = dataset["actions"]
 
-    model = PPO("MlpPolicy", env, verbose=1, device="cpu")
+    net_arch = [int(width) for width in policy_net_arch]
+    policy_kwargs = {
+        "net_arch": {
+            "pi": net_arch,
+            "vf": net_arch,
+        }
+    }
+
+    model = PPO(
+        "MlpPolicy",
+        env,
+        verbose=1,
+        device="cpu",
+        policy_kwargs=policy_kwargs,
+    )
     optimizer = torch.optim.Adam(model.policy.parameters(), lr=learning_rate)
 
     obs_tensor = torch.tensor(obs_data, dtype=torch.float32)
