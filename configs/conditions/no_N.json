@@ -1,0 +1,10 @@
+{
+  "condition": "no_N",
+  "tier": 4,
+  "degradation_factors": [
+    "T",
+    "L",
+    "B",
+    "F"
+  ]
+}

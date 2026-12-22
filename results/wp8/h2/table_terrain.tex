@@ -1,0 +1,35 @@
+\begin{table}[htbp]
+\centering
+\caption{Terrains with nominal and degraded hardware (torque 0.7, latency 27.5~ms, IMU noise 0.05 and bias; each terrain keeps its own friction). Values are the mean \(\pm\) SD across 3 training seeds, each the mean of 20 episodes of 10~s. Falls are the percentage of episodes that end in a fall. Tracking error is measured only until a fall, so it flatters policies that fall early. Laterite (friction 0.3) lies inside the friction range used in degraded training. All results are from simulation.}
+\label{tab:terrain}
+\footnotesize
+\begin{tabular}{lllccc}
+\toprule
+Terrain & Hardware & Policy & Distance (m) & Tracking error (m/s) & Falls (\%) \\
+\midrule
+Laterite & Nominal & BC only & 4.70 \(\pm\) 0.04 & 0.329 \(\pm\) 0.004 & 0 \(\pm\) 0 \\
+ &  & \(\pi_{C}\) & 8.99 \(\pm\) 0.25 & 0.181 \(\pm\) 0.037 & 2 \(\pm\) 3 \\
+ &  & \(\pi_{D}\) & 3.93 \(\pm\) 1.28 & 0.283 \(\pm\) 0.025 & 77 \(\pm\) 19 \\
+\addlinespace
+ & Degraded & BC only & 0.45 \(\pm\) 1.48 & 0.755 \(\pm\) 0.148 & 0 \(\pm\) 0 \\
+ &  & \(\pi_{C}\) & 3.51 \(\pm\) 1.10 & 0.451 \(\pm\) 0.114 & 3 \(\pm\) 6 \\
+ &  & \(\pi_{D}\) & 5.84 \(\pm\) 0.10 & 0.215 \(\pm\) 0.025 & 17 \(\pm\) 10 \\
+\addlinespace
+Debris & Nominal & BC only & 4.48 \(\pm\) 0.50 & 0.349 \(\pm\) 0.046 & 2 \(\pm\) 3 \\
+ &  & \(\pi_{C}\) & 9.04 \(\pm\) 0.61 & 0.247 \(\pm\) 0.017 & 15 \(\pm\) 10 \\
+ &  & \(\pi_{D}\) & 3.04 \(\pm\) 1.75 & 0.290 \(\pm\) 0.027 & 95 \(\pm\) 9 \\
+\addlinespace
+ & Degraded & BC only & 0.53 \(\pm\) 0.91 & 0.747 \(\pm\) 0.091 & 0 \(\pm\) 0 \\
+ &  & \(\pi_{C}\) & 3.32 \(\pm\) 1.00 & 0.467 \(\pm\) 0.102 & 2 \(\pm\) 3 \\
+ &  & \(\pi_{D}\) & 7.50 \(\pm\) 0.78 & 0.171 \(\pm\) 0.030 & 15 \(\pm\) 17 \\
+\addlinespace
+Uneven & Nominal & BC only & 3.47 \(\pm\) 0.25 & 0.443 \(\pm\) 0.016 & 12 \(\pm\) 3 \\
+ &  & \(\pi_{C}\) & 7.77 \(\pm\) 0.47 & 0.206 \(\pm\) 0.013 & 30 \(\pm\) 18 \\
+ &  & \(\pi_{D}\) & 1.80 \(\pm\) 0.67 & 0.287 \(\pm\) 0.017 & 100 \(\pm\) 0 \\
+\addlinespace
+ & Degraded & BC only & -0.61 \(\pm\) 0.20 & 0.877 \(\pm\) 0.026 & 33 \(\pm\) 23 \\
+ &  & \(\pi_{C}\) & 3.09 \(\pm\) 0.73 & 0.476 \(\pm\) 0.096 & 7 \(\pm\) 8 \\
+ &  & \(\pi_{D}\) & 3.51 \(\pm\) 0.44 & 0.237 \(\pm\) 0.026 & 77 \(\pm\) 10 \\
+\bottomrule
+\end{tabular}
+\end{table}

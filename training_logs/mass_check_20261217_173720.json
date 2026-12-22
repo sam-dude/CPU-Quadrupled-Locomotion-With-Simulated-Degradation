@@ -1,0 +1,200 @@
+{
+  "static_sum_kg": 25.10044799999999,
+  "dynamic_estimate_kg": 34.373450684272306,
+  "go1_spec_kg": 12.0,
+  "n_bodies": 31,
+  "bodies_with_mass_from_density": [],
+  "push": {
+    "force_n": 50.0,
+    "seconds": 0.512,
+    "delta_v_m_s": 0.7447608398453104
+  },
+  "bodies": [
+    {
+      "body": "go1",
+      "mass_kg": 12.0,
+      "density": 1000.0,
+      "mass_from_density": false
+    },
+    {
+      "body": "go1/trunk",
+      "mass_kg": 5.204,
+      "density": -1.0,
+      "mass_from_density": false
+    },
+    {
+      "body": "go1/trunk/imu_link",
+      "mass_kg": 0.001,
+      "density": -1.0,
+      "mass_from_density": false
+    },
+    {
+      "body": "go1/trunk/HingeJoint/FR_hip",
+      "mass_kg": 0.591,
+      "density": -1.0,
+      "mass_from_density": false
+    },
+    {
+      "body": "go1/trunk/HingeJoint/FR_hip/HingeJoint/FR_thigh",
+      "mass_kg": 0.92,
+      "density": -1.0,
+      "mass_from_density": false
+    },
+    {
+      "body": "go1/trunk/HingeJoint/FR_hip/HingeJoint/FR_thigh/HingeJoint/FR_calf",
+      "mass_kg": 0.135862,
+      "density": -1.0,
+      "mass_from_density": false
+    },
+    {
+      "body": "go1/trunk/HingeJoint/FR_hip/HingeJoint/FR_thigh/HingeJoint/FR_calf/FR_foot",
+      "mass_kg": 0.06,
+      "density": -1.0,
+      "mass_from_density": false
+    },
+    {
+      "body": "go1/trunk/HingeJoint/FR_hip/HingeJoint/FR_thigh/FR_calf_rotor",
+      "mass_kg": 0.089,
+      "density": -1.0,
+      "mass_from_density": false
+    },
+    {
+      "body": "go1/trunk/HingeJoint/FR_hip/FR_thigh_rotor",
+      "mass_kg": 0.089,
+      "density": -1.0,
+      "mass_from_density": false
+    },
+    {
+      "body": "go1/trunk/FR_hip_rotor",
+      "mass_kg": 0.089,
+      "density": -1.0,
+      "mass_from_density": false
+    },
+    {
+      "body": "go1/trunk/HingeJoint/FL_hip",
+      "mass_kg": 0.591,
+      "density": -1.0,
+      "mass_from_density": false
+    },
+    {
+      "body": "go1/trunk/HingeJoint/FL_hip/HingeJoint/FL_thigh",
+      "mass_kg": 0.92,
+      "density": -1.0,
+      "mass_from_density": false
+    },
+    {
+      "body": "go1/trunk/HingeJoint/FL_hip/HingeJoint/FL_thigh/HingeJoint/FL_calf",
+      "mass_kg": 0.135862,
+      "density": -1.0,
+      "mass_from_density": false
+    },
+    {
+      "body": "go1/trunk/HingeJoint/FL_hip/HingeJoint/FL_thigh/HingeJoint/FL_calf/FL_foot",
+      "mass_kg": 0.06,
+      "density": -1.0,
+      "mass_from_density": false
+    },
+    {
+      "body": "go1/trunk/HingeJoint/FL_hip/HingeJoint/FL_thigh/FL_calf_rotor",
+      "mass_kg": 0.089,
+      "density": -1.0,
+      "mass_from_density": false
+    },
+    {
+      "body": "go1/trunk/HingeJoint/FL_hip/FL_thigh_rotor",
+      "mass_kg": 0.089,
+      "density": -1.0,
+      "mass_from_density": false
+    },
+    {
+      "body": "go1/trunk/FL_hip_rotor",
+      "mass_kg": 0.089,
+      "density": -1.0,
+      "mass_from_density": false
+    },
+    {
+      "body": "go1/trunk/HingeJoint/RR_hip",
+      "mass_kg": 0.591,
+      "density": -1.0,
+      "mass_from_density": false
+    },
+    {
+      "body": "go1/trunk/HingeJoint/RR_hip/HingeJoint/RR_thigh",
+      "mass_kg": 0.92,
+      "density": -1.0,
+      "mass_from_density": false
+    },
+    {
+      "body": "go1/trunk/HingeJoint/RR_hip/HingeJoint/RR_thigh/HingeJoint/RR_calf",
+      "mass_kg": 0.135862,
+      "density": -1.0,
+      "mass_from_density": false
+    },
+    {
+      "body": "go1/trunk/HingeJoint/RR_hip/HingeJoint/RR_thigh/HingeJoint/RR_calf/RR_foot",
+      "mass_kg": 0.06,
+      "density": -1.0,
+      "mass_from_density": false
+    },
+    {
+      "body": "go1/trunk/HingeJoint/RR_hip/HingeJoint/RR_thigh/RR_calf_rotor",
+      "mass_kg": 0.089,
+      "density": -1.0,
+      "mass_from_density": false
+    },
+    {
+      "body": "go1/trunk/HingeJoint/RR_hip/RR_thigh_rotor",
+      "mass_kg": 0.089,
+      "density": -1.0,
+      "mass_from_density": false
+    },
+    {
+      "body": "go1/trunk/RR_hip_rotor",
+      "mass_kg": 0.089,
+      "density": -1.0,
+      "mass_from_density": false
+    },
+    {
+      "body": "go1/trunk/HingeJoint/RL_hip",
+      "mass_kg": 0.591,
+      "density": -1.0,
+      "mass_from_density": false
+    },
+    {
+      "body": "go1/trunk/HingeJoint/RL_hip/HingeJoint/RL_thigh",
+      "mass_kg": 0.92,
+      "density": -1.0,
+      "mass_from_density": false
+    },
+    {
+      "body": "go1/trunk/HingeJoint/RL_hip/HingeJoint/RL_thigh/HingeJoint/RL_calf",
+      "mass_kg": 0.135862,
+      "density": -1.0,
+      "mass_from_density": false
+    },
+    {
+      "body": "go1/trunk/HingeJoint/RL_hip/HingeJoint/RL_thigh/HingeJoint/RL_calf/RL_foot",
+      "mass_kg": 0.06,
+      "density": -1.0,
+      "mass_from_density": false
+    },
+    {
+      "body": "go1/trunk/HingeJoint/RL_hip/HingeJoint/RL_thigh/RL_calf_rotor",
+      "mass_kg": 0.089,
+      "density": -1.0,
+      "mass_from_density": false
+    },
+    {
+      "body": "go1/trunk/HingeJoint/RL_hip/RL_thigh_rotor",
+      "mass_kg": 0.089,
+      "density": -1.0,
+      "mass_from_density": false
+    },
+    {
+      "body": "go1/trunk/RL_hip_rotor",
+      "mass_kg": 0.089,
+      "density": -1.0,
+      "mass_from_density": false
+    }
+  ]
+}

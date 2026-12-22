@@ -1,0 +1,55 @@
+{
+  "pass": true,
+  "webots_timestep_ms": 32.0,
+  "results": [
+    {
+      "ok": true,
+      "check": "basicTimeStep read at runtime is 32 ms",
+      "value": 32.0
+    },
+    {
+      "ok": true,
+      "check": "observation_space is (34,)"
+    },
+    {
+      "ok": true,
+      "check": "clean: joint_pos equals its device reading",
+      "max_abs_err": 0.0
+    },
+    {
+      "ok": true,
+      "check": "clean: joint_vel equals its device reading",
+      "max_abs_err": 0.0
+    },
+    {
+      "ok": true,
+      "check": "clean: base_rpy equals its device reading",
+      "max_abs_err": 0.0
+    },
+    {
+      "ok": true,
+      "check": "clean: base_ang_vel equals its device reading",
+      "max_abs_err": 0.0
+    },
+    {
+      "ok": true,
+      "check": "clean: foot_contact equals its device reading",
+      "max_abs_err": 0.0
+    },
+    {
+      "ok": true,
+      "check": "clean: at least one foot contact seen",
+      "max_contacts": 4.0
+    },
+    {
+      "ok": true,
+      "check": "IMU on: roll/pitch/yaw perturbed",
+      "max_abs_diff": 0.15589193775255242
+    },
+    {
+      "ok": true,
+      "check": "IMU on: gyro untouched",
+      "max_abs_diff": 0.0
+    }
+  ]
+}

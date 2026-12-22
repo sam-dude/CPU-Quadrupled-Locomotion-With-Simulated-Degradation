@@ -29,3 +29,23 @@ training_progress.png
 *.pt
 *.onnx
 *.npz
+
+# Experiment runs (WP3): metrics, configs, logs and the BC dataset are tracked;
+# per-step traces, intermediate checkpoints and tensorboard events stay local.
+RUN_MANIFEST.csv.lock
+**/checkpoints/
+**/steps.csv.gz
+**/tensorboard/
+!runs/**/trajectory_data*.npz
+!training_logs/**/trajectory_data*.npz
+
+# Result bundles / archives
+*.tar
+*.tar.gz
+*.tgz
+
+# Per-machine Webots controller Python (written by scripts/launch_run.sh)
+controllers/*/runtime.ini
+
+# Colab bundles (scripts/pack_for_colab.sh)
+dist/

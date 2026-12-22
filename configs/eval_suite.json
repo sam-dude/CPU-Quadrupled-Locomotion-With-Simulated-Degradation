@@ -1,0 +1,54 @@
+{
+  "_note": "Frozen evaluation suite (WP6). Values: PARAMETER_REGISTER.md section 5 (EV-*). Every policy is evaluated on every condition with the same episode seeds (configs/seeds.json). One Webots launch per world group (scripts/run_eval.sh). Changing anything here changes suite_hash, which is stored with every result.",
+  "suite_version": 3,
+  "episodes": 20,
+  "_episodes_note": "v3 (2026-12-20, Bunmi): 50 -> 20 episodes (the first 20 of the 50 seeds in configs/seeds.json) so the suite fits the deadline; conditions unchanged.",
+  "episode_seconds": 10.0,
+  "actions": "deterministic",
+  "_actions_note": "Second pass with stochastic actions on the tier-1 core four (EV-07): GO1_EVAL_ACTIONS=stochastic. Torch sampling is seeded per episode from the episode seed.",
+  "env_overrides": {
+    "_note": "On top of configs/base.json env. Episodes end only on a fall or at the horizon (the evaluator counts steps itself).",
+    "NO_PROGRESS_PATIENCE_STEPS": 1000000,
+    "MAX_EPISODE_STEPS": 1000000
+  },
+  "start_state": {
+    "_note": "Per episode, drawn from SeedSequence([episode_seed, 6]) so it is independent of the degradation draw. full_reset reloads the world before every episode.",
+    "full_reset": true,
+    "yaw_rad": 0.1,
+    "joint_offset_rad": 0.05
+  },
+  "completion": {
+    "_note": "OI-32: completed = no fall, forward progress >= min_forward_m along the start heading, |final cross-track| <= max_cross_track_m.",
+    "min_forward_m": 5.0,
+    "max_cross_track_m": 0.5
+  },
+  "metrics": {
+    "contact_debounce_steps": 2,
+    "pause_speed_mps": 0.1,
+    "robot_mass_kg": 13.1,
+    "gravity": 9.81,
+    "min_distance_for_cot_m": 0.5
+  },
+  "worlds": {
+    "flat": "worlds/eval_flat.wbt",
+    "laterite": "worlds/eval_laterite.wbt",
+    "debris": "worlds/eval_debris.wbt",
+    "uneven": "worlds/eval_uneven.wbt"
+  },
+  "conditions": {
+    "E0_clean":      {"world": "flat", "degradation": "clean"},
+    "E1_hw":         {"world": "flat", "degradation": "hw_only"},
+    "E2_fric_0.6":   {"world": "flat", "degradation": "fric_only", "friction": 0.6},
+    "E2_fric_0.4":   {"world": "flat", "degradation": "fric_only", "friction": 0.4},
+    "E2_fric_0.2":   {"world": "flat", "degradation": "fric_only", "friction": 0.2},
+    "E2_fric_0.1":   {"world": "flat", "degradation": "fric_only", "friction": 0.1},
+    "E3_combined":   {"world": "flat", "degradation": "combined", "friction": 0.4},
+    "push_lateral":  {"world": "flat", "degradation": "clean",
+                      "push": {"force_n": 120.0, "start_s": 3.0, "duration_s": 0.096, "direction": "lateral", "sign": "seed", "body": "trunk"}},
+    "T1_laterite":   {"world": "laterite", "degradation": "clean"},
+    "T2_debris":     {"world": "debris", "degradation": "clean"},
+    "T3_uneven":     {"world": "uneven", "degradation": "clean"},
+    "long_30s":      {"world": "flat", "degradation": "clean", "episode_seconds": 30.0},
+    "long_60s":      {"world": "flat", "degradation": "clean", "episode_seconds": 60.0}
+  }
+}

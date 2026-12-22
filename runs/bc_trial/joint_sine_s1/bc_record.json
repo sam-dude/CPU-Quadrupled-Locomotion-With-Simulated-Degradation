@@ -1,0 +1,264 @@
+{
+  "seed": 1,
+  "bc_config": {
+    "collection_env": {
+      "RESIDUAL_MAX_RAD": 0.45,
+      "MAX_EPISODE_STEPS": 1400,
+      "NO_PROGRESS_PATIENCE_STEPS": 1800
+    },
+    "trot": {
+      "frequency": 2.2,
+      "amplitude": 0.38,
+      "hip_swing_scale": 0.08,
+      "thigh_stride_scale": 1.25,
+      "thigh_stride_direction": -1.0,
+      "lift_on_positive_stride": false,
+      "thigh_extension_scale": 0.75,
+      "calf_lift_scale": 1.3,
+      "left_leg_gain": 1.0,
+      "right_leg_gain": 1.06
+    },
+    "collection": {
+      "n_steps": 10000,
+      "recording_warmup_steps": 420,
+      "per_reset_warmup_steps": 120,
+      "skip_initial_episodes": 2,
+      "push_start_after_steps": 600,
+      "sanity_forward_check_steps": 180,
+      "sanity_min_forward_m": 0.03,
+      "enable_random_pushes": true,
+      "push_interval_seconds": 3.0,
+      "push_duration_steps": 2,
+      "push_force_min_n": 6.0,
+      "push_force_max_n": 12.0,
+      "push_forward_bias": 1.0,
+      "push_lateral_ratio": 0.0,
+      "push_target": "robot",
+      "executed_diff_threshold": 1e-06,
+      "expert": "joint_sine",
+      "unitree_foot": {
+        "period_s": 0.45,
+        "stance_ratio": 0.5,
+        "phase_bias": [
+          0.0,
+          0.5,
+          0.5,
+          0.0
+        ],
+        "swing_height_m": 0.08,
+        "step_length_m": 0.18
+      }
+    },
+    "training": {
+      "n_epochs": 50,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "heldout_fraction": 0.2
+    },
+    "rollout": {
+      "episodes": 5
+    },
+    "output_dir": "runs/bc_trial/joint_sine_s{seed}"
+  },
+  "bc_config_hash": "e4b6e479ab76379b",
+  "seed_streams": {
+    "base_seed": 1,
+    "streams": {
+      "network_init": 4113663952,
+      "ppo_sampling": 1447601877,
+      "env_randomisation": 932940445,
+      "bc_data": 2436281652,
+      "bc_training": 1429079700,
+      "evaluation": 1044246056
+    }
+  },
+  "git": {
+    "commit": "2d3d25171cfb42628e97ccb41f2b5034342a9c7e",
+    "dirty": true
+  },
+  "hardware": {
+    "recorded_utc": "2026-12-18T19:06:47+00:00",
+    "cpu": "Apple M1",
+    "logical_cores": 8,
+    "physical_cores": 8,
+    "ram_gb": 8.0,
+    "os": "macOS-27.0.1-arm64-arm-64bit",
+    "host": "Bunmis-MacBook-Air-2.local",
+    "machine_id": "7d69fd1cc7ac",
+    "python": "3.10.20",
+    "python_executable": "/Users/bunmiakinremi/Documents/GitHub/DLI-26-Research-Quadrupled-Locomotion/.venv/bin/python3",
+    "webots": "R2027a",
+    "webots_home": "/Applications/Webots.app",
+    "headless": null,
+    "packages": {
+      "numpy": "2.2.6",
+      "torch": "2.14.1",
+      "stable-baselines3": "2.7.1",
+      "gymnasium": "1.2.3",
+      "pandas": "2.3.3",
+      "matplotlib": "3.10.9"
+    },
+    "git": {
+      "commit": "2d3d25171cfb42628e97ccb41f2b5034342a9c7e",
+      "dirty": true
+    },
+    "pid": 53522,
+    "peak_rss_mb": 232.2
+  },
+  "started_utc": "2026-12-18T19:06:47+00:00",
+  "collection": {
+    "executed_diff_threshold": 1e-06,
+    "share_steps_executed_differs": 0.6243,
+    "pushed_steps": 224,
+    "share_pushed_steps_executed_differs": 0.6651785714285714,
+    "max_executed_diff": 0.25,
+    "mean_executed_diff": 0.13676277239322662,
+    "samples": 10000,
+    "episodes": 9,
+    "mean_action_clip_ratio": 0.02745106816291809,
+    "max_action_clip_ratio": 0.06890833377838135,
+    "share_steps_clipped": 0.6243,
+    "push_target": "robot",
+    "push_events": 112,
+    "push_steps_applied": 224,
+    "selected_stride_direction": 1.0,
+    "selected_lift_on_positive_stride": true,
+    "sanity_forward_distance_m": 0.1308087710217529,
+    "expert": "joint_sine",
+    "expert_episodes": 14,
+    "expert_outcomes": {
+      "success": 7,
+      "truncation": 7
+    },
+    "expert_mean_speed_m_s": 0.9806142170922347,
+    "wall_s": 18.1,
+    "dataset": "runs/bc_trial/joint_sine_s1/trajectory_data.npz",
+    "dataset_sha256": "82cc29a62af32b1b"
+  },
+  "training": {
+    "dataset": "/Users/bunmiakinremi/Documents/GitHub/DLI-26-Research-Quadrupled-Locomotion/runs/bc_trial/joint_sine_s1/trajectory_data.npz",
+    "samples": 10000,
+    "n_epochs": 50,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "final_loss": 3.287433934602833e-05,
+    "final_heldout_loss": 6.041205415385775e-05,
+    "train_samples": 8322,
+    "heldout_samples": 1678,
+    "heldout_fraction": 0.2,
+    "heldout_episodes": [
+      8,
+      12
+    ],
+    "seed": 1429079700,
+    "bc_seed": 1,
+    "dataset_sha256": "82cc29a62af32b1b",
+    "collection_wall_s": 18.1,
+    "bc_config_hash": "e4b6e479ab76379b",
+    "elapsed_s": 5.2,
+    "saved_utc": "2026-12-18T19:07:12+00:00"
+  },
+  "checkpoint": "runs/bc_trial/joint_sine_s1/go1_bc_policy.zip",
+  "collect_train_done_utc": "2026-12-18T19:07:12+00:00",
+  "rollout": {
+    "env": "training env (configs/base.json), clean, deterministic",
+    "episodes": [
+      {
+        "episode_seed": 2803056492,
+        "steps": 1001,
+        "terminated": false,
+        "termination_reason": "truncation",
+        "forward_distance_m": -6.067914343599047,
+        "mean_action_clip_ratio": 0.05660390693110067
+      },
+      {
+        "episode_seed": 4258488898,
+        "steps": 1001,
+        "terminated": false,
+        "termination_reason": "truncation",
+        "forward_distance_m": 0.2581242091308769,
+        "mean_action_clip_ratio": 0.05657937663755852
+      },
+      {
+        "episode_seed": 393459706,
+        "steps": 562,
+        "terminated": true,
+        "termination_reason": "success",
+        "forward_distance_m": 4.687226239807045,
+        "mean_action_clip_ratio": 0.05677645111706192
+      },
+      {
+        "episode_seed": 151017013,
+        "steps": 1001,
+        "terminated": false,
+        "termination_reason": "truncation",
+        "forward_distance_m": -1.2137427467094277,
+        "mean_action_clip_ratio": 0.05659602941213907
+      },
+      {
+        "episode_seed": 1336406808,
+        "steps": 489,
+        "terminated": true,
+        "termination_reason": "success",
+        "forward_distance_m": 5.130503700742669,
+        "mean_action_clip_ratio": 0.05680125820734262
+      }
+    ],
+    "mean_steps": 810.8,
+    "mean_forward_distance_m": 0.5588394118744233,
+    "share_terminated": 0.4,
+    "done_utc": "2026-12-18T19:07:26+00:00"
+  },
+  "rollout_RESIDUAL_MAX_RAD0.45": {
+    "env": "training env (configs/base.json), clean, deterministic",
+    "env_overrides": {
+      "RESIDUAL_MAX_RAD": 0.45
+    },
+    "episodes": [
+      {
+        "episode_seed": 2803056492,
+        "steps": 1001,
+        "terminated": false,
+        "termination_reason": "truncation",
+        "forward_distance_m": -30.69338134222153,
+        "mean_action_clip_ratio": 0.027328680083031576
+      },
+      {
+        "episode_seed": 4258488898,
+        "steps": 196,
+        "terminated": true,
+        "termination_reason": "success",
+        "forward_distance_m": 4.744386809885778,
+        "mean_action_clip_ratio": 0.026980024667418733
+      },
+      {
+        "episode_seed": 393459706,
+        "steps": 1001,
+        "terminated": false,
+        "termination_reason": "truncation",
+        "forward_distance_m": -47.68383390454019,
+        "mean_action_clip_ratio": 0.02713194378824421
+      },
+      {
+        "episode_seed": 151017013,
+        "steps": 1001,
+        "terminated": false,
+        "termination_reason": "truncation",
+        "forward_distance_m": 17.411449216149084,
+        "mean_action_clip_ratio": 0.026942120952444238
+      },
+      {
+        "episode_seed": 1336406808,
+        "steps": 93,
+        "terminated": true,
+        "termination_reason": "success",
+        "forward_distance_m": 4.904304587514032,
+        "mean_action_clip_ratio": 0.02686915955235881
+      }
+    ],
+    "mean_steps": 658.4,
+    "mean_forward_distance_m": -10.263414926642564,
+    "share_terminated": 0.4,
+    "done_utc": "2026-12-18T19:10:27+00:00"
+  }
+}

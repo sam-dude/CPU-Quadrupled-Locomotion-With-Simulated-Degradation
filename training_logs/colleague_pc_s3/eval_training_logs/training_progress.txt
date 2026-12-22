@@ -1,0 +1,183 @@
+2026-12-20T21:36:00+00:00  model:eval_flat                          EVAL_START  world=flat, 1 conditions x 1 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=462, out=/home/ubuntu/go1_work/go1_eval/smoke
+2026-12-20T21:36:01+00:00  model:eval_flat                          EVAL_COND   E0_clean: survival 0.00, completed 0.00, fwd 11.26 m, 0 s (1/1)
+2026-12-20T21:36:01+00:00  model:eval_flat                          EVAL_END    world=flat, conditions 1/1, elapsed 0h00m00s
+2026-12-20T21:36:26+00:00  model:eval_flat                          EVAL_START  world=flat, 10 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=435, out=/home/ubuntu/go1_work/go1/runs/hw_only_bc_s3_20261219/eval/deterministic
+2026-12-20T21:36:31+00:00  model:eval_flat                          EVAL_COND   E0_clean: survival 0.10, completed 0.00, fwd 4.31 m, 5 s (1/10)
+2026-12-20T21:36:42+00:00  model:eval_flat                          EVAL_COND   E1_hw: survival 0.90, completed 0.15, fwd 7.30 m, 10 s (2/10)
+2026-12-20T21:36:45+00:00  model:eval_flat                          EVAL_START  world=flat, 10 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=498, out=/home/ubuntu/go1_work/go1/runs/fric_only_bc_s3_20261219/eval/deterministic
+2026-12-20T21:36:46+00:00  model:eval_flat                          EVAL_COND   E2_fric_0.6: survival 0.15, completed 0.05, fwd 3.68 m, 5 s (3/10)
+2026-12-20T21:36:52+00:00  model:eval_flat                          EVAL_COND   E2_fric_0.4: survival 0.20, completed 0.00, fwd 5.04 m, 6 s (4/10)
+2026-12-20T21:36:56+00:00  model:eval_flat                          EVAL_COND   E0_clean: survival 0.85, completed 0.10, fwd 9.84 m, 11 s (1/10)
+2026-12-20T21:36:59+00:00  model:eval_flat                          EVAL_COND   E2_fric_0.2: survival 0.25, completed 0.00, fwd 4.63 m, 7 s (5/10)
+2026-12-20T21:37:06+00:00  model:eval_flat                          EVAL_START  world=flat, 10 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=563, out=/home/ubuntu/go1_work/go1/runs/T_bc_s3_20261219/eval/deterministic
+2026-12-20T21:37:07+00:00  model:eval_flat                          EVAL_COND   E2_fric_0.1: survival 0.30, completed 0.05, fwd 5.74 m, 8 s (6/10)
+2026-12-20T21:37:08+00:00  model:eval_flat                          EVAL_COND   E1_hw: survival 0.95, completed 0.15, fwd 5.38 m, 12 s (2/10)
+2026-12-20T21:37:11+00:00  model:eval_flat                          EVAL_COND   E0_clean: survival 0.05, completed 0.00, fwd 3.94 m, 5 s (1/10)
+2026-12-20T21:37:15+00:00  model:eval_flat                          EVAL_COND   E1_hw: survival 0.00, completed 0.00, fwd 1.39 m, 4 s (2/10)
+2026-12-20T21:37:18+00:00  model:eval_flat                          EVAL_COND   E3_combined: survival 1.00, completed 0.15, fwd 7.80 m, 12 s (7/10)
+2026-12-20T21:37:18+00:00  model:eval_flat                          EVAL_COND   E2_fric_0.6: survival 1.00, completed 0.35, fwd 10.81 m, 12 s (3/10)
+2026-12-20T21:37:21+00:00  model:eval_flat                          EVAL_COND   E2_fric_0.6: survival 0.20, completed 0.00, fwd 7.23 m, 8 s (3/10)
+2026-12-20T21:37:23+00:00  model:eval_flat                          EVAL_COND   push_lateral: survival 0.05, completed 0.00, fwd 3.75 m, 6 s (8/10)
+2026-12-20T21:37:28+00:00  model:eval_flat                          EVAL_COND   E2_fric_0.4: survival 0.20, completed 0.05, fwd 6.48 m, 7 s (4/10)
+2026-12-20T21:37:30+00:00  model:eval_flat                          EVAL_COND   long_30s: survival 0.00, completed 0.00, fwd 4.59 m, 7 s (9/10)
+2026-12-20T21:37:30+00:00  model:eval_flat                          EVAL_COND   E2_fric_0.4: survival 1.00, completed 0.35, fwd 10.93 m, 12 s (4/10)
+2026-12-20T21:37:35+00:00  model:eval_flat                          EVAL_COND   E2_fric_0.2: survival 0.15, completed 0.05, fwd 5.44 m, 6 s (5/10)
+2026-12-20T21:37:37+00:00  model:eval_flat                          EVAL_COND   long_60s: survival 0.00, completed 0.00, fwd 4.59 m, 7 s (10/10)
+2026-12-20T21:37:37+00:00  model:eval_flat                          EVAL_END    world=flat, conditions 10/10, elapsed 0h01m12s
+2026-12-20T21:37:41+00:00  model:eval_flat                          EVAL_COND   E2_fric_0.1: survival 0.15, completed 0.05, fwd 5.73 m, 7 s (6/10)
+2026-12-20T21:37:42+00:00  model:eval_flat                          EVAL_COND   E2_fric_0.2: survival 1.00, completed 0.10, fwd 10.93 m, 12 s (5/10)
+2026-12-20T21:37:50+00:00  model:eval_flat                          EVAL_COND   E3_combined: survival 0.90, completed 0.05, fwd 5.89 m, 12 s (7/10)
+2026-12-20T21:37:51+00:00  model:eval_flat                          EVAL_COND   E2_fric_0.1: survival 0.95, completed 0.20, fwd 10.39 m, 12 s (6/10)
+2026-12-20T21:37:52+00:00  model:eval_flat                          EVAL_START  world=flat, 10 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=663, out=/home/ubuntu/go1_work/go1/runs/L_bc_s3_20261219/eval/deterministic
+2026-12-20T21:37:55+00:00  model:eval_flat                          EVAL_COND   push_lateral: survival 0.10, completed 0.00, fwd 3.54 m, 4 s (8/10)
+2026-12-20T21:38:01+00:00  model:eval_flat                          EVAL_COND   long_30s: survival 0.00, completed 0.00, fwd 4.87 m, 6 s (9/10)
+2026-12-20T21:38:03+00:00  model:eval_flat                          EVAL_COND   E0_clean: survival 0.65, completed 0.20, fwd 6.22 m, 11 s (1/10)
+2026-12-20T21:38:04+00:00  model:eval_flat                          EVAL_COND   E3_combined: survival 1.00, completed 0.30, fwd 5.41 m, 12 s (7/10)
+2026-12-20T21:38:06+00:00  model:eval_flat                          EVAL_COND   long_60s: survival 0.00, completed 0.00, fwd 4.87 m, 6 s (10/10)
+2026-12-20T21:38:06+00:00  model:eval_flat                          EVAL_END    world=flat, conditions 10/10, elapsed 0h01m04s
+2026-12-20T21:38:12+00:00  model:eval_flat                          EVAL_START  world=flat, 10 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=777, out=/home/ubuntu/go1_work/go1/runs/N_bc_s3_20261219/eval/deterministic
+2026-12-20T21:38:14+00:00  model:eval_flat                          EVAL_COND   push_lateral: survival 0.60, completed 0.10, fwd 9.00 m, 11 s (8/10)
+2026-12-20T21:38:14+00:00  model:eval_flat                          EVAL_COND   E1_hw: survival 1.00, completed 0.65, fwd 5.84 m, 12 s (2/10)
+2026-12-20T21:38:20+00:00  model:eval_flat                          EVAL_COND   E0_clean: survival 1.00, completed 0.20, fwd 9.84 m, 10 s (1/10)
+2026-12-20T21:38:21+00:00  model:eval_flat                          EVAL_COND   E2_fric_0.6: survival 0.70, completed 0.20, fwd 6.29 m, 9 s (3/10)
+2026-12-20T21:38:30+00:00  model:eval_flat                          EVAL_START  world=flat, 10 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=809, out=/home/ubuntu/go1_work/go1/runs/B_bc_s3_20261219/eval/deterministic
+2026-12-20T21:38:31+00:00  model:eval_flat                          EVAL_COND   E2_fric_0.4: survival 0.75, completed 0.15, fwd 6.81 m, 10 s (4/10)
+2026-12-20T21:38:31+00:00  model:eval_flat                          EVAL_COND   E1_hw: survival 0.95, completed 0.00, fwd 2.85 m, 11 s (2/10)
+2026-12-20T21:38:38+00:00  model:eval_laterite                      EVAL_START  world=laterite, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=866, out=/home/ubuntu/go1_work/go1/runs/hw_only_bc_s3_20261219/eval/deterministic
+2026-12-20T21:38:38+00:00  model:eval_flat                          EVAL_COND   long_30s: survival 0.45, completed 0.00, fwd 25.09 m, 26 s (9/10)
+2026-12-20T21:38:42+00:00  model:eval_flat                          EVAL_COND   E0_clean: survival 0.85, completed 0.35, fwd 8.35 m, 12 s (1/10)
+2026-12-20T21:38:44+00:00  model:eval_flat                          EVAL_COND   E2_fric_0.2: survival 0.80, completed 0.20, fwd 7.03 m, 12 s (5/10)
+2026-12-20T21:38:45+00:00  model:eval_flat                          EVAL_COND   E2_fric_0.6: survival 0.90, completed 0.35, fwd 9.50 m, 13 s (3/10)
+2026-12-20T21:38:45+00:00  model:eval_laterite                      EVAL_COND   T1_laterite: survival 0.10, completed 0.00, fwd 2.70 m, 7 s (1/1)
+2026-12-20T21:38:45+00:00  model:eval_laterite                      EVAL_END    world=laterite, conditions 1/1, elapsed 0h00m07s
+2026-12-20T21:38:54+00:00  model:eval_flat                          EVAL_COND   E1_hw: survival 1.00, completed 0.00, fwd 3.72 m, 13 s (2/10)
+2026-12-20T21:38:55+00:00  model:eval_flat                          EVAL_COND   E2_fric_0.1: survival 0.90, completed 0.20, fwd 7.14 m, 12 s (6/10)
+2026-12-20T21:38:56+00:00  model:eval_flat                          EVAL_COND   E2_fric_0.4: survival 1.00, completed 0.20, fwd 10.28 m, 13 s (4/10)
+2026-12-20T21:39:07+00:00  model:eval_flat                          EVAL_COND   E2_fric_0.6: survival 1.00, completed 0.15, fwd 9.09 m, 13 s (3/10)
+2026-12-20T21:39:08+00:00  model:eval_flat                          EVAL_COND   E3_combined: survival 1.00, completed 0.45, fwd 7.14 m, 13 s (7/10)
+2026-12-20T21:39:09+00:00  model:eval_flat                          EVAL_COND   E2_fric_0.2: survival 1.00, completed 0.30, fwd 10.07 m, 13 s (5/10)
+2026-12-20T21:39:09+00:00  model:eval_laterite                      EVAL_START  world=laterite, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=918, out=/home/ubuntu/go1_work/go1/runs/T_bc_s3_20261219/eval/deterministic
+2026-12-20T21:39:15+00:00  model:eval_flat                          EVAL_COND   long_60s: survival 0.05, completed 0.00, fwd 32.47 m, 38 s (10/10)
+2026-12-20T21:39:15+00:00  model:eval_flat                          EVAL_END    world=flat, conditions 10/10, elapsed 0h02m37s
+2026-12-20T21:39:18+00:00  model:eval_debris                        EVAL_START  world=debris, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=941, out=/home/ubuntu/go1_work/go1/runs/hw_only_bc_s3_20261219/eval/deterministic
+2026-12-20T21:39:18+00:00  model:eval_flat                          EVAL_COND   push_lateral: survival 0.65, completed 0.35, fwd 6.19 m, 13 s (8/10)
+2026-12-20T21:39:19+00:00  model:eval_laterite                      EVAL_COND   T1_laterite: survival 0.65, completed 0.10, fwd 7.97 m, 12 s (1/1)
+2026-12-20T21:39:19+00:00  model:eval_laterite                      EVAL_END    world=laterite, conditions 1/1, elapsed 0h00m11s
+2026-12-20T21:39:19+00:00  model:eval_flat                          EVAL_COND   E2_fric_0.4: survival 1.00, completed 0.20, fwd 9.19 m, 14 s (4/10)
+2026-12-20T21:39:21+00:00  model:eval_flat                          EVAL_COND   E2_fric_0.1: survival 0.95, completed 0.30, fwd 9.84 m, 14 s (6/10)
+2026-12-20T21:39:24+00:00  model:eval_debris                        EVAL_START  world=debris, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=990, out=/home/ubuntu/go1_work/go1/runs/T_bc_s3_20261219/eval/deterministic
+2026-12-20T21:39:26+00:00  model:eval_debris                        EVAL_COND   T2_debris: survival 0.10, completed 0.00, fwd 4.11 m, 8 s (1/1)
+2026-12-20T21:39:26+00:00  model:eval_debris                        EVAL_END    world=debris, conditions 1/1, elapsed 0h00m07s
+2026-12-20T21:39:30+00:00  model:eval_debris                        EVAL_COND   T2_debris: survival 0.00, completed 0.00, fwd 3.50 m, 6 s (1/1)
+2026-12-20T21:39:30+00:00  model:eval_debris                        EVAL_END    world=debris, conditions 1/1, elapsed 0h00m05s
+2026-12-20T21:39:33+00:00  model:eval_flat                          EVAL_COND   E2_fric_0.2: survival 1.00, completed 0.15, fwd 9.03 m, 14 s (5/10)
+2026-12-20T21:39:35+00:00  model:eval_uneven                        EVAL_START  world=uneven, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=1079, out=/home/ubuntu/go1_work/go1/runs/hw_only_bc_s3_20261219/eval/deterministic
+2026-12-20T21:39:36+00:00  model:eval_flat                          EVAL_COND   E3_combined: survival 1.00, completed 0.00, fwd 3.99 m, 15 s (7/10)
+2026-12-20T21:39:37+00:00  model:eval_uneven                        EVAL_START  world=uneven, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=1081, out=/home/ubuntu/go1_work/go1/runs/T_bc_s3_20261219/eval/deterministic
+2026-12-20T21:39:42+00:00  model:eval_uneven                        EVAL_COND   T3_uneven: survival 0.00, completed 0.00, fwd 2.33 m, 5 s (1/1)
+2026-12-20T21:39:42+00:00  model:eval_uneven                        EVAL_END    world=uneven, conditions 1/1, elapsed 0h00m05s
+2026-12-20T21:39:42+00:00  model:eval_uneven                        EVAL_COND   T3_uneven: survival 0.00, completed 0.00, fwd 2.98 m, 6 s (1/1)
+2026-12-20T21:39:42+00:00  model:eval_uneven                        EVAL_END    world=uneven, conditions 1/1, elapsed 0h00m06s
+2026-12-20T21:39:42+00:00  model:eval_flat                          EVAL_COND   long_30s: survival 0.30, completed 0.05, fwd 12.41 m, 24 s (9/10)
+2026-12-20T21:39:48+00:00  model:eval_flat                          EVAL_COND   E2_fric_0.1: survival 1.00, completed 0.05, fwd 8.32 m, 15 s (6/10)
+2026-12-20T21:39:46+00:00  model:eval_flat                          EVAL_COND   push_lateral: survival 0.75, completed 0.25, fwd 8.27 m, 13 s (8/10)
+2026-12-20T21:39:47+00:00  model:eval_laterite                      EVAL_START  world=laterite, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=1139, out=/home/ubuntu/go1_work/go1/runs/fric_only_bc_s3_20261219/eval/deterministic
+2026-12-20T21:39:58+00:00  model:eval_flat                          EVAL_COND   E3_combined: survival 1.00, completed 0.00, fwd 4.36 m, 13 s (7/10)
+2026-12-20T21:40:00+00:00  model:eval_laterite                      EVAL_COND   T1_laterite: survival 0.95, completed 0.25, fwd 10.27 m, 13 s (1/1)
+2026-12-20T21:40:00+00:00  model:eval_laterite                      EVAL_END    world=laterite, conditions 1/1, elapsed 0h00m13s
+2026-12-20T21:40:05+00:00  model:eval_debris                        EVAL_START  world=debris, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=1186, out=/home/ubuntu/go1_work/go1/runs/fric_only_bc_s3_20261219/eval/deterministic
+2026-12-20T21:40:08+00:00  model:eval_flat                          EVAL_COND   long_60s: survival 0.05, completed 0.00, fwd 17.00 m, 28 s (10/10)
+2026-12-20T21:40:08+00:00  model:eval_flat                          EVAL_END    world=flat, conditions 10/10, elapsed 0h02m24s
+2026-12-20T21:40:09+00:00  model:eval_flat                          EVAL_COND   push_lateral: survival 0.70, completed 0.25, fwd 7.41 m, 11 s (8/10)
+2026-12-20T21:40:14+00:00  model:eval_laterite                      EVAL_START  world=laterite, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=1232, out=/home/ubuntu/go1_work/go1/runs/L_bc_s3_20261219/eval/deterministic
+2026-12-20T21:40:15+00:00  model:eval_debris                        EVAL_COND   T2_debris: survival 0.60, completed 0.25, fwd 7.60 m, 10 s (1/1)
+2026-12-20T21:40:15+00:00  model:eval_debris                        EVAL_END    world=debris, conditions 1/1, elapsed 0h00m09s
+2026-12-20T21:40:16+00:00  model:eval_flat                          EVAL_COND   long_30s: survival 0.70, completed 0.05, fwd 26.84 m, 32 s (9/10)
+2026-12-20T21:40:19+00:00  model:eval_uneven                        EVAL_START  world=uneven, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=1280, out=/home/ubuntu/go1_work/go1/runs/fric_only_bc_s3_20261219/eval/deterministic
+2026-12-20T21:40:23+00:00  model:eval_laterite                      EVAL_COND   T1_laterite: survival 0.85, completed 0.35, fwd 6.00 m, 12 s (1/1)
+2026-12-20T21:40:23+00:00  model:eval_laterite                      EVAL_END    world=laterite, conditions 1/1, elapsed 0h00m11s
+2026-12-20T21:40:28+00:00  model:eval_uneven                        EVAL_COND   T3_uneven: survival 0.30, completed 0.05, fwd 6.23 m, 9 s (1/1)
+2026-12-20T21:40:28+00:00  model:eval_uneven                        EVAL_END    world=uneven, conditions 1/1, elapsed 0h00m09s
+2026-12-20T21:40:29+00:00  model:eval_debris                        EVAL_START  world=debris, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=1327, out=/home/ubuntu/go1_work/go1/runs/L_bc_s3_20261219/eval/deterministic
+2026-12-20T21:40:34+00:00  model:eval_flat                          EVAL_COND   long_30s: survival 0.60, completed 0.00, fwd 21.11 m, 27 s (9/10)
+2026-12-20T21:40:41+00:00  model:eval_debris                        EVAL_COND   T2_debris: survival 0.85, completed 0.15, fwd 6.32 m, 12 s (1/1)
+2026-12-20T21:40:41+00:00  model:eval_debris                        EVAL_END    world=debris, conditions 1/1, elapsed 0h00m12s
+2026-12-20T21:40:47+00:00  model:eval_uneven                        EVAL_START  world=uneven, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=1374, out=/home/ubuntu/go1_work/go1/runs/L_bc_s3_20261219/eval/deterministic
+2026-12-20T21:40:54+00:00  model:eval_uneven                        EVAL_COND   T3_uneven: survival 0.50, completed 0.15, fwd 4.89 m, 9 s (1/1)
+2026-12-20T21:40:54+00:00  model:eval_uneven                        EVAL_END    world=uneven, conditions 1/1, elapsed 0h00m09s
+2026-12-20T21:41:02+00:00  model:eval_flat                          EVAL_COND   long_60s: survival 0.40, completed 0.05, fwd 43.16 m, 48 s (10/10)
+2026-12-20T21:41:02+00:00  model:eval_flat                          EVAL_END    world=flat, conditions 10/10, elapsed 0h03m03s
+2026-12-20T21:41:04+00:00  model:eval_flat                          EVAL_COND   long_60s: survival 0.00, completed 0.00, fwd 26.59 m, 32 s (10/10)
+2026-12-20T21:41:04+00:00  model:eval_flat                          EVAL_END    world=flat, conditions 10/10, elapsed 0h02m44s
+2026-12-20T21:41:08+00:00  model:eval_laterite                      EVAL_START  world=laterite, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=1460, out=/home/ubuntu/go1_work/go1/runs/N_bc_s3_20261219/eval/deterministic
+2026-12-20T21:41:09+00:00  model:eval_laterite                      EVAL_START  world=laterite, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=1462, out=/home/ubuntu/go1_work/go1/runs/B_bc_s3_20261219/eval/deterministic
+2026-12-20T21:41:17+00:00  model:eval_laterite                      EVAL_COND   T1_laterite: survival 1.00, completed 0.50, fwd 9.38 m, 12 s (1/1)
+2026-12-20T21:41:17+00:00  model:eval_laterite                      EVAL_END    world=laterite, conditions 1/1, elapsed 0h00m11s
+2026-12-20T21:41:19+00:00  model:eval_laterite                      EVAL_COND   T1_laterite: survival 1.00, completed 0.45, fwd 8.52 m, 12 s (1/1)
+2026-12-20T21:41:19+00:00  model:eval_laterite                      EVAL_END    world=laterite, conditions 1/1, elapsed 0h00m11s
+2026-12-20T21:41:23+00:00  model:eval_debris                        EVAL_START  world=debris, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=1553, out=/home/ubuntu/go1_work/go1/runs/N_bc_s3_20261219/eval/deterministic
+2026-12-20T21:41:24+00:00  model:eval_debris                        EVAL_START  world=debris, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=1555, out=/home/ubuntu/go1_work/go1/runs/B_bc_s3_20261219/eval/deterministic
+2026-12-20T21:41:34+00:00  model:eval_debris                        EVAL_COND   T2_debris: survival 0.80, completed 0.20, fwd 8.71 m, 11 s (1/1)
+2026-12-20T21:41:34+00:00  model:eval_debris                        EVAL_END    world=debris, conditions 1/1, elapsed 0h00m11s
+2026-12-20T21:41:35+00:00  model:eval_debris                        EVAL_COND   T2_debris: survival 0.90, completed 0.05, fwd 8.61 m, 11 s (1/1)
+2026-12-20T21:41:35+00:00  model:eval_debris                        EVAL_END    world=debris, conditions 1/1, elapsed 0h00m11s
+2026-12-20T21:41:39+00:00  model:eval_uneven                        EVAL_START  world=uneven, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=1648, out=/home/ubuntu/go1_work/go1/runs/N_bc_s3_20261219/eval/deterministic
+2026-12-20T21:41:41+00:00  model:eval_uneven                        EVAL_START  world=uneven, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=1650, out=/home/ubuntu/go1_work/go1/runs/B_bc_s3_20261219/eval/deterministic
+2026-12-20T21:41:47+00:00  model:eval_uneven                        EVAL_COND   T3_uneven: survival 0.85, completed 0.15, fwd 8.52 m, 10 s (1/1)
+2026-12-20T21:41:47+00:00  model:eval_uneven                        EVAL_END    world=uneven, conditions 1/1, elapsed 0h00m10s
+2026-12-20T21:41:49+00:00  model:eval_uneven                        EVAL_COND   T3_uneven: survival 0.70, completed 0.15, fwd 7.28 m, 10 s (1/1)
+2026-12-20T21:41:49+00:00  model:eval_uneven                        EVAL_END    world=uneven, conditions 1/1, elapsed 0h00m10s
+2026-12-20T21:42:06+00:00  model:eval_laterite                      EVAL_START  world=laterite, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=1729, out=/home/ubuntu/go1_work/go1/runs/hw_only_bc_s3_20261219/eval/deterministic
+2026-12-20T21:42:16+00:00  model:eval_laterite                      EVAL_COND   T1_laterite_hw: survival 0.40, completed 0.00, fwd 4.59 m, 10 s (1/1)
+2026-12-20T21:42:16+00:00  model:eval_laterite                      EVAL_END    world=laterite, conditions 1/1, elapsed 0h00m10s
+2026-12-20T21:42:20+00:00  model:eval_debris                        EVAL_START  world=debris, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=1795, out=/home/ubuntu/go1_work/go1/runs/hw_only_bc_s3_20261219/eval/deterministic
+2026-12-20T21:42:23+00:00  model:eval_laterite                      EVAL_START  world=laterite, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=1848, out=/home/ubuntu/go1_work/go1/runs/fric_only_bc_s3_20261219/eval/deterministic
+2026-12-20T21:42:31+00:00  model:eval_debris                        EVAL_COND   T2_debris_hw: survival 0.90, completed 0.20, fwd 6.93 m, 11 s (1/1)
+2026-12-20T21:42:31+00:00  model:eval_debris                        EVAL_END    world=debris, conditions 1/1, elapsed 0h00m11s
+2026-12-20T21:42:35+00:00  model:eval_laterite                      EVAL_COND   T1_laterite_hw: survival 1.00, completed 0.10, fwd 4.88 m, 12 s (1/1)
+2026-12-20T21:42:35+00:00  model:eval_laterite                      EVAL_END    world=laterite, conditions 1/1, elapsed 0h00m11s
+2026-12-20T21:42:36+00:00  model:eval_uneven                        EVAL_START  world=uneven, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=1895, out=/home/ubuntu/go1_work/go1/runs/hw_only_bc_s3_20261219/eval/deterministic
+2026-12-20T21:42:40+00:00  model:eval_debris                        EVAL_START  world=debris, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=1972, out=/home/ubuntu/go1_work/go1/runs/fric_only_bc_s3_20261219/eval/deterministic
+2026-12-20T21:42:43+00:00  model:eval_laterite                      EVAL_START  world=laterite, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=1998, out=/home/ubuntu/go1_work/go1/runs/T_bc_s3_20261219/eval/deterministic
+2026-12-20T21:42:46+00:00  model:eval_uneven                        EVAL_COND   T3_uneven_hw: survival 0.65, completed 0.25, fwd 5.67 m, 10 s (1/1)
+2026-12-20T21:42:46+00:00  model:eval_uneven                        EVAL_END    world=uneven, conditions 1/1, elapsed 0h00m10s
+2026-12-20T21:42:50+00:00  model:eval_debris                        EVAL_COND   T2_debris_hw: survival 1.00, completed 0.25, fwd 4.75 m, 12 s (1/1)
+2026-12-20T21:42:50+00:00  model:eval_debris                        EVAL_END    world=debris, conditions 1/1, elapsed 0h00m11s
+2026-12-20T21:42:51+00:00  model:eval_laterite                      EVAL_COND   T1_laterite_hw: survival 0.85, completed 0.45, fwd 4.60 m, 11 s (1/1)
+2026-12-20T21:42:51+00:00  model:eval_laterite                      EVAL_END    world=laterite, conditions 1/1, elapsed 0h00m10s
+2026-12-20T21:42:55+00:00  model:eval_uneven                        EVAL_START  world=uneven, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=2084, out=/home/ubuntu/go1_work/go1/runs/fric_only_bc_s3_20261219/eval/deterministic
+2026-12-20T21:42:57+00:00  model:eval_debris                        EVAL_START  world=debris, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=2099, out=/home/ubuntu/go1_work/go1/runs/T_bc_s3_20261219/eval/deterministic
+2026-12-20T21:43:01+00:00  model:eval_laterite                      EVAL_START  world=laterite, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=2147, out=/home/ubuntu/go1_work/go1/runs/L_bc_s3_20261219/eval/deterministic
+2026-12-20T21:43:04+00:00  model:eval_uneven                        EVAL_COND   T3_uneven_hw: survival 0.60, completed 0.05, fwd 3.41 m, 9 s (1/1)
+2026-12-20T21:43:04+00:00  model:eval_uneven                        EVAL_END    world=uneven, conditions 1/1, elapsed 0h00m09s
+2026-12-20T21:43:05+00:00  model:eval_debris                        EVAL_COND   T2_debris_hw: survival 0.25, completed 0.00, fwd 3.00 m, 8 s (1/1)
+2026-12-20T21:43:05+00:00  model:eval_debris                        EVAL_END    world=debris, conditions 1/1, elapsed 0h00m08s
+2026-12-20T21:43:10+00:00  model:eval_uneven                        EVAL_START  world=uneven, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=2194, out=/home/ubuntu/go1_work/go1/runs/T_bc_s3_20261219/eval/deterministic
+2026-12-20T21:43:12+00:00  model:eval_laterite                      EVAL_COND   T1_laterite_hw: survival 0.95, completed 0.80, fwd 5.40 m, 11 s (1/1)
+2026-12-20T21:43:12+00:00  model:eval_laterite                      EVAL_END    world=laterite, conditions 1/1, elapsed 0h00m11s
+2026-12-20T21:43:15+00:00  model:eval_uneven                        EVAL_COND   T3_uneven_hw: survival 0.05, completed 0.00, fwd 1.52 m, 5 s (1/1)
+2026-12-20T21:43:15+00:00  model:eval_uneven                        EVAL_END    world=uneven, conditions 1/1, elapsed 0h00m04s
+2026-12-20T21:43:17+00:00  model:eval_debris                        EVAL_START  world=debris, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=2248, out=/home/ubuntu/go1_work/go1/runs/L_bc_s3_20261219/eval/deterministic
+2026-12-20T21:43:19+00:00  model:eval_laterite                      EVAL_START  world=laterite, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=2295, out=/home/ubuntu/go1_work/go1/runs/N_bc_s3_20261219/eval/deterministic
+2026-12-20T21:43:27+00:00  model:eval_debris                        EVAL_COND   T2_debris_hw: survival 1.00, completed 0.55, fwd 6.70 m, 12 s (1/1)
+2026-12-20T21:43:27+00:00  model:eval_debris                        EVAL_END    world=debris, conditions 1/1, elapsed 0h00m12s
+2026-12-20T21:43:31+00:00  model:eval_laterite                      EVAL_COND   T1_laterite_hw: survival 1.00, completed 0.00, fwd 3.52 m, 12 s (1/1)
+2026-12-20T21:43:31+00:00  model:eval_laterite                      EVAL_END    world=laterite, conditions 1/1, elapsed 0h00m11s
+2026-12-20T21:43:33+00:00  model:eval_uneven                        EVAL_START  world=uneven, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=2342, out=/home/ubuntu/go1_work/go1/runs/L_bc_s3_20261219/eval/deterministic
+2026-12-20T21:43:36+00:00  model:eval_debris                        EVAL_START  world=debris, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=2410, out=/home/ubuntu/go1_work/go1/runs/N_bc_s3_20261219/eval/deterministic
+2026-12-20T21:43:39+00:00  model:eval_laterite                      EVAL_START  world=laterite, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=2445, out=/home/ubuntu/go1_work/go1/runs/B_bc_s3_20261219/eval/deterministic
+2026-12-20T21:43:44+00:00  model:eval_uneven                        EVAL_COND   T3_uneven_hw: survival 1.00, completed 0.00, fwd 3.97 m, 12 s (1/1)
+2026-12-20T21:43:44+00:00  model:eval_uneven                        EVAL_END    world=uneven, conditions 1/1, elapsed 0h00m12s
+2026-12-20T21:43:48+00:00  model:eval_debris                        EVAL_COND   T2_debris_hw: survival 0.95, completed 0.00, fwd 3.13 m, 12 s (1/1)
+2026-12-20T21:43:48+00:00  model:eval_debris                        EVAL_END    world=debris, conditions 1/1, elapsed 0h00m11s
+2026-12-20T21:43:48+00:00  model:eval_laterite                      EVAL_COND   T1_laterite_hw: survival 0.90, completed 0.00, fwd 3.21 m, 11 s (1/1)
+2026-12-20T21:43:48+00:00  model:eval_laterite                      EVAL_END    world=laterite, conditions 1/1, elapsed 0h00m11s
+2026-12-20T21:43:51+00:00  model:eval_uneven                        EVAL_START  world=uneven, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=2530, out=/home/ubuntu/go1_work/go1/runs/N_bc_s3_20261219/eval/deterministic
+2026-12-20T21:43:53+00:00  model:eval_debris                        EVAL_START  world=debris, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=2537, out=/home/ubuntu/go1_work/go1/runs/B_bc_s3_20261219/eval/deterministic
+2026-12-20T21:43:59+00:00  model:eval_uneven                        EVAL_COND   T3_uneven_hw: survival 0.60, completed 0.00, fwd 1.68 m, 9 s (1/1)
+2026-12-20T21:43:59+00:00  model:eval_uneven                        EVAL_END    world=uneven, conditions 1/1, elapsed 0h00m08s
+2026-12-20T21:44:04+00:00  model:eval_debris                        EVAL_COND   T2_debris_hw: survival 1.00, completed 0.00, fwd 3.43 m, 12 s (1/1)
+2026-12-20T21:44:04+00:00  model:eval_debris                        EVAL_END    world=debris, conditions 1/1, elapsed 0h00m11s
+2026-12-20T21:44:10+00:00  model:eval_uneven                        EVAL_START  world=uneven, 1 conditions x 20 episodes, actions=deterministic, host=DESKTOP-CNN8EQJ, pid=2583, out=/home/ubuntu/go1_work/go1/runs/B_bc_s3_20261219/eval/deterministic
+2026-12-20T21:44:19+00:00  model:eval_uneven                        EVAL_COND   T3_uneven_hw: survival 0.95, completed 0.00, fwd 2.86 m, 11 s (1/1)
+2026-12-20T21:44:19+00:00  model:eval_uneven                        EVAL_END    world=uneven, conditions 1/1, elapsed 0h00m10s

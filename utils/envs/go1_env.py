@@ -8,7 +8,23 @@ import numpy as np
 from controller import Supervisor  # pyright: ignore[reportMissingImports]
 from gymnasium.spaces import Box
 
-from utils.rewards.go1_reward import Go1RewardComputer
+from utils.envs.degradation import (
+    DegradationSpec,
+    EpisodeDegradation,
+    LatencyBuffer,
+    apply_imu_degradation,
+    sample_episode,
+)
+from utils.envs.observation import (
+    FOOT_TOUCH_SENSOR_NAMES,
+    GYRO_DEVICE,
+    IMU_DEVICE,
+    JOINT_NAMES,
+    OBS_DIM,
+    assert_observation,
+    assert_timestep,
+)
+from utils.rewards.go1_reward import Go1RewardComputer, Go1RewardWeights
 
 
 class Go1Env(gym.Env):
@@ -19,25 +35,28 @@ class Go1Env(gym.Env):
             return Go1RewardComputer.simple_formula_text()
         return Go1RewardComputer.formula_text()
 
-    def __init__(self, settle_steps: int = 20):
+    def __init__(
+        self,
+        settle_steps: int = 20,
+        degradation_spec: DegradationSpec | None = None,
+        degradation_seed: int | None = None,
+    ):
         super().__init__()
         self.supervisor = Supervisor()
-        self.timestep = int(self.supervisor.getBasicTimeStep())
+        self.basic_timestep_ms = float(self.supervisor.getBasicTimeStep())
+        assert_timestep(self.basic_timestep_ms)
+        self.timestep = int(self.basic_timestep_ms)
+        print(f"[Go1Env] basicTimeStep={self.basic_timestep_ms} ms obs_dim={OBS_DIM}", flush=True)
         self.settle_steps = max(0, int(settle_steps))
 
         self.observation_space = Box(
-            low=-np.inf, high=np.inf, shape=(34,), dtype=np.float64
+            low=-np.inf, high=np.inf, shape=(OBS_DIM,), dtype=np.float64
         )
         self.action_space = Box(
             low=-1.0, high=1.0, shape=(12,), dtype=np.float64
         )
 
-        joint_names = [
-            "FL_hip_joint", "FL_thigh_joint", "FL_calf_joint",
-            "FR_hip_joint", "FR_thigh_joint", "FR_calf_joint",
-            "RL_hip_joint", "RL_thigh_joint", "RL_calf_joint",
-            "RR_hip_joint", "RR_thigh_joint", "RR_calf_joint",
-        ]
+        joint_names = list(JOINT_NAMES)
 
         self.joints = []
         for name in joint_names:
@@ -100,22 +119,17 @@ class Go1Env(gym.Env):
         self.debug_diagnostics = os.getenv("GO1_DEBUG_DIAGNOSTICS", "0") == "1"
         self.debug_steps_to_print = int(os.getenv("GO1_DEBUG_STEPS", "10"))
         self.debug_print_counter = 0
-        self.degradation_model_active = os.getenv("GO1_DEGRADATION_MODEL_ACTIVE", "0") == "1"
-        self.motor_strength_min = float(os.getenv("GO1_MOTOR_STRENGTH_MIN", "1.0"))
-        self.motor_strength_max = float(os.getenv("GO1_MOTOR_STRENGTH_MAX", "1.0"))
-        self.latency_ms_min = float(os.getenv("GO1_LATENCY_MS_MIN", "0.0"))
-        self.latency_ms_max = float(os.getenv("GO1_LATENCY_MS_MAX", "0.0"))
-        self.imu_noise_std = float(os.getenv("GO1_IMU_NOISE_STD", "0.0"))
-        self.imu_bias_range = float(os.getenv("GO1_IMU_BIAS_RANGE", "0.0"))
-        self.friction_min = float(os.getenv("GO1_FRICTION_MIN", "1.0"))
-        self.friction_max = float(os.getenv("GO1_FRICTION_MAX", "1.0"))
-        self.episode_motor_strength = 1.0
-        self.episode_latency_ms = 0.0
-        self.episode_latency_steps = 0
-        self.episode_friction = 1.0
-        self.episode_imu_bias_rpy = np.zeros(3, dtype=np.float64)
-        self.episode_imu_bias_gyro = np.zeros(3, dtype=np.float64)
-        self.obs_history: deque[np.ndarray] = deque(maxlen=1)
+        # Per-factor degradation (WP1). Spec from the caller, else from env vars (legacy flag still works).
+        self.degradation_spec = degradation_spec if degradation_spec is not None else DegradationSpec.from_env()
+        if degradation_seed is None and os.getenv("GO1_DEGRADATION_SEED", "").strip():
+            degradation_seed = int(os.getenv("GO1_DEGRADATION_SEED"))
+        # Own stream, not the global np.random (OI-05). Trainers replace it with the
+        # env_randomisation stream via set_degradation_rng() (WP3).
+        self.degradation_rng = np.random.default_rng(degradation_seed)
+        self.episode_degradation = EpisodeDegradation()
+        self.latency_buffer: LatencyBuffer | None = None
+        self.friction_field = None
+        self.nominal_friction: float | None = None
         self.target_xy = np.zeros(2, dtype=np.float64)
         self.target_node = None
         self.target_translation_field = None
@@ -142,12 +156,7 @@ class Go1Env(gym.Env):
             sensor.enable(self.timestep)
             self.joint_sensors.append(sensor)
 
-        self.foot_touch_sensor_names = [
-            "FL_foot_touch",
-            "FR_foot_touch",
-            "RL_foot_touch",
-            "RR_foot_touch",
-        ]
+        self.foot_touch_sensor_names = list(FOOT_TOUCH_SENSOR_NAMES)
         self.foot_node_names = ["FL_foot", "FR_foot", "RL_foot", "RR_foot"]
         self.calf_node_names = ["FL_calf", "FR_calf", "RL_calf", "RR_calf"]
         self.foot_touch_sensors = []
@@ -185,10 +194,10 @@ class Go1Env(gym.Env):
             if not self.has_foot_contact_sensors:
                 self.foot_touch_sensors = []
 
-        self.imu = self.supervisor.getDevice("trunk_imu inertial")
+        self.imu = self.supervisor.getDevice(IMU_DEVICE)
         self.imu.enable(self.timestep)
 
-        self.gyro = self.supervisor.getDevice("trunk_imu gyro")
+        self.gyro = self.supervisor.getDevice(GYRO_DEVICE)
         self.gyro.enable(self.timestep)
 
         self.robot_node = self.supervisor.getSelf()
@@ -209,13 +218,20 @@ class Go1Env(gym.Env):
         self._enable_contact_tracking_if_requested()
 
         self.floor_node = self._find_floor_node()
+        self._init_friction_field()
         translation_field = self.robot_node.getField("translation")
         self.initial_translation = list(translation_field.getSFVec3f())
         self.target_height = float(self.initial_translation[2])
+        # Tier 5 (reward exploitation, EX-01) raises these two weights; defaults are RW-11.
+        reward_weights = Go1RewardWeights(
+            torque_effort=float(os.getenv("GO1_REWARD_TORQUE_EFFORT", Go1RewardWeights.torque_effort)),
+            mechanical_power=float(os.getenv("GO1_REWARD_MECHANICAL_POWER", Go1RewardWeights.mechanical_power)),
+        )
         self.reward_computer = Go1RewardComputer(
             dt=self.dt,
             default_pose_array=self.default_pose_array,
             target_height=self.target_height,
+            weights=reward_weights,
         )
         self.target_node = self.supervisor.getFromDef(self.target_def_name)
         if self.target_node is not None:
@@ -403,55 +419,75 @@ class Go1Env(gym.Env):
     def _read_joint_torques(self) -> np.ndarray:
         return np.asarray([self._safe_torque_scalar(motor) for motor in self.joints], dtype=np.float64)
 
-    def _sample_uniform(self, minimum: float, maximum: float) -> float:
-        lo = float(min(minimum, maximum))
-        hi = float(max(minimum, maximum))
-        if hi - lo <= 1e-12:
-            return lo
-        return float(np.random.uniform(lo, hi))
+    # ---- degradation (WP1) -------------------------------------------------
+    @property
+    def degradation_model_active(self) -> bool:
+        return self.degradation_spec.any_enabled
+
+    @property
+    def episode_motor_strength(self) -> float:
+        return float(self.episode_degradation.torque_scale)
+
+    @property
+    def episode_latency_ms(self) -> float:
+        return float(self.episode_degradation.latency_ms)
+
+    @property
+    def episode_latency_steps(self) -> int:
+        return 0 if self.latency_buffer is None else int(self.latency_buffer.max_delay_steps)
+
+    @property
+    def episode_friction(self) -> float:
+        f = self.episode_degradation.friction
+        if f is not None:
+            return float(f)
+        return float("nan") if self.nominal_friction is None else float(self.nominal_friction)
+
+    @property
+    def imu_noise_std(self) -> float:
+        return float(self.episode_degradation.imu_noise_std)
+
+    def set_degradation_spec(self, spec: DegradationSpec, seed: int | None = None) -> None:
+        """Switch spec between episodes (evaluator). Takes effect at the next reset()."""
+        self.degradation_spec = spec
+        if seed is not None:
+            self.degradation_rng = np.random.default_rng(seed)
+
+    def set_degradation_rng(self, rng: np.random.Generator) -> None:
+        """Use a named stream from utils/experiment/seeding.py (env_randomisation)."""
+        self.degradation_rng = rng
+
+    def get_resume_state(self) -> dict:
+        """State that must survive a training resume (WP3): curricula use episode_count."""
+        return {
+            "episode_count": int(self.episode_count),
+            "degradation_rng": self.degradation_rng.bit_generator.state,
+        }
+
+    def set_resume_state(self, state: dict) -> None:
+        self.episode_count = int(state["episode_count"])
+        self.degradation_rng.bit_generator.state = state["degradation_rng"]
+
+    def degradation_log(self) -> dict:
+        out = {"deg_condition": self.degradation_spec.condition, "deg_mode": self.degradation_spec.mode}
+        out.update({f"deg_on_{f}": int(on) for f, on in self.degradation_spec.to_dict()["enabled"].items()})
+        out.update(self.episode_degradation.as_log_dict(self.nominal_friction))
+        return out
 
     def _sample_episode_degradation(self) -> None:
-        if not self.degradation_model_active:
-            self.episode_motor_strength = 1.0
-            self.episode_latency_ms = 0.0
-            self.episode_latency_steps = 0
-            self.episode_friction = 1.0
-            self.episode_imu_bias_rpy = np.zeros(3, dtype=np.float64)
-            self.episode_imu_bias_gyro = np.zeros(3, dtype=np.float64)
-            return
-
-        self.episode_motor_strength = self._sample_uniform(self.motor_strength_min, self.motor_strength_max)
-        self.episode_latency_ms = self._sample_uniform(self.latency_ms_min, self.latency_ms_max)
-        self.episode_latency_steps = int(max(0, round(self.episode_latency_ms / max(float(self.timestep), 1e-6))))
-        self.episode_friction = self._sample_uniform(self.friction_min, self.friction_max)
-        self.episode_imu_bias_rpy = np.random.uniform(
-            -self.imu_bias_range,
-            self.imu_bias_range,
-            size=3,
-        ).astype(np.float64)
-        self.episode_imu_bias_gyro = np.random.uniform(
-            -self.imu_bias_range,
-            self.imu_bias_range,
-            size=3,
-        ).astype(np.float64)
+        self.episode_degradation = sample_episode(self.degradation_spec, self.degradation_rng)
 
     def _configure_observation_delay_buffer(self) -> None:
-        delay_steps = int(max(0, self.episode_latency_steps))
-        self.obs_history = deque(maxlen=delay_steps + 1)
+        self.latency_buffer = LatencyBuffer(self.episode_degradation.latency_ms, float(self.timestep))
 
     def _push_observation(self, obs: np.ndarray) -> None:
-        self.obs_history.append(np.asarray(obs, dtype=np.float64).copy())
+        self.latency_buffer.push(obs)
 
     def _get_delayed_observation(self) -> np.ndarray:
-        if not self.obs_history:
-            return np.zeros(self.observation_space.shape, dtype=np.float64)
-        return self.obs_history[0].copy()
+        return self.latency_buffer.get()
 
     def _apply_motor_strength_to_actuators(self) -> None:
-        scale = float(np.clip(self.episode_motor_strength, 0.0, 1.0))
-        if not self.degradation_model_active:
-            scale = 1.0
-
+        scale = float(np.clip(self.episode_degradation.torque_scale, 0.0, 1.0))
         for motor in self.joints:
             try:
                 max_torque = float(motor.getMaxTorque())
@@ -595,37 +631,66 @@ class Go1Env(gym.Env):
 
         return trunk_contact_count, calf_contact_counts
 
-    def _apply_episode_floor_friction(self) -> None:
-        if not self.degradation_model_active:
-            return
-
-        if self.floor_node is None:
-            if self.debug_diagnostics and not self._friction_field_warned:
-                print("[GO1 DEBUG] Floor node not found; direct floor friction field update unavailable.")
-                self._friction_field_warned = True
-            return
-
-        friction_field = self.floor_node.getField("coulombFriction")
-        if friction_field is not None:
+    def _find_foot_floor_friction_field(self):
+        """coulombFriction field of the go1_foot/floor_mat ContactProperties in WorldInfo (OI-11)."""
+        root = self.supervisor.getRoot()
+        children = self._safe_get_field(root, "children") if root is not None else None
+        if children is None:
+            return None
+        pair = {"go1_foot", "floor_mat"}
+        for i in range(self._safe_field_count(children)):
+            node = self._safe_get_mf_node(children, i)
+            if node is None:
+                continue
             try:
-                friction_field.setSFFloat(float(self.episode_friction))
+                if node.getTypeName() != "WorldInfo":
+                    continue
             except Exception:
-                pass
-        elif self.debug_diagnostics and not self._friction_field_warned:
-            print("[GO1 DEBUG] Floor node has no coulombFriction field; sampled friction is not applied elsewhere.")
-            self._friction_field_warned = True
+                continue
+            props = self._safe_get_field(node, "contactProperties")
+            if props is None:
+                return None
+            for j in range(self._safe_field_count(props)):
+                cp = self._safe_get_mf_node(props, j)
+                if cp is None:
+                    continue
+                try:
+                    m1 = cp.getField("material1").getSFString()
+                    m2 = cp.getField("material2").getSFString()
+                except Exception:
+                    continue
+                if {m1, m2} == pair:
+                    return cp.getField("coulombFriction")
+        return None
+
+    def _init_friction_field(self) -> None:
+        self.friction_field = self._find_foot_floor_friction_field()
+        if self.friction_field is not None and self._safe_field_count(self.friction_field) > 0:
+            self.nominal_friction = float(self.friction_field.getMFFloat(0))
+        elif self.degradation_spec.is_on("friction"):
+            raise RuntimeError(
+                "Friction factor is on but WorldInfo has no go1_foot/floor_mat ContactProperties "
+                "with a coulombFriction value; refusing to run with friction silently unapplied (OI-11)."
+            )
+
+    def _apply_episode_floor_friction(self) -> None:
+        """Write this episode's mu, or restore the world's nominal value when friction is off."""
+        if self.friction_field is None or self.nominal_friction is None:
+            return
+        target = self.episode_degradation.friction
+        if target is None:
+            target = self.nominal_friction
+        try:
+            self.friction_field.setMFFloat(0, float(target))
+        except Exception as exc:
+            raise RuntimeError(f"Could not set go1_foot/floor_mat friction to {target}: {exc}") from exc
 
     def _read_imu_with_degradation(self, apply_degradation: bool) -> tuple[np.ndarray, np.ndarray]:
         rpy = np.asarray(self.imu.getRollPitchYaw(), dtype=np.float64)
         gyro = np.asarray(self.gyro.getValues(), dtype=np.float64)
-
-        if apply_degradation and self.degradation_model_active:
-            if self.imu_noise_std > 0.0:
-                rpy = rpy + np.random.normal(0.0, self.imu_noise_std, size=3)
-                gyro = gyro + np.random.normal(0.0, self.imu_noise_std, size=3)
-            rpy = rpy + self.episode_imu_bias_rpy
-            gyro = gyro + self.episode_imu_bias_gyro
-
+        if apply_degradation:
+            # Noise and bias on roll, pitch, yaw only; gyro untouched (OI-22).
+            rpy = apply_imu_degradation(rpy, self.episode_degradation, self.degradation_rng)
         return rpy, gyro
 
     def get_observations(self, apply_degradation: bool = True):
@@ -659,17 +724,16 @@ class Go1Env(gym.Env):
             touch_contacts = np.zeros(4, dtype=np.float64)
         obs.extend(touch_contacts.tolist())
 
-        return np.array(obs, dtype=np.float64)
+        obs = np.array(obs, dtype=np.float64)
+        assert_observation(obs, "Go1Env.get_observations")
+        return obs
 
     def step(self, action):
         action = np.asarray(action, dtype=np.float64)
         action = np.clip(action, self.action_space.low, self.action_space.high)
         bounded_action = np.clip(action, -self.residual_action_max, self.residual_action_max)
-        actuation_scale = (
-            float(np.clip(self.episode_motor_strength, 0.0, 1.0))
-            if self.degradation_model_active
-            else 1.0
-        )
+        # Torque factor also scales the action amplitude (pre-WP1 behaviour, kept; see OI-26).
+        actuation_scale = float(np.clip(self.episode_degradation.torque_scale, 0.0, 1.0))
         target_pose = self.default_pose_array + self.action_scale * actuation_scale * bounded_action
         target_pose = np.clip(target_pose, self.joint_min, self.joint_max)
 
@@ -1018,6 +1082,9 @@ class Go1Env(gym.Env):
             "action_magnitude": action_magnitude,
             "action_delta_mean": action_delta_mean,
             "action_clip_ratio": float(np.mean(np.abs(action - bounded_action))),
+            # Action actually sent to the motors, in normalised action units: after the
+            # action-space clip, the residual clip, the torque factor's scaling and joint limits (WP5).
+            "executed_action": ((target_pose - self.default_pose_array) / self.action_scale).tolist(),
             "residual_action_max": self.residual_action_max,
             "residual_max_rad": self.residual_max_rad,
             "degradation_model_active": int(self.degradation_model_active),
@@ -1026,6 +1093,7 @@ class Go1Env(gym.Env):
             "degradation_latency_steps": int(self.episode_latency_steps),
             "degradation_imu_noise_std": float(self.imu_noise_std),
             "degradation_friction": float(self.episode_friction),
+            **self.degradation_log(),
             "direction_command_mode": int(self.direction_command_mode),
             "command_vx": float(self.command_vx),
             "command_vy": float(self.command_vy),
@@ -1094,6 +1162,8 @@ class Go1Env(gym.Env):
 
     def reset(self, seed=None, options=None):
         super().reset(seed=seed)
+        if seed is not None:
+            self.degradation_rng = np.random.default_rng(seed)
         self.steps_alive = 0
         self.episode_count += 1
         self._sample_episode_degradation()
@@ -1111,18 +1181,29 @@ class Go1Env(gym.Env):
         self.steps_since_progress = 0
         self.best_forward_distance = 0.0
 
+        # Evaluation start state (WP6). options: full_reset (bool) reloads the whole world, so
+        # joints, debris and the previous episode leave no trace; start_yaw (rad);
+        # joint_offsets (12 rad, added to the default pose during settling). Training passes none.
+        opts = dict(options or {})
+        if opts.get("full_reset", False):
+            self.supervisor.simulationReset()
+            self.supervisor.step(self.timestep)
+        start_yaw = float(opts.get("start_yaw", 0.0))
+        joint_offsets = np.asarray(opts.get("joint_offsets", np.zeros(12)), dtype=np.float64)
+
         self.robot_node.resetPhysics()
         translation_field = self.robot_node.getField("translation")
         translation_field.setSFVec3f(self.initial_translation)
         rotation_field = self.robot_node.getField("rotation")
-        rotation_field.setSFRotation([0, 0, 1, 0])
+        rotation_field.setSFRotation([0, 0, 1, start_yaw])
 
         self._apply_episode_floor_friction()
         self._apply_motor_strength_to_actuators()
 
         for i, motor in enumerate(self.joints):
             motor.setVelocity(self.max_joint_velocity)
-            motor.setPosition(self.default_pose[i])
+            motor.setPosition(float(np.clip(self.default_pose[i] + joint_offsets[i],
+                                            self.joint_min[i], self.joint_max[i])))
 
         for _ in range(self.settle_steps):
             self.supervisor.step(self.timestep)
@@ -1172,10 +1253,13 @@ class Go1Env(gym.Env):
                 f"reset episode={self.episode_count} "
                 f"heading_flip={self.heading_flip} "
                 f"use_target_guidance={self.use_target_guidance} "
-                f"degradation_active={int(self.degradation_model_active)} "
+                f"deg_condition={self.degradation_spec.condition} "
+                f"deg_mode={self.degradation_spec.mode} "
                 f"motor_strength={self.episode_motor_strength:.3f} "
                 f"latency_ms={self.episode_latency_ms:.1f} "
                 f"latency_steps={self.episode_latency_steps} "
+                f"imu_noise_std={self.imu_noise_std:.3f} "
+                f"imu_bias_rpy={np.round(self.episode_degradation.imu_bias_rpy, 4).tolist()} "
                 f"friction={self.episode_friction:.3f} "
                 f"yaw_0={self.initial_yaw:+.3f} "
                 f"heading=({self.initial_heading[0]:+.3f},{self.initial_heading[1]:+.3f}) "
@@ -1185,11 +1269,13 @@ class Go1Env(gym.Env):
             )
 
         policy_obs = self.get_observations(apply_degradation=True)
-        warmup_count = int(max(1, self.episode_latency_steps + 1))
-        for _ in range(warmup_count):
-            self._push_observation(policy_obs)
+        self.latency_buffer.reset(policy_obs)
 
-        return self._get_delayed_observation(), {}
+        return self._get_delayed_observation(), {
+            "degradation": self.degradation_log(),
+            "basic_timestep_ms": self.basic_timestep_ms,
+            "obs_dim": OBS_DIM,
+        }
 
     def render(self):
         pass

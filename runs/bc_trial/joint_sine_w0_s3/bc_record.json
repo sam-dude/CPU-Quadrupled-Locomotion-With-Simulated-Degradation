@@ -1,0 +1,214 @@
+{
+  "seed": 3,
+  "bc_config": {
+    "collection_env": {
+      "RESIDUAL_MAX_RAD": 0.45,
+      "MAX_EPISODE_STEPS": 1400,
+      "NO_PROGRESS_PATIENCE_STEPS": 1800
+    },
+    "trot": {
+      "frequency": 2.2,
+      "amplitude": 0.38,
+      "hip_swing_scale": 0.08,
+      "thigh_stride_scale": 1.25,
+      "thigh_stride_direction": -1.0,
+      "lift_on_positive_stride": false,
+      "thigh_extension_scale": 0.75,
+      "calf_lift_scale": 1.3,
+      "left_leg_gain": 1.0,
+      "right_leg_gain": 1.06
+    },
+    "collection": {
+      "n_steps": 10000,
+      "recording_warmup_steps": 420,
+      "per_reset_warmup_steps": 0,
+      "skip_initial_episodes": 2,
+      "push_start_after_steps": 600,
+      "sanity_forward_check_steps": 180,
+      "sanity_min_forward_m": 0.03,
+      "enable_random_pushes": true,
+      "push_interval_seconds": 3.0,
+      "push_duration_steps": 2,
+      "push_force_min_n": 6.0,
+      "push_force_max_n": 12.0,
+      "push_forward_bias": 1.0,
+      "push_lateral_ratio": 0.0,
+      "push_target": "robot",
+      "executed_diff_threshold": 1e-06,
+      "expert": "joint_sine",
+      "unitree_foot": {
+        "period_s": 0.45,
+        "stance_ratio": 0.5,
+        "phase_bias": [
+          0.0,
+          0.5,
+          0.5,
+          0.0
+        ],
+        "swing_height_m": 0.08,
+        "step_length_m": 0.18
+      }
+    },
+    "training": {
+      "n_epochs": 50,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "heldout_fraction": 0.2
+    },
+    "rollout": {
+      "episodes": 5
+    },
+    "output_dir": "runs/bc_trial/joint_sine_w0_s{seed}"
+  },
+  "bc_config_hash": "9a2e3001cd77f4b6",
+  "seed_streams": {
+    "base_seed": 3,
+    "streams": {
+      "network_init": 867971497,
+      "ppo_sampling": 3061939904,
+      "env_randomisation": 4104747696,
+      "bc_data": 2336195341,
+      "bc_training": 3991090537,
+      "evaluation": 1954956903
+    }
+  },
+  "git": {
+    "commit": "2d3d25171cfb42628e97ccb41f2b5034342a9c7e",
+    "dirty": true
+  },
+  "hardware": {
+    "recorded_utc": "2026-12-18T19:15:15+00:00",
+    "cpu": "Apple M1",
+    "logical_cores": 8,
+    "physical_cores": 8,
+    "ram_gb": 8.0,
+    "os": "macOS-27.0.1-arm64-arm-64bit",
+    "host": "Bunmis-MacBook-Air-2.local",
+    "machine_id": "7d69fd1cc7ac",
+    "python": "3.10.20",
+    "python_executable": "/Users/bunmiakinremi/Documents/GitHub/DLI-26-Research-Quadrupled-Locomotion/.venv/bin/python3",
+    "webots": "R2027a",
+    "webots_home": "/Applications/Webots.app",
+    "headless": null,
+    "packages": {
+      "numpy": "2.2.6",
+      "torch": "2.14.1",
+      "stable-baselines3": "2.7.1",
+      "gymnasium": "1.2.3",
+      "pandas": "2.3.3",
+      "matplotlib": "3.10.9"
+    },
+    "git": {
+      "commit": "2d3d25171cfb42628e97ccb41f2b5034342a9c7e",
+      "dirty": true
+    },
+    "pid": 59567,
+    "peak_rss_mb": 248.7
+  },
+  "started_utc": "2026-12-18T19:15:15+00:00",
+  "collection": {
+    "executed_diff_threshold": 1e-06,
+    "share_steps_executed_differs": 0.624,
+    "pushed_steps": 204,
+    "share_pushed_steps_executed_differs": 0.6470588235294118,
+    "max_executed_diff": 0.25,
+    "mean_executed_diff": 0.1367599469602108,
+    "samples": 10000,
+    "episodes": 13,
+    "mean_action_clip_ratio": 0.027457494288682938,
+    "max_action_clip_ratio": 0.06890833377838135,
+    "share_steps_clipped": 0.624,
+    "push_target": "robot",
+    "push_events": 102,
+    "push_steps_applied": 204,
+    "selected_stride_direction": 1.0,
+    "selected_lift_on_positive_stride": true,
+    "sanity_forward_distance_m": 0.1308087710217529,
+    "expert": "joint_sine",
+    "expert_episodes": 14,
+    "expert_outcomes": {
+      "success": 7,
+      "truncation": 7
+    },
+    "expert_mean_speed_m_s": 0.9542123006468286,
+    "wall_s": 15.2,
+    "dataset": "runs/bc_trial/joint_sine_w0_s3/trajectory_data.npz",
+    "dataset_sha256": "61bf28e948ec7eda"
+  },
+  "training": {
+    "dataset": "/Users/bunmiakinremi/Documents/GitHub/DLI-26-Research-Quadrupled-Locomotion/runs/bc_trial/joint_sine_w0_s3/trajectory_data.npz",
+    "samples": 10000,
+    "n_epochs": 50,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "final_loss": 4.2945415677476214e-05,
+    "final_heldout_loss": 4.852170968661085e-05,
+    "train_samples": 8690,
+    "heldout_samples": 1310,
+    "heldout_fraction": 0.2,
+    "heldout_episodes": [
+      11,
+      13,
+      14
+    ],
+    "seed": 3991090537,
+    "bc_seed": 3,
+    "dataset_sha256": "61bf28e948ec7eda",
+    "collection_wall_s": 15.2,
+    "bc_config_hash": "9a2e3001cd77f4b6",
+    "elapsed_s": 5.6,
+    "saved_utc": "2026-12-18T19:15:37+00:00"
+  },
+  "checkpoint": "runs/bc_trial/joint_sine_w0_s3/go1_bc_policy.zip",
+  "collect_train_done_utc": "2026-12-18T19:15:37+00:00",
+  "rollout": {
+    "env": "training env (configs/base.json), clean, deterministic",
+    "env_overrides": {},
+    "episodes": [
+      {
+        "episode_seed": 2803056492,
+        "steps": 951,
+        "terminated": true,
+        "termination_reason": "success",
+        "forward_distance_m": 4.909817155610936,
+        "mean_action_clip_ratio": 0.05562973691524642
+      },
+      {
+        "episode_seed": 4258488898,
+        "steps": 1001,
+        "terminated": false,
+        "termination_reason": "truncation",
+        "forward_distance_m": 2.2336980894666976,
+        "mean_action_clip_ratio": 0.055652438859879236
+      },
+      {
+        "episode_seed": 393459706,
+        "steps": 371,
+        "terminated": true,
+        "termination_reason": "success",
+        "forward_distance_m": 4.754504314349867,
+        "mean_action_clip_ratio": 0.05592193218200783
+      },
+      {
+        "episode_seed": 151017013,
+        "steps": 364,
+        "terminated": true,
+        "termination_reason": "success",
+        "forward_distance_m": 4.740585711814291,
+        "mean_action_clip_ratio": 0.05596706684637856
+      },
+      {
+        "episode_seed": 1336406808,
+        "steps": 325,
+        "terminated": true,
+        "termination_reason": "success",
+        "forward_distance_m": 5.071978075078113,
+        "mean_action_clip_ratio": 0.05587725969461294
+      }
+    ],
+    "mean_steps": 602.4,
+    "mean_forward_distance_m": 4.342116669263981,
+    "share_terminated": 0.8,
+    "done_utc": "2026-12-18T19:15:50+00:00"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "_note": "WP5 BC recipe: expert trot, data collection and BC training. One dataset and one checkpoint per base seed in runs/bc/bc_s<seed>/, shared by every BC-initialised condition with that seed. Values from controllers/go1_collect_trajectory and go1_train_bc (register sections 7-9); WP5 changes: held-out split, exactly n_steps recorded, Unitree-style foot trot (OI-30), episode starts recorded (per_reset_warmup_steps 0), seeds from named streams. The network architecture comes from configs/base.json ppo.policy_kwargs.",
+  "collection_env": {
+    "_note": "GO1_* env vars set for collection only (BD-07..BD-09). Collection runs clean (no degradation).",
+    "RESIDUAL_MAX_RAD": 0.45,
+    "MAX_EPISODE_STEPS": 1400,
+    "NO_PROGRESS_PATIENCE_STEPS": 1800
+  },
+  "trot": {
+    "frequency": 2.2,
+    "amplitude": 0.38,
+    "hip_swing_scale": 0.08,
+    "thigh_stride_scale": 1.25,
+    "thigh_stride_direction": -1.0,
+    "lift_on_positive_stride": false,
+    "thigh_extension_scale": 0.75,
+    "calf_lift_scale": 1.30,
+    "left_leg_gain": 1.00,
+    "right_leg_gain": 1.06
+  },
+  "collection": {
+    "n_steps": 10000,
+    "recording_warmup_steps": 420,
+    "per_reset_warmup_steps": 0,
+    "skip_initial_episodes": 2,
+    "push_start_after_steps": 600,
+    "sanity_forward_check_steps": 180,
+    "sanity_min_forward_m": 0.03,
+    "enable_random_pushes": true,
+    "push_interval_seconds": 3.0,
+    "push_duration_steps": 2,
+    "push_force_min_n": 6.0,
+    "push_force_max_n": 12.0,
+    "push_forward_bias": 1.0,
+    "push_lateral_ratio": 0.0,
+    "push_target": "robot",
+    "executed_diff_threshold": 1e-6,
+    "heading_correction": {
+      "_note": "Heading hold for the unitree_foot expert: turn = clip(-kp*yaw_error - kd*yaw_rate, +-max_turn); left legs stride (1-turn)xL, right (1+turn)xL. Yaw error is relative to the episode's start yaw; uses the clean observation (yaw, gyro_z).",
+      "enabled": true,
+      "kp": 1.0,
+      "kd": 0.0,
+      "max_turn": 0.5
+    },
+    "disturbance": {
+      "_note": "Noise on the executed command only (label = expert's clean action): turn noise on the differential-stride command (unitree_foot) and per-joint action noise, both Ornstein-Uhlenbeck with time constant tau_s, reset each episode. Draws from a generator seeded from the bc_data stream.",
+      "enabled": true,
+      "turn_noise_std": 0.2,
+      "action_noise_std": 0.05,
+      "tau_s": 0.5
+    },
+    "expert": "unitree_foot",
+    "unitree_foot": {
+      "_note": "Used when expert is unitree_foot. Unitree unitree_guide trot: period 0.45 s, stance ratio 0.5, diagonal bias, gait height 0.08 m (src/main.cpp, src/FSM/State_Trotting.cpp). Step length = 0.8 m/s x 0.225 s stance. Bias in leg order FL, FR, RL, RR.",
+      "period_s": 0.45,
+      "stance_ratio": 0.5,
+      "phase_bias": [0.0, 0.5, 0.5, 0.0],
+      "swing_height_m": 0.08,
+      "step_length_m": 0.18
+    }
+  },
+  "training": {
+    "n_epochs": 50,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "heldout_fraction": 0.2
+  },
+  "rollout": {
+    "_note": "BC-only rollout in the training env (configs/base.json env), clean, deterministic, first N evaluation episode seeds. The full frozen suite runs in WP6.",
+    "episodes": 5
+  },
+  "output_dir": "runs/bc/bc_s{seed}"
+}

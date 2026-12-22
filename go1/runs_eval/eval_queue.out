@@ -1,0 +1,18 @@
+2026-12-20T17:36:06Z eval queue start suite=eval_suite.json actions=deterministic n=2 episodes=20 max_webots=99
+2026-12-20T17:36:26Z start no_T_bc_s2_20261219 (7 more waiting, 0 still training)
+2026-12-20T17:36:46Z start no_T_bc_s3_20261219 (6 more waiting, 0 still training)
+2026-12-20T18:03:48Z done no_T_bc_s2_20261219 rc=0 OK
+2026-12-20T18:04:08Z start no_L_bc_s2_20261219 (5 more waiting, 0 still training)
+2026-12-20T18:07:08Z done no_T_bc_s3_20261219 rc=0 OK
+2026-12-20T18:07:28Z start no_L_bc_s3_20261219 (4 more waiting, 0 still training)
+2026-12-20T18:24:29Z done no_L_bc_s2_20261219 rc=0 OK
+2026-12-20T18:24:49Z start no_N_bc_s2_20261219 (3 more waiting, 0 still training)
+2026-12-20T18:30:50Z done no_L_bc_s3_20261219 rc=0 OK
+2026-12-20T18:31:10Z start no_N_bc_s3_20261219 (2 more waiting, 0 still training)
+2026-12-20T18:45:11Z done no_N_bc_s2_20261219 rc=0 OK
+2026-12-20T18:45:31Z start no_B_bc_s2_20261219 (1 more waiting, 0 still training)
+2026-12-20T18:51:31Z done no_N_bc_s3_20261219 rc=0 OK
+2026-12-20T18:51:51Z start no_B_bc_s3_20261219 (0 more waiting, 0 still training)
+2026-12-20T19:04:52Z done no_B_bc_s2_20261219 rc=0 OK
+2026-12-20T19:08:52Z done no_B_bc_s3_20261219 rc=0 OK
+2026-12-20T19:08:52Z eval queue end; failed: none

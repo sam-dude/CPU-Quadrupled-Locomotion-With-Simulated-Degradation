@@ -1,0 +1,359 @@
+{
+  "run_id": "B_bc_s3_20261219",
+  "status": "completed",
+  "created_utc": "2026-12-20T18:19:08+00:00",
+  "config_hash": "3bc7255991f4a70e",
+  "target_steps": 2500000,
+  "steps": 2500000,
+  "segments": [
+    {
+      "index": 0,
+      "status": "interrupted",
+      "start_utc": "2026-12-20T18:19:09+00:00",
+      "start_steps": 0,
+      "resumed_from": null,
+      "host": "DESKTOP-CNN8EQJ",
+      "machine_id": "2e3becb66f37",
+      "pid": 764,
+      "end_utc": null,
+      "reason": "no clean exit (killed or crashed); detected at the next start"
+    },
+    {
+      "index": 1,
+      "status": "completed",
+      "start_utc": "2026-12-20T20:44:29+00:00",
+      "start_steps": 1884160,
+      "resumed_from": "step_001884160",
+      "host": "DESKTOP-CNN8EQJ",
+      "machine_id": "2e3becb66f37",
+      "pid": 873,
+      "end_utc": "2026-12-20T21:03:34+00:00",
+      "end_steps": 2500000,
+      "steps_trained": 615840,
+      "wall_s": 1215.4,
+      "steps_per_s": 506.69,
+      "peak_rss_mb": 1126.3,
+      "reason": ""
+    }
+  ],
+  "seed_streams": {
+    "base_seed": 3,
+    "streams": {
+      "network_init": 867971497,
+      "ppo_sampling": 3061939904,
+      "env_randomisation": 4104747696,
+      "bc_data": 2336195341,
+      "bc_training": 3991090537,
+      "evaluation": 1954956903
+    }
+  },
+  "policy_hash_fresh": "b3ababe8807fe4dd",
+  "bc_stage": {
+    "checkpoint": "/home/ubuntu/go1_work/go1/runs/bc/bc_s3/go1_bc_policy.zip",
+    "checkpoint_sha256": "19275d865f0e04d1",
+    "bc_training_wall_s": 5.3,
+    "bc_meta": {
+      "dataset": "/Users/bunmiakinremi/Documents/GitHub/DLI-26-Research-Quadrupled-Locomotion/runs/bc/bc_s3/trajectory_data.npz",
+      "samples": 10000,
+      "n_epochs": 50,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "final_loss": 0.00016182793263363205,
+      "final_heldout_loss": 0.00016286125173792243,
+      "train_samples": 6869,
+      "heldout_samples": 3131,
+      "heldout_fraction": 0.2,
+      "heldout_episodes": [
+        2,
+        8,
+        14
+      ],
+      "seed": 3991090537,
+      "loss_history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.009302323118188523,
+          "heldout_loss": 0.001996999839320779
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.0018592723084751655,
+          "heldout_loss": 0.0015833282377570868
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.0015413307431757588,
+          "heldout_loss": 0.0013620390091091394
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.0012951864746692419,
+          "heldout_loss": 0.0011906789150089025
+        },
+        {
+          "epoch": 5,
+          "train_loss": 0.0011130109670813436,
+          "heldout_loss": 0.001007981481961906
+        },
+        {
+          "epoch": 6,
+          "train_loss": 0.0009057065760350304,
+          "heldout_loss": 0.0008174741524271667
+        },
+        {
+          "epoch": 7,
+          "train_loss": 0.0007218653802367582,
+          "heldout_loss": 0.0006437455886043608
+        },
+        {
+          "epoch": 8,
+          "train_loss": 0.0005711659706085575,
+          "heldout_loss": 0.0004931046860292554
+        },
+        {
+          "epoch": 9,
+          "train_loss": 0.0005003440803395481,
+          "heldout_loss": 0.00042561854934319854
+        },
+        {
+          "epoch": 10,
+          "train_loss": 0.00044680145920547484,
+          "heldout_loss": 0.00036728224949911237
+        },
+        {
+          "epoch": 11,
+          "train_loss": 0.00041779203901468363,
+          "heldout_loss": 0.0003685052797663957
+        },
+        {
+          "epoch": 12,
+          "train_loss": 0.0003792384460986661,
+          "heldout_loss": 0.00033008615719154477
+        },
+        {
+          "epoch": 13,
+          "train_loss": 0.0003582333811209537,
+          "heldout_loss": 0.0003046132915187627
+        },
+        {
+          "epoch": 14,
+          "train_loss": 0.0003298385908473628,
+          "heldout_loss": 0.00030919292476028204
+        },
+        {
+          "epoch": 15,
+          "train_loss": 0.00031918688061220263,
+          "heldout_loss": 0.0003254914772696793
+        },
+        {
+          "epoch": 16,
+          "train_loss": 0.00032674053646688763,
+          "heldout_loss": 0.0002608872891869396
+        },
+        {
+          "epoch": 17,
+          "train_loss": 0.0002886387478442716,
+          "heldout_loss": 0.00026925295242108405
+        },
+        {
+          "epoch": 18,
+          "train_loss": 0.00027368131917750426,
+          "heldout_loss": 0.0002824816619977355
+        },
+        {
+          "epoch": 19,
+          "train_loss": 0.00025982568910910267,
+          "heldout_loss": 0.00023625968606211245
+        },
+        {
+          "epoch": 20,
+          "train_loss": 0.00026027026480598443,
+          "heldout_loss": 0.00023527489975094795
+        },
+        {
+          "epoch": 21,
+          "train_loss": 0.00025260971368105083,
+          "heldout_loss": 0.00023935029457788914
+        },
+        {
+          "epoch": 22,
+          "train_loss": 0.00024862892907414653,
+          "heldout_loss": 0.00022294482914730906
+        },
+        {
+          "epoch": 23,
+          "train_loss": 0.0002458016056657976,
+          "heldout_loss": 0.00021602596098091453
+        },
+        {
+          "epoch": 24,
+          "train_loss": 0.00022735327554444126,
+          "heldout_loss": 0.00022500312479678541
+        },
+        {
+          "epoch": 25,
+          "train_loss": 0.00022520828470415263,
+          "heldout_loss": 0.00022330514912027866
+        },
+        {
+          "epoch": 26,
+          "train_loss": 0.00022808070476727421,
+          "heldout_loss": 0.00021371171169448644
+        },
+        {
+          "epoch": 27,
+          "train_loss": 0.00022286248558547986,
+          "heldout_loss": 0.00022285108570940793
+        },
+        {
+          "epoch": 28,
+          "train_loss": 0.0002335000107349414,
+          "heldout_loss": 0.00022165087284520268
+        },
+        {
+          "epoch": 29,
+          "train_loss": 0.00021175889513095307,
+          "heldout_loss": 0.00020591945212800056
+        },
+        {
+          "epoch": 30,
+          "train_loss": 0.0002156607336440141,
+          "heldout_loss": 0.00018854477093555033
+        },
+        {
+          "epoch": 31,
+          "train_loss": 0.00020281954911533157,
+          "heldout_loss": 0.0002001156099140644
+        },
+        {
+          "epoch": 32,
+          "train_loss": 0.00020302185415251492,
+          "heldout_loss": 0.00030993082327768207
+        },
+        {
+          "epoch": 33,
+          "train_loss": 0.00021412297152252263,
+          "heldout_loss": 0.0002571122895460576
+        },
+        {
+          "epoch": 34,
+          "train_loss": 0.00021505590242062075,
+          "heldout_loss": 0.00023055693600326777
+        },
+        {
+          "epoch": 35,
+          "train_loss": 0.00019623743517311395,
+          "heldout_loss": 0.00023311006953008473
+        },
+        {
+          "epoch": 36,
+          "train_loss": 0.00020038103590465012,
+          "heldout_loss": 0.0001741460000630468
+        },
+        {
+          "epoch": 37,
+          "train_loss": 0.00018772875126968656,
+          "heldout_loss": 0.00017147087783087045
+        },
+        {
+          "epoch": 38,
+          "train_loss": 0.00018659937281713442,
+          "heldout_loss": 0.0002241768379462883
+        },
+        {
+          "epoch": 39,
+          "train_loss": 0.00018398107581392483,
+          "heldout_loss": 0.00018624345830176026
+        },
+        {
+          "epoch": 40,
+          "train_loss": 0.00018187331550978815,
+          "heldout_loss": 0.00018025010649580508
+        },
+        {
+          "epoch": 41,
+          "train_loss": 0.00018066399698673868,
+          "heldout_loss": 0.00017906431457959116
+        },
+        {
+          "epoch": 42,
+          "train_loss": 0.00017990590573322993,
+          "heldout_loss": 0.00017038082296494395
+        },
+        {
+          "epoch": 43,
+          "train_loss": 0.00017933518089800296,
+          "heldout_loss": 0.00017696026770863682
+        },
+        {
+          "epoch": 44,
+          "train_loss": 0.00018137516404008406,
+          "heldout_loss": 0.00017722863412927836
+        },
+        {
+          "epoch": 45,
+          "train_loss": 0.00018987870444780802,
+          "heldout_loss": 0.00017013504111673683
+        },
+        {
+          "epoch": 46,
+          "train_loss": 0.00017758755543413658,
+          "heldout_loss": 0.00022072928550187498
+        },
+        {
+          "epoch": 47,
+          "train_loss": 0.00017974382090970821,
+          "heldout_loss": 0.00020161279826425016
+        },
+        {
+          "epoch": 48,
+          "train_loss": 0.0001743752216969841,
+          "heldout_loss": 0.0001752557000145316
+        },
+        {
+          "epoch": 49,
+          "train_loss": 0.0001711851075217257,
+          "heldout_loss": 0.00016016433073673397
+        },
+        {
+          "epoch": 50,
+          "train_loss": 0.00016182793263363205,
+          "heldout_loss": 0.00016286125173792243
+        }
+      ],
+      "bc_seed": 3,
+      "dataset_sha256": "d10503716af7b982",
+      "collection_wall_s": 15.6,
+      "bc_config_hash": "4156affa4f11c616",
+      "elapsed_s": 5.3,
+      "saved_utc": "2026-12-18T20:14:22+00:00"
+    },
+    "bc_meta_missing": false,
+    "load_wall_s": 0.006,
+    "policy_hash_after_init": "ff3665975fff1c5d",
+    "bc_policy_hash": "ff3665975fff1c5d"
+  },
+  "hardware": {
+    "host": "DESKTOP-CNN8EQJ",
+    "machine_id": "2e3becb66f37",
+    "headless": false,
+    "webots": "R2027a",
+    "python": "3.10.12",
+    "git": {
+      "commit": null,
+      "dirty": false
+    }
+  },
+  "kc_reached_end": {
+    "step": 46917,
+    "episode": 500,
+    "value": 1.0
+  },
+  "end_utc": "2026-12-20T21:03:34+00:00",
+  "final": {
+    "dir": "checkpoints/final",
+    "steps": 2500000,
+    "policy_hash": "51d9f28565de8a9b",
+    "last_update_step": 2498560
+  }
+}

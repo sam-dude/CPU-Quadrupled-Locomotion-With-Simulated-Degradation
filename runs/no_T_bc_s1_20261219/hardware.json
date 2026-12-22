@@ -1,0 +1,29 @@
+{
+  "recorded_utc": "2026-12-19T20:49:29+00:00",
+  "cpu": "Apple M1",
+  "logical_cores": 8,
+  "physical_cores": 8,
+  "ram_gb": 8.0,
+  "os": "macOS-27.0.1-arm64-arm-64bit",
+  "host": "Bunmis-MacBook-Air-2.local",
+  "machine_id": "7d69fd1cc7ac",
+  "python": "3.10.20",
+  "python_executable": "/Users/bunmiakinremi/Documents/GitHub/DLI-26-Research-Quadrupled-Locomotion/.venv/bin/python3",
+  "webots": "R2027a",
+  "webots_home": "/Applications/Webots.app",
+  "headless": null,
+  "packages": {
+    "numpy": "2.2.6",
+    "torch": "2.14.1",
+    "stable-baselines3": "2.7.1",
+    "gymnasium": "1.2.3",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.9"
+  },
+  "git": {
+    "commit": "2d3d25171cfb42628e97ccb41f2b5034342a9c7e",
+    "dirty": true
+  },
+  "pid": 96537,
+  "peak_rss_mb": 332.7
+}

@@ -1,0 +1,49 @@
+[2026-12-19T08:50:15Z] queue: 28 runs, 4 parallel, 2 retries
+[2026-12-19T08:50:15Z] start clean_bc_s1_20261219 (attempt 1, from 0 steps)
+[2026-12-19T08:50:15Z] start clean_scratch_s1_20261219 (attempt 1, from 0 steps)
+[2026-12-19T08:50:15Z] start combined_bc_s1_20261219 (attempt 1, from 0 steps)
+[2026-12-19T08:50:15Z] start combined_scratch_s1_20261219 (attempt 1, from 0 steps)
+[2026-12-19T09:28:03Z] FAIL clean_bc_s1_20261219: exit 1, status running at 47104 steps; relaunching
+[2026-12-19T09:28:03Z] start clean_bc_s2_20261219 (attempt 1, from 0 steps)
+[2026-12-19T09:48:15Z] FAIL clean_bc_s2_20261219: exit 1, status running at 49152 steps; relaunching
+[2026-12-19T09:48:15Z] start clean_scratch_s2_20261219 (attempt 1, from 0 steps)
+[2026-12-19T09:56:04Z] queue: 28 runs, 4 parallel, 20 retries
+[2026-12-19T09:56:04Z] adopt clean_scratch_s1_20261219: already running (51200 steps in record)
+[2026-12-19T09:56:04Z] adopt combined_bc_s1_20261219: already running (352256 steps in record)
+[2026-12-19T09:56:04Z] adopt combined_scratch_s1_20261219: already running (356352 steps in record)
+[2026-12-19T09:56:05Z] adopt clean_scratch_s2_20261219: already running (61440 steps in record)
+[2026-12-19T10:46:25Z] WARNING low disk space: 0.6 GB free
+[2026-12-19T11:47:06Z] queue: 16 runs, 4 parallel, 20 retries
+[2026-12-19T11:47:06Z] adopt clean_scratch_s2_20261219: already running (61440 steps in record)
+[2026-12-19T11:47:07Z] adopt clean_scratch_s1_20261219: already running (51200 steps in record)
+[2026-12-19T11:47:07Z] adopt combined_bc_s1_20261219: already running (352256 steps in record)
+[2026-12-19T11:47:07Z] adopt combined_scratch_s1_20261219: already running (356352 steps in record)
+[2026-12-19T14:06:40Z] done clean_scratch_s1_20261219: 2500000 steps, 139.6 min this launch
+[2026-12-19T14:06:40Z] start clean_bc_s2_20261219 (attempt 1, from 49152 steps)
+[2026-12-19T14:07:12Z] done combined_bc_s1_20261219: 2500000 steps, 140.1 min this launch
+[2026-12-19T14:07:12Z] start clean_bc_s1_20261219 (attempt 1, from 47104 steps)
+[2026-12-19T14:08:39Z] done combined_scratch_s1_20261219: 2500000 steps, 141.5 min this launch
+[2026-12-19T14:08:39Z] start hw_only_bc_s1_20261219 (attempt 1, from 0 steps)
+[2026-12-19T15:08:07Z] done clean_scratch_s2_20261219: 2500000 steps, 201.0 min this launch
+[2026-12-19T15:08:07Z] start fric_only_bc_s1_20261219 (attempt 1, from 0 steps)
+[2026-12-19T17:34:52Z] done clean_bc_s1_20261219: 2500000 steps, 207.7 min this launch
+[2026-12-19T17:34:52Z] start T_bc_s1_20261219 (attempt 1, from 0 steps)
+[2026-12-19T17:50:29Z] done clean_bc_s2_20261219: 2500000 steps, 223.8 min this launch
+[2026-12-19T17:50:29Z] start L_bc_s1_20261219 (attempt 1, from 0 steps)
+[2026-12-19T18:04:54Z] done hw_only_bc_s1_20261219: 2500000 steps, 236.3 min this launch
+[2026-12-19T18:04:54Z] start N_bc_s1_20261219 (attempt 1, from 0 steps)
+[2026-12-19T18:42:02Z] done fric_only_bc_s1_20261219: 2500000 steps, 213.9 min this launch
+[2026-12-19T18:42:02Z] start B_bc_s1_20261219 (attempt 1, from 0 steps)
+[2026-12-19T20:49:10Z] done T_bc_s1_20261219: 2500000 steps, 194.3 min this launch
+[2026-12-19T20:49:10Z] start no_T_bc_s1_20261219 (attempt 1, from 0 steps)
+[2026-12-19T21:03:47Z] done L_bc_s1_20261219: 2500000 steps, 193.3 min this launch
+[2026-12-19T21:03:47Z] start no_L_bc_s1_20261219 (attempt 1, from 0 steps)
+[2026-12-19T21:20:18Z] done N_bc_s1_20261219: 2500000 steps, 195.4 min this launch
+[2026-12-19T21:20:18Z] start no_N_bc_s1_20261219 (attempt 1, from 0 steps)
+[2026-12-19T21:54:40Z] done B_bc_s1_20261219: 2500000 steps, 192.6 min this launch
+[2026-12-19T21:54:40Z] start no_B_bc_s1_20261219 (attempt 1, from 0 steps)
+[2026-12-20T00:14:53Z] done no_T_bc_s1_20261219: 2500000 steps, 205.7 min this launch
+[2026-12-20T00:34:20Z] done no_L_bc_s1_20261219: 2500000 steps, 210.6 min this launch
+[2026-12-20T00:48:36Z] done no_N_bc_s1_20261219: 2500000 steps, 208.3 min this launch
+[2026-12-20T01:01:08Z] done no_B_bc_s1_20261219: 2500000 steps, 186.5 min this launch
+[2026-12-20T01:01:08Z] queue finished: 16 completed, 0 failed []

@@ -1,0 +1,23 @@
+{
+  "created_utc": "2026-12-20T21:35:54Z",
+  "bundle": "go1_colab_s3_20261220T175724Z.tar.gz",
+  "code_sha256_ok": true,
+  "webots": "Webots version: R2027a",
+  "cpus_visible": 24,
+  "parallel": 6,
+  "runs_ready": [
+    "T_bc_s3_20261219",
+    "L_bc_s3_20261219",
+    "fric_only_bc_s3_20261219",
+    "hw_only_bc_s3_20261219",
+    "N_bc_s3_20261219",
+    "B_bc_s3_20261219"
+  ],
+  "runs_missing": [],
+  "smoke_s": 7,
+  "eval_starts_utc": [
+    "2026-12-20T21:36:19Z"
+  ],
+  "finished_utc": "2026-12-20T21:46:16Z",
+  "policies_fully_tested": 6
+}

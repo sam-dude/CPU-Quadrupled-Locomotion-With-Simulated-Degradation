@@ -1,9 +1,10 @@
-#VRML_SIM R2025a utf8
+#VRML_SIM R2027a utf8
 
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
 
 WorldInfo {
+  basicTimeStep 32
   contactProperties [
     ContactProperties {
       material1 "go1_foot"
@@ -12,7 +13,9 @@ WorldInfo {
     ContactProperties {
       material1 "go1_foot"
       material2 "ng_obstacle"
-      coulombFriction 0.8
+      coulombFriction [
+        0.8
+      ]
       rollingFriction 0.02 0.02 0.02
     }
   ]
@@ -29,7 +32,8 @@ TexturedBackground {
 TexturedBackgroundLight {
 }
 Robot {
-  translation 0 0 -353.62153280000064
+  translation -0.00070984 4.35368e-05 0.34
+  rotation -0.1365651056584956 0.9904728361100011 -0.017706858690761294 0.0022493206241830793
   children [
     Shape {
       appearance PBRAppearance {
@@ -55,8 +59,6 @@ Robot {
       ]
     }
     Solid {
-      translation -0.00070984 4.35368e-05 353.867
-      rotation -0.1365651056584956 0.9904728361100011 -0.017706858690761294 0.0022493206241830793
       children [
         DEF trunk_visual CadShape {
           url [
@@ -1437,20 +1439,28 @@ Robot {
       }
       physics Physics {
         density -1
-        mass 5.204
+        mass 2.602
         centerOfMass [
           0.0223 0.002 -0.0005
         ]
         inertiaMatrix [
-          0.01681286 0.06300957 0.07165473
-          -0.0002296769 -0.0002945293 -4.18731e-05
+          0.00840643 0.031504785 0.035827365
+          -0.00011483845 -0.00014726465 -2.093655e-05
         ]
       }
     }
   ]
   name "go1"
   physics Physics {
-    mass 12
+    density -1
+    mass 2.602
+    centerOfMass [
+      0.0223 0.002 -0.0005
+    ]
+    inertiaMatrix [
+      0.00840643 0.031504785 0.035827365
+      -0.00011483845 -0.00014726465 -2.093655e-05
+    ]
   }
   controller "go1_eval_paper_metrics"
   supervisor TRUE
@@ -1523,15 +1533,13 @@ Solid {
   name "rectangle arena"
   model "rectangle arena"
 }
-# --- Pothole 1 (center x=1.0, y=0.5) ---
 Solid {
-  translation 1.0 0.775 0.015
+  translation 1 0.775 0.015
   children [
     Shape {
       appearance Appearance {
         material Material {
           diffuseColor 0.25 0.25 0.25
-          specularColor 0.0 0.0 0.0
         }
       }
       geometry Box {
@@ -1547,13 +1555,12 @@ Solid {
   locked TRUE
 }
 Solid {
-  translation 1.0 0.22499999999999998 0.015
+  translation 1 0.22499999999999998 0.015
   children [
     Shape {
       appearance Appearance {
         material Material {
           diffuseColor 0.25 0.25 0.25
-          specularColor 0.0 0.0 0.0
         }
       }
       geometry Box {
@@ -1575,7 +1582,6 @@ Solid {
       appearance Appearance {
         material Material {
           diffuseColor 0.25 0.25 0.25
-          specularColor 0.0 0.0 0.0
         }
       }
       geometry Box {
@@ -1597,7 +1603,6 @@ Solid {
       appearance Appearance {
         material Material {
           diffuseColor 0.25 0.25 0.25
-          specularColor 0.0 0.0 0.0
         }
       }
       geometry Box {
@@ -1612,7 +1617,6 @@ Solid {
   }
   locked TRUE
 }
-# --- Pothole 2 (center x=2.3, y=-0.6) ---
 Solid {
   translation 2.3 -0.32499999999999996 0.015
   children [
@@ -1620,7 +1624,6 @@ Solid {
       appearance Appearance {
         material Material {
           diffuseColor 0.25 0.25 0.25
-          specularColor 0.0 0.0 0.0
         }
       }
       geometry Box {
@@ -1642,7 +1645,6 @@ Solid {
       appearance Appearance {
         material Material {
           diffuseColor 0.25 0.25 0.25
-          specularColor 0.0 0.0 0.0
         }
       }
       geometry Box {
@@ -1664,7 +1666,6 @@ Solid {
       appearance Appearance {
         material Material {
           diffuseColor 0.25 0.25 0.25
-          specularColor 0.0 0.0 0.0
         }
       }
       geometry Box {
@@ -1686,7 +1687,6 @@ Solid {
       appearance Appearance {
         material Material {
           diffuseColor 0.25 0.25 0.25
-          specularColor 0.0 0.0 0.0
         }
       }
       geometry Box {
@@ -1701,7 +1701,6 @@ Solid {
   }
   locked TRUE
 }
-# --- Pothole 3 (center x=3.6, y=0.3) ---
 Solid {
   translation 3.6 0.575 0.015
   children [
@@ -1709,7 +1708,6 @@ Solid {
       appearance Appearance {
         material Material {
           diffuseColor 0.25 0.25 0.25
-          specularColor 0.0 0.0 0.0
         }
       }
       geometry Box {
@@ -1731,7 +1729,6 @@ Solid {
       appearance Appearance {
         material Material {
           diffuseColor 0.25 0.25 0.25
-          specularColor 0.0 0.0 0.0
         }
       }
       geometry Box {
@@ -1753,7 +1750,6 @@ Solid {
       appearance Appearance {
         material Material {
           diffuseColor 0.25 0.25 0.25
-          specularColor 0.0 0.0 0.0
         }
       }
       geometry Box {
@@ -1775,7 +1771,6 @@ Solid {
       appearance Appearance {
         material Material {
           diffuseColor 0.25 0.25 0.25
-          specularColor 0.0 0.0 0.0
         }
       }
       geometry Box {

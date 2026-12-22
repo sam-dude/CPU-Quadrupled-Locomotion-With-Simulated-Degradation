@@ -1,0 +1,126 @@
+2026-12-20T16:06:01Z eval queue start suite=eval_suite_terrain_hw.json actions=deterministic n=1 episodes=20 max_webots=4
+2026-12-20T16:42:59Z start clean_bc_s1_20261219 (27 more waiting, 4 still training)
+2026-12-20T16:47:59Z done clean_bc_s1_20261219 rc=0 OK
+2026-12-20T16:50:19Z start clean_scratch_s1_20261219 (26 more waiting, 4 still training)
+2026-12-20T17:03:21Z done clean_scratch_s1_20261219 rc=0 OK
+2026-12-20T17:03:41Z start clean_bc_s2_20261219 (25 more waiting, 4 still training)
+2026-12-20T17:26:06Z eval queue start suite=eval_suite_terrain_hw.json actions=deterministic n=1 episodes=20 max_webots=3
+2026-12-20T17:26:27Z start clean_scratch_s2_20261219 (32 more waiting, 4 still training)
+2026-12-20T18:09:39Z done clean_scratch_s2_20261219 rc=0 OK
+2026-12-20T20:14:10Z start clean_bc_s3_20261219 (23 more waiting, 4 still training)
+2026-12-20T20:20:10Z done clean_bc_s3_20261219 rc=0 OK
+2026-12-20T20:20:30Z start clean_scratch_s3_20261219 (22 more waiting, 4 still training)
+2026-12-20T20:26:31Z done clean_scratch_s3_20261219 rc=0 OK
+2026-12-20T20:26:51Z start combined_bc_s1_20261219 (21 more waiting, 4 still training)
+2026-12-20T20:30:51Z done combined_bc_s1_20261219 rc=0 OK
+2026-12-20T20:31:11Z start combined_scratch_s1_20261219 (20 more waiting, 4 still training)
+2026-12-20T20:33:11Z done combined_scratch_s1_20261219 rc=0 OK
+2026-12-20T20:33:31Z start combined_bc_s2_20261219 (19 more waiting, 4 still training)
+2026-12-20T20:35:31Z done combined_bc_s2_20261219 rc=0 OK
+2026-12-20T20:35:51Z start combined_scratch_s2_20261219 (18 more waiting, 4 still training)
+2026-12-20T20:38:52Z done combined_scratch_s2_20261219 rc=0 OK
+2026-12-20T20:39:12Z start combined_bc_s3_20261219 (17 more waiting, 4 still training)
+2026-12-20T20:41:12Z done combined_bc_s3_20261219 rc=0 OK
+2026-12-20T20:41:32Z start combined_scratch_s3_20261219 (16 more waiting, 4 still training)
+2026-12-20T20:42:32Z done combined_scratch_s3_20261219 rc=0 OK
+2026-12-20T20:42:52Z start hw_only_bc_s1_20261219 (15 more waiting, 4 still training)
+2026-12-20T20:44:52Z done hw_only_bc_s1_20261219 rc=0 OK
+2026-12-20T20:45:12Z start hw_only_bc_s2_20261219 (14 more waiting, 4 still training)
+2026-12-20T20:53:23Z done hw_only_bc_s2_20261219 rc=0 OK
+2026-12-20T20:55:03Z start fric_only_bc_s1_20261219 (13 more waiting, 4 still training)
+2026-12-20T20:58:17Z done fric_only_bc_s1_20261219 rc=0 OK
+2026-12-20T21:05:59Z start fric_only_bc_s2_20261219 (12 more waiting, 4 still training)
+2026-12-20T21:40:58Z restart after queue was killed ~21:14Z (fric_only_bc_s2 T2_debris_hw partial moved to aborted_20261220/)
+2026-12-20T21:40:58Z eval queue start suite=eval_suite_terrain_hw.json actions=deterministic n=4 episodes=20 max_webots=4
+2026-12-20T21:40:58Z eval queue start suite=eval_suite_terrain_hw.json actions=deterministic n=4 episodes=20 max_webots=4
+2026-12-20T21:41:18Z start fric_only_bc_s2_20261219 (12 more waiting, 4 still training)
+2026-12-20T21:41:18Z start fric_only_bc_s2_20261219 (12 more waiting, 4 still training)
+2026-12-20T21:41:38Z start T_bc_s1_20261219 (11 more waiting, 4 still training)
+2026-12-20T21:41:38Z start T_bc_s1_20261219 (11 more waiting, 4 still training)
+2026-12-20T21:41:58Z start T_bc_s2_20261219 (10 more waiting, 4 still training)
+2026-12-20T21:41:58Z start T_bc_s2_20261219 (10 more waiting, 4 still training)
+2026-12-20T21:42:18Z start L_bc_s1_20261219 (9 more waiting, 4 still training)
+2026-12-20T21:42:18Z start L_bc_s1_20261219 (9 more waiting, 4 still training)
+2026-12-20T21:43:18Z done fric_only_bc_s2_20261219 rc=0 OK
+2026-12-20T21:43:18Z done fric_only_bc_s2_20261219 rc=0 OK
+2026-12-20T21:43:18Z done T_bc_s1_20261219 rc=0 OK
+2026-12-20T21:43:18Z done T_bc_s1_20261219 rc=0 OK
+2026-12-20T21:43:38Z start L_bc_s2_20261219 (16 more waiting, 4 still training)
+2026-12-20T21:43:38Z start L_bc_s2_20261219 (16 more waiting, 4 still training)
+2026-12-20T21:43:58Z start N_bc_s1_20261219 (15 more waiting, 4 still training)
+2026-12-20T21:43:58Z start N_bc_s1_20261219 (15 more waiting, 4 still training)
+2026-12-20T21:44:58Z done T_bc_s2_20261219 rc=0 OK
+2026-12-20T21:44:58Z done T_bc_s2_20261219 rc=0 OK
+2026-12-20T21:44:58Z done L_bc_s1_20261219 rc=0 OK
+2026-12-20T21:44:58Z done L_bc_s1_20261219 rc=0 OK
+2026-12-20T21:45:18Z start N_bc_s2_20261219 (14 more waiting, 4 still training)
+2026-12-20T21:45:18Z start N_bc_s2_20261219 (14 more waiting, 4 still training)
+2026-12-20T21:45:38Z start B_bc_s1_20261219 (13 more waiting, 4 still training)
+2026-12-20T21:45:38Z start B_bc_s1_20261219 (13 more waiting, 4 still training)
+2026-12-20T21:46:38Z done L_bc_s2_20261219 rc=0 OK
+2026-12-20T21:46:38Z done L_bc_s2_20261219 rc=0 OK
+2026-12-20T21:46:38Z done N_bc_s1_20261219 rc=0 OK
+2026-12-20T21:46:38Z done N_bc_s1_20261219 rc=0 OK
+2026-12-20T21:46:58Z start B_bc_s2_20261219 (12 more waiting, 4 still training)
+2026-12-20T21:46:58Z start B_bc_s2_20261219 (12 more waiting, 4 still training)
+2026-12-20T21:47:18Z start no_T_bc_s1_20261219 (11 more waiting, 4 still training)
+2026-12-20T21:47:18Z start no_T_bc_s1_20261219 (11 more waiting, 4 still training)
+2026-12-20T21:48:18Z done N_bc_s2_20261219 rc=0 OK
+2026-12-20T21:48:18Z done N_bc_s2_20261219 rc=0 OK
+2026-12-20T21:48:18Z done B_bc_s1_20261219 rc=0 OK
+2026-12-20T21:48:18Z done B_bc_s1_20261219 rc=0 OK
+2026-12-20T21:48:39Z start no_T_bc_s2_20261219 (10 more waiting, 4 still training)
+2026-12-20T21:48:39Z start no_T_bc_s2_20261219 (10 more waiting, 4 still training)
+2026-12-20T21:48:59Z start no_T_bc_s3_20261219 (9 more waiting, 4 still training)
+2026-12-20T21:48:59Z start no_T_bc_s3_20261219 (9 more waiting, 4 still training)
+2026-12-20T21:49:59Z done B_bc_s2_20261219 rc=0 OK
+2026-12-20T21:49:59Z done B_bc_s2_20261219 rc=0 OK
+2026-12-20T21:49:59Z done no_T_bc_s1_20261219 rc=0 OK
+2026-12-20T21:49:59Z done no_T_bc_s1_20261219 rc=0 OK
+2026-12-20T21:50:19Z start no_L_bc_s1_20261219 (8 more waiting, 4 still training)
+2026-12-20T21:50:19Z start no_L_bc_s1_20261219 (8 more waiting, 4 still training)
+2026-12-20T21:50:39Z start no_L_bc_s2_20261219 (7 more waiting, 4 still training)
+2026-12-20T21:50:39Z start no_L_bc_s2_20261219 (7 more waiting, 4 still training)
+2026-12-20T21:51:39Z done no_T_bc_s2_20261219 rc=0 OK
+2026-12-20T21:51:39Z done no_T_bc_s2_20261219 rc=0 OK
+2026-12-20T21:51:39Z done no_T_bc_s3_20261219 rc=0 OK
+2026-12-20T21:51:39Z done no_T_bc_s3_20261219 rc=0 OK
+2026-12-20T21:51:59Z start no_L_bc_s3_20261219 (6 more waiting, 4 still training)
+2026-12-20T21:51:59Z start no_L_bc_s3_20261219 (6 more waiting, 4 still training)
+2026-12-20T21:52:19Z start no_N_bc_s1_20261219 (5 more waiting, 4 still training)
+2026-12-20T21:52:19Z start no_N_bc_s1_20261219 (5 more waiting, 4 still training)
+2026-12-20T21:53:19Z done no_L_bc_s1_20261219 rc=0 OK
+2026-12-20T21:53:19Z done no_L_bc_s1_20261219 rc=0 OK
+2026-12-20T21:53:19Z done no_L_bc_s2_20261219 rc=0 OK
+2026-12-20T21:53:19Z done no_L_bc_s2_20261219 rc=0 OK
+2026-12-20T21:53:39Z start no_N_bc_s2_20261219 (4 more waiting, 4 still training)
+2026-12-20T21:53:39Z start no_N_bc_s2_20261219 (4 more waiting, 4 still training)
+2026-12-20T21:53:59Z start no_N_bc_s3_20261219 (3 more waiting, 4 still training)
+2026-12-20T21:53:59Z start no_N_bc_s3_20261219 (3 more waiting, 4 still training)
+2026-12-20T21:54:59Z done no_L_bc_s3_20261219 rc=0 OK
+2026-12-20T21:54:59Z done no_L_bc_s3_20261219 rc=0 OK
+2026-12-20T21:54:59Z done no_N_bc_s1_20261219 rc=0 OK
+2026-12-20T21:54:59Z done no_N_bc_s1_20261219 rc=0 OK
+2026-12-20T21:55:19Z start no_B_bc_s1_20261219 (2 more waiting, 4 still training)
+2026-12-20T21:55:19Z start no_B_bc_s1_20261219 (2 more waiting, 4 still training)
+2026-12-20T21:55:39Z start no_B_bc_s2_20261219 (1 more waiting, 4 still training)
+2026-12-20T21:55:39Z start no_B_bc_s2_20261219 (1 more waiting, 4 still training)
+2026-12-20T21:56:39Z done no_N_bc_s2_20261219 rc=0 OK
+2026-12-20T21:56:39Z done no_N_bc_s2_20261219 rc=0 OK
+2026-12-20T21:56:39Z done no_N_bc_s3_20261219 rc=0 OK
+2026-12-20T21:56:39Z done no_N_bc_s3_20261219 rc=0 OK
+2026-12-20T21:56:59Z start no_B_bc_s3_20261219 (0 more waiting, 4 still training)
+2026-12-20T21:56:59Z start no_B_bc_s3_20261219 (0 more waiting, 4 still training)
+2026-12-20T21:57:59Z done no_B_bc_s1_20261219 rc=0 OK
+2026-12-20T21:57:59Z done no_B_bc_s1_20261219 rc=0 OK
+2026-12-20T21:57:59Z done no_B_bc_s2_20261219 rc=0 OK
+2026-12-20T21:57:59Z done no_B_bc_s2_20261219 rc=0 OK
+2026-12-20T21:58:59Z done no_B_bc_s3_20261219 rc=0 OK
+2026-12-20T21:58:59Z done no_B_bc_s3_20261219 rc=0 OK
+2026-12-20T21:58:59Z eval queue end; failed: none
+2026-12-20T21:58:59Z eval queue end; failed: none
+2026-12-20T21:59:08Z second pass: tier-4 seeds 2-3 merged from Colab
+2026-12-20T21:59:08Z eval queue start suite=eval_suite_terrain_hw.json actions=deterministic n=4 episodes=20 max_webots=4
+2026-12-20T21:59:08Z eval queue start suite=eval_suite_terrain_hw.json actions=deterministic n=4 episodes=20 max_webots=4
+2026-12-20T21:59:08Z eval queue end; failed: none
+2026-12-20T21:59:08Z eval queue end; failed: none

@@ -1,0 +1,13 @@
+[2026-12-20T07:28:45Z] queue: 10 runs, 4 parallel, 20 retries
+[2026-12-20T07:28:45Z] start clean_bc_s3_20261219 (attempt 1, from 0 steps)
+[2026-12-20T07:28:45Z] start clean_scratch_s3_20261219 (attempt 1, from 0 steps)
+[2026-12-20T07:28:45Z] start combined_bc_s3_20261219 (attempt 1, from 0 steps)
+[2026-12-20T07:28:45Z] start combined_scratch_s3_20261219 (attempt 1, from 0 steps)
+[2026-12-20T10:40:08Z] done clean_bc_s3_20261219: 2500000 steps, 191.4 min this launch
+[2026-12-20T10:40:08Z] done clean_scratch_s3_20261219: 2500000 steps, 191.4 min this launch
+[2026-12-20T10:40:08Z] done combined_bc_s3_20261219: 2500000 steps, 191.4 min this launch
+[2026-12-20T10:40:08Z] start hw_only_bc_s3_20261219 (attempt 1, from 0 steps)
+[2026-12-20T10:40:08Z] start fric_only_bc_s3_20261219 (attempt 1, from 0 steps)
+[2026-12-20T10:40:08Z] start T_bc_s3_20261219 (attempt 1, from 0 steps)
+[2026-12-20T10:40:18Z] done combined_scratch_s3_20261219: 2500000 steps, 191.5 min this launch
+[2026-12-20T10:40:18Z] start L_bc_s3_20261219 (attempt 1, from 0 steps)
