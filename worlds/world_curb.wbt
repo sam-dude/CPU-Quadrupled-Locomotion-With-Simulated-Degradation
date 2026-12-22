@@ -1,9 +1,10 @@
-#VRML_SIM R2025a utf8
+#VRML_SIM R2027a utf8
 
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
 
 WorldInfo {
+  basicTimeStep 32
   contactProperties [
     ContactProperties {
       material1 "go1_foot"
@@ -12,7 +13,9 @@ WorldInfo {
     ContactProperties {
       material1 "go1_foot"
       material2 "ng_obstacle"
-      coulombFriction 0.9
+      coulombFriction [
+        0.9
+      ]
       rollingFriction 0.01 0.01 0.01
     }
   ]
@@ -29,7 +32,8 @@ TexturedBackground {
 TexturedBackgroundLight {
 }
 Robot {
-  translation 0 0 -353.62153280000064
+  translation -0.00070984 4.35368e-05 0.34
+  rotation -0.1365651056584956 0.9904728361100011 -0.017706858690761294 0.0022493206241830793
   children [
     Shape {
       appearance PBRAppearance {
@@ -55,8 +59,6 @@ Robot {
       ]
     }
     Solid {
-      translation -0.00070984 4.35368e-05 353.867
-      rotation -0.1365651056584956 0.9904728361100011 -0.017706858690761294 0.0022493206241830793
       children [
         DEF trunk_visual CadShape {
           url [
@@ -1437,20 +1439,28 @@ Robot {
       }
       physics Physics {
         density -1
-        mass 5.204
+        mass 2.602
         centerOfMass [
           0.0223 0.002 -0.0005
         ]
         inertiaMatrix [
-          0.01681286 0.06300957 0.07165473
-          -0.0002296769 -0.0002945293 -4.18731e-05
+          0.00840643 0.031504785 0.035827365
+          -0.00011483845 -0.00014726465 -2.093655e-05
         ]
       }
     }
   ]
   name "go1"
   physics Physics {
-    mass 12
+    density -1
+    mass 2.602
+    centerOfMass [
+      0.0223 0.002 -0.0005
+    ]
+    inertiaMatrix [
+      0.00840643 0.031504785 0.035827365
+      -0.00011483845 -0.00014726465 -2.093655e-05
+    ]
   }
   controller "go1_eval_paper_metrics"
   supervisor TRUE
@@ -1523,7 +1533,6 @@ Solid {
   name "rectangle arena"
   model "rectangle arena"
 }
-# --- Curb step (15 cm, full arena width) ---
 Solid {
   translation 2.5 0 0.075
   children [
@@ -1531,18 +1540,17 @@ Solid {
       appearance Appearance {
         material Material {
           diffuseColor 0.7 0.7 0.7
-          specularColor 0.0 0.0 0.0
         }
       }
       geometry Box {
-        size 0.1 5.0 0.15
+        size 0.1 5 0.15
       }
     }
   ]
   name "curb_step"
   contactMaterial "ng_obstacle"
   boundingObject Box {
-    size 0.1 5.0 0.15
+    size 0.1 5 0.15
   }
   locked TRUE
 }

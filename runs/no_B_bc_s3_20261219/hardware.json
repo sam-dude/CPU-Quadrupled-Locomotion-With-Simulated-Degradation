@@ -1,0 +1,29 @@
+{
+  "recorded_utc": "2026-12-19T16:59:59+00:00",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700F",
+  "logical_cores": 24,
+  "physical_cores": 12,
+  "ram_gb": 23.5,
+  "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "host": "DESKTOP-CNN8EQJ",
+  "machine_id": "2e3becb66f37",
+  "python": "3.10.12",
+  "python_executable": "/home/ubuntu/go1_work/go1/.venv/bin/python3",
+  "webots": "R2027a",
+  "webots_home": "/usr/local/webots",
+  "headless": false,
+  "packages": {
+    "numpy": "2.2.6",
+    "torch": "2.14.1+cpu",
+    "stable-baselines3": "2.7.1",
+    "gymnasium": "1.2.3",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.9"
+  },
+  "git": {
+    "commit": null,
+    "dirty": false
+  },
+  "pid": 975,
+  "peak_rss_mb": 1126.2
+}

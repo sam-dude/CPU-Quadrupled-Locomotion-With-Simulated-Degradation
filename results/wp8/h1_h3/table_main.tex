@@ -1,0 +1,29 @@
+\begin{table}[htbp]
+\centering
+\caption{Main comparison under clean hardware, degraded hardware only, and combined degradation (degraded hardware with friction 0.4). Values are the mean \(\pm\) SD across 3 training seeds, each the mean of 20 episodes of 10~s. Falls are the percentage of episodes that end in a fall. Tracking error is measured only until a fall, so it flatters policies that fall early. All results are from simulation.}
+\label{tab:main}
+\footnotesize
+\begin{tabular}{llccc}
+\toprule
+Test condition & Policy & Distance (m) & Tracking error (m/s) & Falls (\%) \\
+\midrule
+Clean & BC only & 4.55 \(\pm\) 0.10 & 0.345 \(\pm\) 0.010 & 0 \(\pm\) 0 \\
+ & Clean, BC (\(\pi_{C}\)) & 9.08 \(\pm\) 0.20 & 0.224 \(\pm\) 0.024 & 10 \(\pm\) 10 \\
+ & Clean, scratch & 8.20 \(\pm\) 0.80 & 0.224 \(\pm\) 0.023 & 20 \(\pm\) 5 \\
+ & Degraded, BC (\(\pi_{D}\)) & 2.77 \(\pm\) 0.92 & 0.302 \(\pm\) 0.029 & 97 \(\pm\) 6 \\
+ & Degraded, scratch & 1.42 \(\pm\) 0.58 & 0.345 \(\pm\) 0.029 & 100 \(\pm\) 0 \\
+\addlinespace
+Hardware only & BC only & 0.00 \(\pm\) 0.38 & 0.800 \(\pm\) 0.038 & 0 \(\pm\) 0 \\
+ & Clean, BC (\(\pi_{C}\)) & 3.47 \(\pm\) 1.03 & 0.449 \(\pm\) 0.109 & 3 \(\pm\) 6 \\
+ & Clean, scratch & 2.61 \(\pm\) 1.34 & 0.533 \(\pm\) 0.126 & 5 \(\pm\) 5 \\
+ & Degraded, BC (\(\pi_{D}\)) & 7.80 \(\pm\) 0.67 & 0.130 \(\pm\) 0.007 & 12 \(\pm\) 16 \\
+ & Degraded, scratch & 5.14 \(\pm\) 2.17 & 0.195 \(\pm\) 0.070 & 48 \(\pm\) 43 \\
+\addlinespace
+Combined & BC only & 0.65 \(\pm\) 1.14 & 0.735 \(\pm\) 0.114 & 0 \(\pm\) 0 \\
+ & Clean, BC (\(\pi_{C}\)) & 3.93 \(\pm\) 0.91 & 0.407 \(\pm\) 0.090 & 0 \(\pm\) 0 \\
+ & Clean, scratch & 3.13 \(\pm\) 1.03 & 0.487 \(\pm\) 0.103 & 0 \(\pm\) 0 \\
+ & Degraded, BC (\(\pi_{D}\)) & 8.77 \(\pm\) 0.28 & 0.131 \(\pm\) 0.016 & 0 \(\pm\) 0 \\
+ & Degraded, scratch & 7.91 \(\pm\) 0.44 & 0.133 \(\pm\) 0.031 & 5 \(\pm\) 5 \\
+\bottomrule
+\end{tabular}
+\end{table}

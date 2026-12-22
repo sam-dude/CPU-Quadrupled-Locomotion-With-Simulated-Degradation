@@ -1,0 +1,5 @@
+{
+  "condition": "clean",
+  "tier": 1,
+  "degradation_factors": []
+}

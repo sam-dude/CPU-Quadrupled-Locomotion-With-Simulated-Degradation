@@ -1,0 +1,237 @@
+{
+  "seed": 1,
+  "bc_config": {
+    "collection_env": {
+      "RESIDUAL_MAX_RAD": 0.45,
+      "MAX_EPISODE_STEPS": 1400,
+      "NO_PROGRESS_PATIENCE_STEPS": 1800
+    },
+    "trot": {
+      "frequency": 2.2,
+      "amplitude": 0.38,
+      "hip_swing_scale": 0.08,
+      "thigh_stride_scale": 1.25,
+      "thigh_stride_direction": -1.0,
+      "lift_on_positive_stride": false,
+      "thigh_extension_scale": 0.75,
+      "calf_lift_scale": 1.3,
+      "left_leg_gain": 1.0,
+      "right_leg_gain": 1.06
+    },
+    "collection": {
+      "n_steps": 10000,
+      "recording_warmup_steps": 420,
+      "per_reset_warmup_steps": 0,
+      "skip_initial_episodes": 2,
+      "push_start_after_steps": 600,
+      "sanity_forward_check_steps": 180,
+      "sanity_min_forward_m": 0.03,
+      "enable_random_pushes": true,
+      "push_interval_seconds": 3.0,
+      "push_duration_steps": 2,
+      "push_force_min_n": 6.0,
+      "push_force_max_n": 12.0,
+      "push_forward_bias": 1.0,
+      "push_lateral_ratio": 0.0,
+      "push_target": "robot",
+      "executed_diff_threshold": 1e-06,
+      "heading_correction": {
+        "enabled": false,
+        "kp": 0,
+        "kd": 0.0,
+        "max_turn": 0.5
+      },
+      "expert": "unitree_foot",
+      "unitree_foot": {
+        "period_s": 0.45,
+        "stance_ratio": 0.5,
+        "phase_bias": [
+          0.0,
+          0.5,
+          0.5,
+          0.0
+        ],
+        "swing_height_m": 0.08,
+        "step_length_m": 0.18
+      }
+    },
+    "training": {
+      "n_epochs": 50,
+      "batch_size": 64,
+      "learning_rate": 0.001,
+      "heldout_fraction": 0.2
+    },
+    "rollout": {
+      "episodes": 5
+    },
+    "output_dir": "runs/bc_trial/hc_kp0_s{seed}"
+  },
+  "bc_config_hash": "cdc1146454c0121d",
+  "seed_streams": {
+    "base_seed": 1,
+    "streams": {
+      "network_init": 4113663952,
+      "ppo_sampling": 1447601877,
+      "env_randomisation": 932940445,
+      "bc_data": 2436281652,
+      "bc_training": 1429079700,
+      "evaluation": 1044246056
+    }
+  },
+  "git": {
+    "commit": "2d3d25171cfb42628e97ccb41f2b5034342a9c7e",
+    "dirty": true
+  },
+  "hardware": {
+    "recorded_utc": "2026-12-18T19:58:12+00:00",
+    "cpu": "Apple M1",
+    "logical_cores": 8,
+    "physical_cores": 8,
+    "ram_gb": 8.0,
+    "os": "macOS-27.0.1-arm64-arm-64bit",
+    "host": "Bunmis-MacBook-Air-2.local",
+    "machine_id": "7d69fd1cc7ac",
+    "python": "3.10.20",
+    "python_executable": "/Users/bunmiakinremi/Documents/GitHub/DLI-26-Research-Quadrupled-Locomotion/.venv/bin/python3",
+    "webots": "R2027a",
+    "webots_home": "/Applications/Webots.app",
+    "headless": null,
+    "packages": {
+      "numpy": "2.2.6",
+      "torch": "2.14.1",
+      "stable-baselines3": "2.7.1",
+      "gymnasium": "1.2.3",
+      "pandas": "2.3.3",
+      "matplotlib": "3.10.9"
+    },
+    "git": {
+      "commit": "2d3d25171cfb42628e97ccb41f2b5034342a9c7e",
+      "dirty": true
+    },
+    "pid": 85117,
+    "peak_rss_mb": 235.1
+  },
+  "started_utc": "2026-12-18T19:58:12+00:00",
+  "collection": {
+    "executed_diff_threshold": 1e-06,
+    "share_steps_executed_differs": 0.1673,
+    "pushed_steps": 218,
+    "share_pushed_steps_executed_differs": 0.2018348623853211,
+    "max_executed_diff": 0.06910383701324463,
+    "mean_executed_diff": 0.007710193943977356,
+    "samples": 10000,
+    "episodes": 8,
+    "mean_action_clip_ratio": 0.001285032369196415,
+    "max_action_clip_ratio": 0.011517309583723545,
+    "share_steps_clipped": 0.1673,
+    "push_target": "robot",
+    "push_events": 109,
+    "push_steps_applied": 218,
+    "selected_stride_direction": -1.0,
+    "selected_lift_on_positive_stride": false,
+    "sanity_forward_distance_m": 3.109825161787859,
+    "expert": "unitree_foot",
+    "expert_episodes": 9,
+    "expert_outcomes": {
+      "truncation": 9
+    },
+    "expert_mean_speed_m_s": 0.4969574919500668,
+    "expert_episode_outcomes": [
+      {
+        "steps": 1401,
+        "forward_distance_m": 22.546717816751627,
+        "trunk_forward_m": 22.546717816751627,
+        "trunk_lateral_m": 8.616414696644675,
+        "reason": "truncation"
+      },
+      {
+        "steps": 1401,
+        "forward_distance_m": 22.897874615866087,
+        "trunk_forward_m": 22.897874615866087,
+        "trunk_lateral_m": 8.707066403609415,
+        "reason": "truncation"
+      },
+      {
+        "steps": 1401,
+        "forward_distance_m": 23.553013157635544,
+        "trunk_forward_m": 23.553013157635544,
+        "trunk_lateral_m": 7.641190148862401,
+        "reason": "truncation"
+      },
+      {
+        "steps": 1401,
+        "forward_distance_m": 21.19820722544088,
+        "trunk_forward_m": 21.19820722544088,
+        "trunk_lateral_m": 12.072406381763987,
+        "reason": "truncation"
+      },
+      {
+        "steps": 1401,
+        "forward_distance_m": 22.92575108727802,
+        "trunk_forward_m": 22.92575108727802,
+        "trunk_lateral_m": 8.19937733773592,
+        "reason": "truncation"
+      },
+      {
+        "steps": 1401,
+        "forward_distance_m": 19.623173177190978,
+        "trunk_forward_m": 19.623173177190978,
+        "trunk_lateral_m": 14.573313102156675,
+        "reason": "truncation"
+      },
+      {
+        "steps": 1401,
+        "forward_distance_m": 23.24579641341306,
+        "trunk_forward_m": 23.24579641341306,
+        "trunk_lateral_m": 7.509931164495305,
+        "reason": "truncation"
+      },
+      {
+        "steps": 1401,
+        "forward_distance_m": 23.181272423338434,
+        "trunk_forward_m": 23.181272423338434,
+        "trunk_lateral_m": 7.9224881645120435,
+        "reason": "truncation"
+      },
+      {
+        "steps": 1401,
+        "forward_distance_m": 21.344578595033905,
+        "trunk_forward_m": 21.344578595033905,
+        "trunk_lateral_m": 11.910073703562054,
+        "reason": "truncation"
+      }
+    ],
+    "heading_correction": {
+      "enabled": false
+    },
+    "mean_abs_yaw_error_rad": null,
+    "wall_s": 17.2,
+    "dataset": "runs/bc_trial/hc_kp0_s1/trajectory_data.npz",
+    "dataset_sha256": "ff82d725359b9bf6"
+  },
+  "training": {
+    "dataset": "/Users/bunmiakinremi/Documents/GitHub/DLI-26-Research-Quadrupled-Locomotion/runs/bc_trial/hc_kp0_s1/trajectory_data.npz",
+    "samples": 10000,
+    "n_epochs": 50,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "final_loss": 6.1107639822670034e-06,
+    "final_heldout_loss": 2.0643234165618196e-05,
+    "train_samples": 7198,
+    "heldout_samples": 2802,
+    "heldout_fraction": 0.2,
+    "heldout_episodes": [
+      7,
+      8
+    ],
+    "seed": 1429079700,
+    "bc_seed": 1,
+    "dataset_sha256": "ff82d725359b9bf6",
+    "collection_wall_s": 17.2,
+    "bc_config_hash": "cdc1146454c0121d",
+    "elapsed_s": 4.6,
+    "saved_utc": "2026-12-18T19:58:35+00:00"
+  },
+  "checkpoint": "runs/bc_trial/hc_kp0_s1/go1_bc_policy.zip",
+  "collect_train_done_utc": "2026-12-18T19:58:35+00:00"
+}

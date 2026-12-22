@@ -1,0 +1,26 @@
+Computer report (created 2026-12-19T14:53:44Z, finished 2026-12-19T16:51:37Z)
+Windows: {'Caption': 'Microsoft Windows 11 Pro', 'Version': '10.0.26300', 'BuildNumber': '26300'}
+Computer: {'Manufacturer': 'ASUS', 'Model': 'System Product Name', 'TotalPhysicalMemory': 34164060160}
+CPU: {'Name': '13th Gen Intel(R) Core(TM) i7-13700F', 'NumberOfCores': 16, 'NumberOfLogicalProcessors': 24, 'MaxClockSpeed': 2100}
+GPU: {'Name': 'NVIDIA GeForce RTX 3060'}
+WSL: Ubuntu 22.04.5 LTS, kernel 6.6.87.2-microsoft-standard-WSL2, 24 CPUs, 24.6 GB RAM visible
+Webots: Webots version: R2027a
+Parallel runs: 8
+Speed test (steps/s): {"1": {"ok": "1/1", "per_run": 821.3, "total": 821.3, "wall_s": 20.0}, "2": {"ok": "2/2", "per_run": 811.3, "total": 1622.6, "wall_s": 20.0}, "4": {"ok": "4/4", "per_run": 690.6, "total": 2762.2, "wall_s": 25.0}, "8": {"ok": "8/8", "per_run": 424.8, "total": 3398.1, "wall_s": 35.0}, "12": {"ok": "11/12", "per_run": 343.6, "total": 3780.0, "wall_s": 45.0}}
+Runs completed: 8/16
+  combined_bc_s2_20261219      completed  100.0%  419 steps/s
+  combined_scratch_s2_20261219 completed  100.0%  418 steps/s
+  hw_only_bc_s2_20261219       completed  100.0%  419 steps/s
+  fric_only_bc_s2_20261219     completed  100.0%  418 steps/s
+  T_bc_s2_20261219             completed  100.0%  420 steps/s
+  L_bc_s2_20261219             completed  100.0%  420 steps/s
+  N_bc_s2_20261219             completed  100.0%  420 steps/s
+  B_bc_s2_20261219             completed  100.0%  422 steps/s
+  no_T_bc_s2_20261219          running      1.6%  404 steps/s
+  no_L_bc_s2_20261219          interrupted   1.2%  408 steps/s
+  no_N_bc_s2_20261219          running      1.2%  407 steps/s
+  no_B_bc_s2_20261219          interrupted   1.2%  406 steps/s
+  no_T_bc_s3_20261219          running      0.8%  396 steps/s
+  no_L_bc_s3_20261219          interrupted   0.8%  405 steps/s
+  no_N_bc_s3_20261219          interrupted   0.8%  406 steps/s
+  no_B_bc_s3_20261219          running      0.8%  408 steps/s

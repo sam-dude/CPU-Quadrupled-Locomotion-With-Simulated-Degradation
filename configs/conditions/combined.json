@@ -1,0 +1,11 @@
+{
+  "condition": "combined",
+  "tier": 1,
+  "degradation_factors": [
+    "T",
+    "L",
+    "N",
+    "B",
+    "F"
+  ]
+}

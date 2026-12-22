@@ -1,0 +1,62 @@
+{
+  "run_id": "clean_scratch_s3_20261219",
+  "status": "completed",
+  "created_utc": "2026-12-20T07:28:58+00:00",
+  "config_hash": "c1aa809de2109276",
+  "target_steps": 2500000,
+  "steps": 2500000,
+  "segments": [
+    {
+      "index": 0,
+      "status": "completed",
+      "start_utc": "2026-12-20T07:29:01+00:00",
+      "start_steps": 0,
+      "resumed_from": null,
+      "host": "Bunmis-MacBook-Air-2.local",
+      "machine_id": "7d69fd1cc7ac",
+      "pid": 23346,
+      "end_utc": "2026-12-20T10:40:03+00:00",
+      "end_steps": 2500000,
+      "steps_trained": 2500000,
+      "wall_s": 11461.9,
+      "steps_per_s": 218.11,
+      "peak_rss_mb": 299.6,
+      "reason": ""
+    }
+  ],
+  "seed_streams": {
+    "base_seed": 3,
+    "streams": {
+      "network_init": 867971497,
+      "ppo_sampling": 3061939904,
+      "env_randomisation": 4104747696,
+      "bc_data": 2336195341,
+      "bc_training": 3991090537,
+      "evaluation": 1954956903
+    }
+  },
+  "policy_hash_fresh": "64be5d3f57b42a00",
+  "hardware": {
+    "host": "Bunmis-MacBook-Air-2.local",
+    "machine_id": "7d69fd1cc7ac",
+    "headless": null,
+    "webots": "R2027a",
+    "python": "3.10.20",
+    "git": {
+      "commit": "2d3d25171cfb42628e97ccb41f2b5034342a9c7e",
+      "dirty": true
+    }
+  },
+  "kc_reached_end": {
+    "step": 57038,
+    "episode": 500,
+    "value": 1.0
+  },
+  "end_utc": "2026-12-20T10:40:03+00:00",
+  "final": {
+    "dir": "checkpoints/final",
+    "steps": 2500000,
+    "policy_hash": "31d6b117197f3b4b",
+    "last_update_step": 2498560
+  }
+}

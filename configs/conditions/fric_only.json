@@ -1,0 +1,7 @@
+{
+  "condition": "fric_only",
+  "tier": 2,
+  "degradation_factors": [
+    "F"
+  ]
+}

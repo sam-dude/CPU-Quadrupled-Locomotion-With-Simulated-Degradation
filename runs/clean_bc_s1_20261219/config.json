@@ -1,0 +1,153 @@
+{
+  "run_id": "clean_bc_s1_20261219",
+  "config_hash": "3f213462aa9041a2",
+  "config": {
+    "run_id": "clean_bc_s1_20261219",
+    "condition": "clean",
+    "tier": 1,
+    "init": "bc",
+    "seed": 1,
+    "recipe_version": 1,
+    "env": {
+      "REWARD_MODE": "advanced",
+      "DIRECTION_COMMAND_MODE": true,
+      "CMD_VX": 0.8,
+      "CMD_VY": 0.0,
+      "CMD_WZ": 0.0,
+      "SPEED_TARGET_START": 0.8,
+      "SPEED_TARGET_END": 0.8,
+      "SPEED_CURRICULUM_EPISODES": 300,
+      "LATERAL_PENALTY_WEIGHT": 0.8,
+      "YAW_PENALTY_WEIGHT": 0.08,
+      "ENERGY_PENALTY_WEIGHT": 0.012,
+      "SLIP_PENALTY_WEIGHT": 0.25,
+      "SMOOTHNESS_PENALTY_WEIGHT": 0.03,
+      "MAX_EPISODE_STEPS": 1000,
+      "NO_PROGRESS_PATIENCE_STEPS": 1500,
+      "NO_PROGRESS_EPS_M": 0.08,
+      "NO_PROGRESS_PENALTY": 3.0,
+      "USE_TARGET_GUIDANCE": true,
+      "TARGET_DISTANCE_M": 5.0,
+      "TARGET_SUCCESS_RADIUS_M": 0.35,
+      "TARGET_SUCCESS_BONUS": 12.0,
+      "TARGET_DEF": "TRAINING_TARGET",
+      "CONTACT_SENSORS": true,
+      "CONTACT_SOURCE": "auto",
+      "CONTACT_STALE_STEPS": 120,
+      "CONTACT_THRESHOLD": 1e-05,
+      "CONTACT_AUTO_TOUCH_GRACE_STEPS": 40,
+      "ENABLE_CONTACT_POINTS_TRACKING": true,
+      "RESIDUAL_MAX_RAD": 0.3,
+      "HEADING_FLIP": false,
+      "DEBUG_DIAGNOSTICS": false,
+      "DEBUG_STEPS": 10,
+      "PENALTY_CURRICULUM_START": 0.25,
+      "PENALTY_CURRICULUM_END": 1.0,
+      "PENALTY_CURRICULUM_EPISODES": 500
+    },
+    "k_c": {
+      "start": 0.25,
+      "end": 1.0,
+      "episodes": 500,
+      "scaled_terms": [
+        "action_magnitude",
+        "action_smoothness",
+        "action_jerk",
+        "joint_velocity_delta",
+        "vertical_velocity",
+        "torque_effort",
+        "mechanical_power",
+        "foot_clearance",
+        "feet_gait",
+        "joint_mirror",
+        "feet_air_time_variance",
+        "foot_slip"
+      ]
+    },
+    "degradation": {
+      "condition": "clean",
+      "mode": "sample",
+      "enabled": {
+        "torque": false,
+        "latency": false,
+        "imu_noise": false,
+        "imu_bias": false,
+        "friction": false
+      },
+      "train_ranges": {
+        "torque": [
+          0.6,
+          0.8
+        ],
+        "latency": [
+          15.0,
+          40.0
+        ],
+        "imu_noise": [
+          0.05,
+          0.05
+        ],
+        "imu_bias": [
+          -0.05,
+          0.05
+        ],
+        "friction": [
+          0.2,
+          1.0
+        ]
+      },
+      "eval_values": {
+        "torque": 0.7,
+        "latency": 27.5,
+        "imu_noise": 0.05,
+        "imu_bias": 0.05,
+        "friction": 0.4
+      }
+    },
+    "degradation_codes": [],
+    "ppo": {
+      "learning_rate": 0.0003,
+      "n_steps": 2048,
+      "batch_size": 64,
+      "n_epochs": 10,
+      "gamma": 0.99,
+      "gae_lambda": 0.95,
+      "clip_range": 0.2,
+      "clip_range_vf": null,
+      "normalize_advantage": true,
+      "ent_coef": 0.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "use_sde": false,
+      "sde_sample_freq": -1,
+      "target_kl": null,
+      "policy_kwargs": {
+        "net_arch": {
+          "pi": [
+            64,
+            64
+          ],
+          "vf": [
+            64,
+            64
+          ]
+        },
+        "activation_fn": "tanh",
+        "ortho_init": true,
+        "log_std_init": 0.0,
+        "share_features_extractor": true
+      }
+    },
+    "training": {
+      "total_timesteps": 2500000,
+      "checkpoint_every": 20480,
+      "progress_log_every": 10000,
+      "device": "cpu"
+    },
+    "init_model": {
+      "source": "bc",
+      "checkpoint": "runs/bc/bc_s1/go1_bc_policy.zip",
+      "checkpoint_overridden": false
+    }
+  }
+}

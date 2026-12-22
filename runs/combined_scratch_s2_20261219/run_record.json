@@ -1,0 +1,62 @@
+{
+  "run_id": "combined_scratch_s2_20261219",
+  "status": "completed",
+  "created_utc": "2026-12-19T15:10:35+00:00",
+  "config_hash": "b197f6c5e7ae5725",
+  "target_steps": 2500000,
+  "steps": 2500000,
+  "segments": [
+    {
+      "index": 0,
+      "status": "completed",
+      "start_utc": "2026-12-19T15:10:35+00:00",
+      "start_steps": 0,
+      "resumed_from": null,
+      "host": "DESKTOP-CNN8EQJ",
+      "machine_id": "2e3becb66f37",
+      "pid": 906,
+      "end_utc": "2026-12-19T16:50:10+00:00",
+      "end_steps": 2500000,
+      "steps_trained": 2500000,
+      "wall_s": 5974.8,
+      "steps_per_s": 418.42,
+      "peak_rss_mb": 1127.0,
+      "reason": ""
+    }
+  ],
+  "seed_streams": {
+    "base_seed": 2,
+    "streams": {
+      "network_init": 3485919498,
+      "ppo_sampling": 3633812733,
+      "env_randomisation": 1474059861,
+      "bc_data": 1457292830,
+      "bc_training": 1490956077,
+      "evaluation": 553816596
+    }
+  },
+  "policy_hash_fresh": "c1d3b92bc59a086e",
+  "hardware": {
+    "host": "DESKTOP-CNN8EQJ",
+    "machine_id": "2e3becb66f37",
+    "headless": false,
+    "webots": "R2027a",
+    "python": "3.10.12",
+    "git": {
+      "commit": null,
+      "dirty": false
+    }
+  },
+  "kc_reached_end": {
+    "step": 344414,
+    "episode": 500,
+    "value": 1.0
+  },
+  "end_utc": "2026-12-19T16:50:10+00:00",
+  "final": {
+    "dir": "checkpoints/final",
+    "steps": 2500000,
+    "policy_hash": "7290abeb2fcf3f04",
+    "last_update_step": 2498560
+  }
+}

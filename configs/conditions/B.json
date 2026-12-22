@@ -1,0 +1,7 @@
+{
+  "condition": "B",
+  "tier": 3,
+  "degradation_factors": [
+    "B"
+  ]
+}

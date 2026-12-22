@@ -1,0 +1,111 @@
+{
+  "verdict": "PASS",
+  "all_values_applied": true,
+  "low_mu_slides_more_than_high_mu": true,
+  "slide_monotone_in_mu": true,
+  "timestep_ms": 32,
+  "nominal_mu": 0.8,
+  "push_force_n": 400.0,
+  "rows": [
+    {
+      "episode": "off (nominal)",
+      "mode": "sample",
+      "friction_factor_on": false,
+      "expected_mu": 0.8,
+      "world_mu_read_back": 0.8,
+      "applied_ok": true,
+      "trunk_slide_m": 18.366790751981917,
+      "mean_foot_slide_m": 18.362130166828436
+    },
+    {
+      "episode": "fixed mu=1.0",
+      "mode": "fixed",
+      "friction_factor_on": true,
+      "expected_mu": 1.0,
+      "world_mu_read_back": 1.0,
+      "applied_ok": true,
+      "trunk_slide_m": 11.027630076412336,
+      "mean_foot_slide_m": 11.029567070992151
+    },
+    {
+      "episode": "fixed mu=0.6",
+      "mode": "fixed",
+      "friction_factor_on": true,
+      "expected_mu": 0.6,
+      "world_mu_read_back": 0.6,
+      "applied_ok": true,
+      "trunk_slide_m": 25.683348016107566,
+      "mean_foot_slide_m": 25.495278290938312
+    },
+    {
+      "episode": "fixed mu=0.4",
+      "mode": "fixed",
+      "friction_factor_on": true,
+      "expected_mu": 0.4,
+      "world_mu_read_back": 0.4,
+      "applied_ok": true,
+      "trunk_slide_m": 32.74678300647433,
+      "mean_foot_slide_m": 32.628526252134606
+    },
+    {
+      "episode": "fixed mu=0.2",
+      "mode": "fixed",
+      "friction_factor_on": true,
+      "expected_mu": 0.2,
+      "world_mu_read_back": 0.2,
+      "applied_ok": true,
+      "trunk_slide_m": 39.58626048257641,
+      "mean_foot_slide_m": 39.5636349629853
+    },
+    {
+      "episode": "fixed mu=0.1",
+      "mode": "fixed",
+      "friction_factor_on": true,
+      "expected_mu": 0.1,
+      "world_mu_read_back": 0.1,
+      "applied_ok": true,
+      "trunk_slide_m": 42.949047965484176,
+      "mean_foot_slide_m": 42.92369164653124
+    },
+    {
+      "episode": "sampled #1",
+      "mode": "sample",
+      "friction_factor_on": true,
+      "expected_mu": 0.7095693498571635,
+      "world_mu_read_back": 0.7095693498571635,
+      "applied_ok": true,
+      "trunk_slide_m": 21.701206306114834,
+      "mean_foot_slide_m": 21.5598992178414
+    },
+    {
+      "episode": "sampled #2",
+      "mode": "sample",
+      "friction_factor_on": true,
+      "expected_mu": 0.4158293710110963,
+      "world_mu_read_back": 0.4158293710110963,
+      "applied_ok": true,
+      "trunk_slide_m": 32.18360222724323,
+      "mean_foot_slide_m": 32.110355352879395
+    },
+    {
+      "episode": "sampled #3",
+      "mode": "sample",
+      "friction_factor_on": true,
+      "expected_mu": 0.23277881914895576,
+      "world_mu_read_back": 0.23277881914895576,
+      "applied_ok": true,
+      "trunk_slide_m": 38.47623082635818,
+      "mean_foot_slide_m": 38.45461395849251
+    },
+    {
+      "episode": "off again (restore)",
+      "mode": "sample",
+      "friction_factor_on": false,
+      "expected_mu": 0.8,
+      "world_mu_read_back": 0.8,
+      "applied_ok": true,
+      "trunk_slide_m": 18.383220917484273,
+      "mean_foot_slide_m": 18.37880017994228
+    }
+  ]
+}

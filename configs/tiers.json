@@ -1,0 +1,17 @@
+{
+  "_note": "WP7 queue. Which inits each tier trains (IMPLEMENTATION_PLAN section 5); conditions come from the 'tier' field of configs/conditions/*.json, seeds from configs/seeds.json (tiers 1-4: tiers_1_4, tier 5: tier_5).",
+  "inits": {
+    "1": ["bc", "scratch"],
+    "2": ["bc"],
+    "3": ["bc"],
+    "4": ["bc"],
+    "5": ["bc"]
+  },
+  "condition_order": {
+    "1": ["clean", "combined"],
+    "2": ["hw_only", "fric_only"],
+    "3": ["T", "L", "N", "B"],
+    "4": ["no_T", "no_L", "no_N", "no_B"],
+    "5": ["exploit"]
+  }
+}

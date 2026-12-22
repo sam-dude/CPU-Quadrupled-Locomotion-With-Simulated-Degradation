@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+\centering
+\caption{Gait and efficiency of the clean policy \(\pi_{C}\) and the degraded policy \(\pi_{D}\), both started from BC, on flat ground. Values are the mean \(\pm\) SD across 3 training seeds, each the mean of 20 episodes of 10~s. The last column is \(\pi_{D}-\pi_{C}\) in the combined condition with its 95\% Welch interval; bold marks an interval that excludes zero. Stride length is forward speed divided by gait frequency. Foot slip is the sliding distance of the feet in contact per meter walked. Cost of transport and foot slip are left blank for episodes under 0.5~m (left out: Clean: 0 of 60 \(\pi_{C}\) and 6 of 60 \(\pi_{D}\) episodes; Hardware only: 0 of 60 \(\pi_{C}\) and 0 of 60 \(\pi_{D}\) episodes; Combined: 0 of 60 \(\pi_{C}\) and 0 of 60 \(\pi_{D}\) episodes). All results are from simulation.}
+\label{tab:gait}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+ & \multicolumn{2}{c}{Clean} & \multicolumn{2}{c}{Hardware only} & \multicolumn{2}{c}{Combined} & Difference, combined \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Measure & \(\pi_{C}\) & \(\pi_{D}\) & \(\pi_{C}\) & \(\pi_{D}\) & \(\pi_{C}\) & \(\pi_{D}\) & \(\pi_{D}-\pi_{C}\) \\
+\midrule
+Stride length (m) & 0.333 \(\pm\) 0.020 & 0.394 \(\pm\) 0.043 & 0.153 \(\pm\) 0.033 & 0.259 \(\pm\) 0.020 & 0.164 \(\pm\) 0.038 & 0.272 \(\pm\) 0.027 & \textbf{+0.108 (0.030 to 0.186)} \\
+Gait frequency (Hz) & 2.89 \(\pm\) 0.06 & 2.11 \(\pm\) 0.20 & 2.28 \(\pm\) 0.23 & 3.15 \(\pm\) 0.15 & 2.41 \(\pm\) 0.21 & 3.25 \(\pm\) 0.22 & \textbf{+0.84 (0.34 to 1.33)} \\
+Duty factor & 0.39 \(\pm\) 0.04 & 0.43 \(\pm\) 0.04 & 0.64 \(\pm\) 0.08 & 0.54 \(\pm\) 0.06 & 0.63 \(\pm\) 0.08 & 0.53 \(\pm\) 0.06 & \(-\)0.10 (\(-\)0.27 to 0.07) \\
+Foot slip (m per m) & 0.71 \(\pm\) 0.14 & 1.08 \(\pm\) 0.16 & 2.38 \(\pm\) 0.80 & 0.92 \(\pm\) 0.33 & 2.94 \(\pm\) 0.88 & 1.07 \(\pm\) 0.35 & \(-\)1.87 (\(-\)3.85 to 0.12) \\
+Mechanical power (W) & 132 \(\pm\) 6 & 184 \(\pm\) 34 & 83 \(\pm\) 11 & 101 \(\pm\) 6 & 73 \(\pm\) 9 & 87 \(\pm\) 9 & +14 (\(-\)7 to 35) \\
+Cost of transport & 1.08 \(\pm\) 0.02 & 1.77 \(\pm\) 0.36 & 1.92 \(\pm\) 0.40 & 0.98 \(\pm\) 0.09 & 1.49 \(\pm\) 0.21 & 0.77 \(\pm\) 0.10 & \textbf{\(-\)0.72 (\(-\)1.17 to \(-\)0.27)} \\
+Roll variance (\(10^{-3}\)~rad\(^2\)) & 9.39 \(\pm\) 4.02 & 56.34 \(\pm\) 11.30 & 4.32 \(\pm\) 2.13 & 7.14 \(\pm\) 3.07 & 3.58 \(\pm\) 1.49 & 4.23 \(\pm\) 0.65 & +0.64 (\(-\)2.63 to 3.92) \\
+Pitch variance (\(10^{-3}\)~rad\(^2\)) & 6.08 \(\pm\) 3.26 & 34.09 \(\pm\) 4.50 & 2.08 \(\pm\) 1.03 & 4.39 \(\pm\) 5.04 & 1.72 \(\pm\) 0.55 & 1.05 \(\pm\) 0.90 & \(-\)0.66 (\(-\)2.53 to 1.21) \\
+\bottomrule
+\end{tabular}}
+\end{table}

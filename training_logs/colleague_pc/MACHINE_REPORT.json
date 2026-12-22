@@ -1,0 +1,171 @@
+{
+  "created_utc": "2026-12-19T14:53:44Z",
+  "windows": {
+    "os": {
+      "Caption": "Microsoft Windows 11 Pro",
+      "Version": "10.0.26300",
+      "BuildNumber": "26300"
+    },
+    "cpu": {
+      "Name": "13th Gen Intel(R) Core(TM) i7-13700F",
+      "NumberOfCores": 16,
+      "NumberOfLogicalProcessors": 24,
+      "MaxClockSpeed": 2100
+    },
+    "computer": {
+      "Manufacturer": "ASUS",
+      "Model": "System Product Name",
+      "TotalPhysicalMemory": 34164060160
+    },
+    "gpu": {
+      "Name": "NVIDIA GeForce RTX 3060"
+    },
+    "power_plan": "Power Scheme GUID: 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c  (High performance)"
+  },
+  "wsl": {
+    "wsl_version": "WSL version: 2.5.9.0\nKernel version: 6.6.87.2-1\nWSLg version: 1.0.66",
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "distro": "Ubuntu 22.04.5 LTS",
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-13700F",
+    "cpus_visible": 24,
+    "mem_total_gb": 24.6,
+    "swap_total_gb": 6.3,
+    "disk_free_gb": 1023.0,
+    "timezone_offset": "+0100"
+  },
+  "bundle": "go1_colab_20261219T075016Z.tar.gz",
+  "software": {
+    "setup": [
+      " + werkzeug==3.1.9",
+      "python: Python 3.10.12",
+      "torch 2.14.1+cpu sb3 2.7.1",
+      "cpus: 24"
+    ],
+    "webots": "Webots version: R2027a"
+  },
+  "throughput": {
+    "measured_utc": "2026-12-19T15:09:16Z",
+    "steps_per_s": {
+      "1": {
+        "ok": "1/1",
+        "per_run": 821.3,
+        "total": 821.3,
+        "wall_s": 20.0
+      },
+      "2": {
+        "ok": "2/2",
+        "per_run": 811.3,
+        "total": 1622.6,
+        "wall_s": 20.0
+      },
+      "4": {
+        "ok": "4/4",
+        "per_run": 690.6,
+        "total": 2762.2,
+        "wall_s": 25.0
+      },
+      "8": {
+        "ok": "8/8",
+        "per_run": 424.8,
+        "total": 3398.1,
+        "wall_s": 35.0
+      },
+      "12": {
+        "ok": "11/12",
+        "per_run": 343.6,
+        "total": 3780.0,
+        "wall_s": 45.0
+      }
+    },
+    "reference_mac_m1_4_runs_total": 914
+  },
+  "parallel_used": 8,
+  "queue_starts_utc": [
+    "2026-12-19T15:10:27Z"
+  ],
+  "finished_utc": "2026-12-19T16:51:37Z",
+  "runs_completed": 8,
+  "runs_total": 16,
+  "runs": {
+    "combined_bc_s2_20261219": {
+      "status": "completed",
+      "steps": 2500000,
+      "target_steps": 2500000
+    },
+    "combined_scratch_s2_20261219": {
+      "status": "completed",
+      "steps": 2500000,
+      "target_steps": 2500000
+    },
+    "hw_only_bc_s2_20261219": {
+      "status": "completed",
+      "steps": 2500000,
+      "target_steps": 2500000
+    },
+    "fric_only_bc_s2_20261219": {
+      "status": "completed",
+      "steps": 2500000,
+      "target_steps": 2500000
+    },
+    "T_bc_s2_20261219": {
+      "status": "completed",
+      "steps": 2500000,
+      "target_steps": 2500000
+    },
+    "L_bc_s2_20261219": {
+      "status": "completed",
+      "steps": 2500000,
+      "target_steps": 2500000
+    },
+    "N_bc_s2_20261219": {
+      "status": "completed",
+      "steps": 2500000,
+      "target_steps": 2500000
+    },
+    "B_bc_s2_20261219": {
+      "status": "completed",
+      "steps": 2500000,
+      "target_steps": 2500000
+    },
+    "no_T_bc_s2_20261219": {
+      "status": "running",
+      "steps": 0,
+      "target_steps": 2500000
+    },
+    "no_L_bc_s2_20261219": {
+      "status": "interrupted",
+      "steps": 30720,
+      "target_steps": 2500000
+    },
+    "no_N_bc_s2_20261219": {
+      "status": "running",
+      "steps": 0,
+      "target_steps": 2500000
+    },
+    "no_B_bc_s2_20261219": {
+      "status": "interrupted",
+      "steps": 28672,
+      "target_steps": 2500000
+    },
+    "no_T_bc_s3_20261219": {
+      "status": "running",
+      "steps": 0,
+      "target_steps": 2500000
+    },
+    "no_L_bc_s3_20261219": {
+      "status": "interrupted",
+      "steps": 24576,
+      "target_steps": 2500000
+    },
+    "no_N_bc_s3_20261219": {
+      "status": "interrupted",
+      "steps": 24576,
+      "target_steps": 2500000
+    },
+    "no_B_bc_s3_20261219": {
+      "status": "running",
+      "steps": 0,
+      "target_steps": 2500000
+    }
+  }
+}

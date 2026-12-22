@@ -1,0 +1,9 @@
+Evaluation report (created 2026-12-20T21:35:54Z, finished 2026-12-20T21:46:16Z)
+Webots: Webots version: R2027a; CPUs visible: 24; tests at once: 6
+Policies fully tested: 6/6
+  T_bc_s3_20261219             main suite 13/13   terrain+hardware  3/3
+  L_bc_s3_20261219             main suite 13/13   terrain+hardware  3/3
+  fric_only_bc_s3_20261219     main suite 13/13   terrain+hardware  3/3
+  hw_only_bc_s3_20261219       main suite 13/13   terrain+hardware  3/3
+  N_bc_s3_20261219             main suite 13/13   terrain+hardware  3/3
+  B_bc_s3_20261219             main suite 13/13   terrain+hardware  3/3

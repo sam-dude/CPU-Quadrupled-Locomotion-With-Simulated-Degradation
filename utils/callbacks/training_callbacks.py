@@ -64,27 +64,35 @@ class TrainingMetricsCallback(BaseCallback):
 
     def _on_training_start(self) -> None:
         self.run_dir.mkdir(parents=True, exist_ok=True)
-        self.episode_file = self.episode_csv_path.open("w", newline="", encoding="utf-8")
-        self.rollout_file = self.rollout_csv_path.open("w", newline="", encoding="utf-8")
+        # Append when resuming (WP3): keep rows written before the interruption.
+        episode_exists = self.episode_csv_path.exists() and self.episode_csv_path.stat().st_size > 0
+        rollout_exists = self.rollout_csv_path.exists() and self.rollout_csv_path.stat().st_size > 0
+        if episode_exists:
+            with self.episode_csv_path.open(encoding="utf-8") as f:
+                self.episode_counter = max(0, sum(1 for _ in f) - 1)
+        self.episode_file = self.episode_csv_path.open("a", newline="", encoding="utf-8")
+        self.rollout_file = self.rollout_csv_path.open("a", newline="", encoding="utf-8")
 
         self.episode_writer = csv.writer(self.episode_file)
         self.rollout_writer = csv.writer(self.rollout_file)
 
-        self.episode_writer.writerow(EPISODE_METRICS_COLUMNS)
+        if not episode_exists:
+            self.episode_writer.writerow(EPISODE_METRICS_COLUMNS)
 
-        self.rollout_writer.writerow([
-            "timestamp_utc",
-            "condition",
-            "timestep",
-            "mean_episode_reward_last_rollout",
-            "mean_episode_length_last_rollout",
-            "policy_loss",
-            "value_loss",
-            "entropy",
-            "wall_clock_s_since_last_checkpoint",
-            "cumulative_wall_clock_s",
-            "sim_steps_per_second",
-        ])
+        if not rollout_exists:
+            self.rollout_writer.writerow([
+                "timestamp_utc",
+                "condition",
+                "timestep",
+                "mean_episode_reward_last_rollout",
+                "mean_episode_length_last_rollout",
+                "policy_loss",
+                "value_loss",
+                "entropy",
+                "wall_clock_s_since_last_checkpoint",
+                "cumulative_wall_clock_s",
+                "sim_steps_per_second",
+            ])
 
         self.start_time = time.perf_counter()
         self.last_wall_time = self.start_time

@@ -1,9 +1,10 @@
-#VRML_SIM R2025a utf8
+#VRML_SIM R2027a utf8
 
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
 
 WorldInfo {
+  basicTimeStep 32
   contactProperties [
     ContactProperties {
       material1 "go1_foot"
@@ -26,7 +27,8 @@ TexturedBackground {
 TexturedBackgroundLight {
 }
 Robot {
-  translation 0 0 -353.62153280000064
+  translation -0.00070984 4.35368e-05 0.34
+  rotation -0.1365651056584956 0.9904728361100011 -0.017706858690761294 0.0022493206241830793
   children [
     Shape {
       appearance PBRAppearance {
@@ -52,8 +54,6 @@ Robot {
       ]
     }
     Solid {
-      translation -0.00070984 4.35368e-05 353.867
-      rotation -0.1365651056584956 0.9904728361100011 -0.017706858690761294 0.0022493206241830793
       children [
         DEF trunk_visual CadShape {
           url [
@@ -729,8 +729,8 @@ Robot {
             }
           ]
           endPoint Solid {
-            translation -0.18810003960537253 -0.04674994056149051 3.5002356654146207e-05
-            rotation -0.9914719313744993 0.13031080111765028 -0.0015825323365487706 2.5936582949204567e-06
+            translation -0.18810003960537253 -0.04674994056149051 3.500235665414619e-05
+            rotation -0.9914719404512174 0.13031073206745294 -0.0015825314979830564 2.5936582949204567e-06
             children [
               Pose {
                 rotation 0 0 -1 3.141593
@@ -1026,8 +1026,8 @@ Robot {
             }
           ]
           endPoint Solid {
-            translation -0.18810005503608354 0.04674993435695173 3.6471801374293886e-05
-            rotation 0.9932094402741539 0.11632778641562265 0.0016893365392784017 2.6472113121991245e-06
+            translation -0.18810005503608354 0.04674993435695173 3.64718013742939e-05
+            rotation 0.9932093828217935 0.11632827684078273 0.001689343661335549 2.6472113121991245e-06
             children [
               Pose {
                 rotation 0 1 0 3.141593
@@ -1434,20 +1434,28 @@ Robot {
       }
       physics Physics {
         density -1
-        mass 5.204
+        mass 2.602
         centerOfMass [
           0.0223 0.002 -0.0005
         ]
         inertiaMatrix [
-          0.01681286 0.06300957 0.07165473
-          -0.0002296769 -0.0002945293 -4.18731e-05
+          0.00840643 0.031504785 0.035827365
+          -0.00011483845 -0.00014726465 -2.093655e-05
         ]
       }
     }
   ]
   name "go1"
   physics Physics {
-    mass 12
+    density -1
+    mass 2.602
+    centerOfMass [
+      0.0223 0.002 -0.0005
+    ]
+    inertiaMatrix [
+      0.00840643 0.031504785 0.035827365
+      -0.00011483845 -0.00014726465 -2.093655e-05
+    ]
   }
   controller "go1_eval_paper_metrics"
   supervisor TRUE

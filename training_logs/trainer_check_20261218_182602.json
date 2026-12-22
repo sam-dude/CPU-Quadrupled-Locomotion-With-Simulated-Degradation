@@ -1,0 +1,58 @@
+{
+  "check": "WP4 unified trainer, Webots R2027a, worlds/train.wbt",
+  "date_utc": "2026-12-18T17:26:02",
+  "settings": "test configs: total 6000 steps (not a multiple of 2048), checkpoint every 2048, k_c over 3 episodes; BC run used a fake BC checkpoint with perturbed weights",
+  "runs": {
+    "combined_scratch_s1_20261218": {
+      "status": "completed",
+      "steps": 6000,
+      "target_steps": 6000,
+      "kc_reached_end": {
+        "step": 2003,
+        "episode": 3,
+        "value": 1.0
+      },
+      "final": {
+        "dir": "checkpoints/final",
+        "steps": 6000,
+        "policy_hash": "7ba3d6fbba62d905",
+        "last_update_step": 4096
+      },
+      "policy_hash_fresh": "e9279d8b75d46635",
+      "bc_stage": null,
+      "steps_per_s": 509.87
+    },
+    "combined_bc_s1_20261218": {
+      "status": "completed",
+      "steps": 6000,
+      "target_steps": 6000,
+      "kc_reached_end": {
+        "step": 2003,
+        "episode": 3,
+        "value": 1.0
+      },
+      "final": {
+        "dir": "checkpoints/final",
+        "steps": 6000,
+        "policy_hash": "bbc615656fb9d87e",
+        "last_update_step": 4096
+      },
+      "policy_hash_fresh": "e9279d8b75d46635",
+      "bc_stage": {
+        "checkpoint": "/tmp/scratchpad/wp4/fake_bc.zip",
+        "checkpoint_sha256": "945b098007231844",
+        "bc_training_wall_s": 1.0,
+        "bc_meta": {
+          "elapsed_s": 1.0,
+          "note": "fake BC for WP4 runtime check"
+        },
+        "bc_meta_missing": false,
+        "load_wall_s": 0.01,
+        "policy_hash_after_init": "1723f4926d8692db",
+        "bc_policy_hash": "1723f4926d8692db"
+      },
+      "steps_per_s": 527.7
+    }
+  },
+  "result": "PASS"
+}

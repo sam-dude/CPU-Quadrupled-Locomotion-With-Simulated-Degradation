@@ -1,0 +1,13 @@
+PASS 1 webots + headless world          Webots version: R2027a
+PASS 2+9 Go1 world steps/s              488.9 steps/s (reference 150.5 / 129.0)
+PASS 4 degradation per factor           PASS: 12 conditions x 2 modes x 200 episodes, latency, IMU, legacy checks
+FAIL 3 open-loop trot forward           no sanity line (expert, 180 steps = 5.8 s)
+FAIL 5+6 BC data, training, rollout     rollout episodes 0, terminated ?; /Users/bunmiakinremi/Documents/GitHub/DLI-26-Research-Quadrupled-Locomotion/training_logs/smoke_20261219T084452Z/bc_s1
+PASS 7 PPO 20k, logging, resume         PASS
+PASS 8 eval suite, 5 eps/condition      /Users/bunmiakinremi/Documents/GitHub/DLI-26-Research-Quadrupled-Locomotion/training_logs/smoke_20261219T084452Z/eval
+PASS + check_observation                PASS: 0 failure(s)
+PASS + check_trainer                    RESULT: PASS
+PASS + check_bc                         RESULT: PASS (0 failed)
+PASS + check_metrics                    check_metrics: all 24 checks passed
+PASS 3 open-loop trot forward (rechecked from bc_record.json) forward 3.11 m
+PASS 5+6 BC data, training, rollout (rechecked) held-out loss 1.7e-4, 5 eps, 0 falls
